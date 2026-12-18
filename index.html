@@ -452,6 +452,12 @@ nav[aria-label="Main"] a.on{opacity:1;text-decoration:underline;text-underline-o
 /* Instagram posts: page cream shows through the embed's white areas */
 #interior .igg{isolation:isolate}
 #interior .igg iframe{background:transparent!important;mix-blend-mode:multiply;border-radius:14px;border:1px solid #e2d6c3!important}
+
+#interior .idz{grid-template-columns:minmax(0,1fr);max-width:820px}
+/* crop the Instagram embed header (profile, followers) and caption */
+#interior .igg .igw{position:relative;height:430px;overflow:hidden;border-radius:14px;border:1px solid #e2d6c3;background:#f3ede4}
+#interior .igg .igw iframe{position:absolute;top:-58px;left:0;width:100%;height:620px;border:0!important;border-radius:0;mix-blend-mode:multiply}
+@media(max-width:900px){#interior .igg .igw{height:auto;aspect-ratio:4/5}}
 </style>
 </head>
 <body>
@@ -672,7 +678,7 @@ nav[aria-label="Main"] a.on{opacity:1;text-decoration:underline;text-underline-o
      <a class="btn o" href="mailto:info@designatinteriors.com?subject=Interior%20design%20enquiry"><span lang="en">Email</span><span lang="ar">البريد</span></a>
     </div>
    </div>
-   <a class="ph" href="https://www.instagram.com/designat.interiors/" target="_blank" rel="noopener"><span><b style="font-size:22px">12K+</b><br><span lang="en">followers on Instagram. See our latest projects ›</span><span lang="ar">متابع على إنستغرام. شاهد أحدث مشاريعنا ›</span></span></a>
+   
   </div>
   <div class="dz-meet">
    <div class="dz-photo"><img src="img/razan.jpg" alt="Eng. Razan Jamal, Co-founder of Designat Interiors" loading="lazy" onerror="this.remove()"><span class="dz-rj big">RJ</span></div>
@@ -821,7 +827,7 @@ if(S.includes(h)){document.body.dataset.solo=h;document.querySelectorAll('main>s
 else{delete document.body.dataset.solo;if(h&&h!=='top'){const e=document.getElementById(h);e&&e.scrollIntoView()}else if(was)scrollTo(0,0)}
 N.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+document.body.dataset.solo))}
 addEventListener('hashchange',f);f()})()</script>
-<script>(function(){const g=document.querySelector('.igg');if(!g)return;const E=/kr-sp\.com$/.test(location.hostname)||/localhost/.test(location.hostname);let done=false;function load(){if(done)return;done=true;g.innerHTML=g.dataset.posts.split(',').map(c=>E?`<iframe loading="lazy" src="https://www.instagram.com/p/${c}/embed" title="Designat Interiors project on Instagram"></iframe>`:`<a class="igl" href="https://www.instagram.com/p/${c}/" target="_blank" rel="noopener">View project on Instagram ›</a>`).join('')}addEventListener('hashchange',()=>{if(location.hash==='#interior')load()});if(location.hash==='#interior')load()})()</script>
+<script>(function(){const g=document.querySelector('.igg');if(!g)return;const E=/kr-sp\.com$/.test(location.hostname)||/localhost/.test(location.hostname);let done=false;function load(){if(done)return;done=true;g.innerHTML=g.dataset.posts.split(',').map(c=>E?`<div class="igw"><iframe loading="lazy" scrolling="no" src="https://www.instagram.com/p/${c}/embed" title="Designat Interiors project on Instagram"></iframe></div>`:`<a class="igl" href="https://www.instagram.com/p/${c}/" target="_blank" rel="noopener">View project on Instagram ›</a>`).join('')}addEventListener('hashchange',()=>{if(location.hash==='#interior')load()});if(location.hash==='#interior')load()})()</script>
 <script>(function(){const m=document.getElementById('menu'),h=m.closest('header');m.addEventListener('click',()=>{const o=h.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'✕':'☰'});h.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{h.classList.remove('open');m.textContent='☰';m.setAttribute('aria-expanded','false')}))})()</script>
 <script>document.getElementById('flf').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));const ar=document.documentElement.lang==='ar';const m=(ar?['أرغب في تلقي العقارات الجديدة أولاً (أول نظرة).','النوع','المنطقة','الغرف','الميزانية','الاسم']:['Please add me to First Look alerts.','Looking to','Area','Bedrooms','Budget (BHD)','Name']);const t=[m[0],m[1]+': '+d.deal,m[2]+': '+(d.area||'Any'),m[3]+': '+(d.beds||'Any'),d.budget?m[4]+': '+d.budget:'',d.name?m[5]+': '+d.name:''].filter(Boolean).join('\n');const a=document.createElement('a');a.href='https://wa.me/97336634994?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()})</script>
 <script>/* Lead tracking: counts WhatsApp/call/email clicks per agent and listing. Set GA_ID to switch on. */
