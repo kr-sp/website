@@ -182,7 +182,7 @@ def page(path, title, desc, body, *, h1=None, ld=None, og_img="/img/bahrain_bay.
 <meta property="og:image" content="{SITE}{og_img}"><meta property="og:url" content="{canon}"><meta property="og:locale" content="{"ar_BH" if AR() else "en_BH"}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/logo.png"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Montserrat:wght@400;500;600&family=Amiri:wght@400;700&display=swap">
-<link rel="stylesheet" href="{CSS}"><script src="/assets/pages.js" defer></script>{lds}</head>
+<link rel="stylesheet" href="{CSS}"><script src="/assets/pages.js" defer></script><script src="/assets/track.js" defer></script>{lds}</head>
 <body><header class="top"><a class="logos" href="{home}"><img src="/img/logo.png" alt="Khawla Real Estate" height="44"><img src="/img/sahala_logo.jpg" alt="Sahala Properties" height="44"></a>
 <nav><a href="{P('/rent/')}">{t("Rent", "إيجار")}</a><a href="{P('/buy/')}">{t("Buy", "شراء")}</a><a href="{P('/commercial/')}">{t("Commercial", "تجاري")}</a><a href="{P('/areas/')}">{t("Areas", "المناطق")}</a><a href="/#sahala">{t("Property Management", "إدارة العقارات")}</a><a href="/#interior">{t("Interior Design", "التصميم الداخلي")}</a><a href="/#contact">{t("Contact", "تواصل")}</a>{sw}</nav></header>
 <main class="wrap">{bc}{f'<h1>{e(h1)}</h1>' if h1 else ''}{body}{first_look()}</main>
