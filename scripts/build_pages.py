@@ -416,7 +416,8 @@ def build_llms(groups):
 - WhatsApp / mobile: +973 3663 4994
 - Office: +973 1330 0603
 - Email: info@kr-sp.com
-- Address: Building 94, Road 17, Block 917, Riffa, Bahrain
+- Main office (Sahala Properties): Office 55, Building 104, Manama Center, Manama, Bahrain
+- Khawla Real Estate: Riffa office
 - Instagram: @khawlarealestate (Khawla), @sahala.properties (Sahala); TikTok: @khawla.real.estate
 
 ## Live listings ({len(ALL)} on {UPDATED}, updated daily)
