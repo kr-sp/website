@@ -43,9 +43,9 @@ img{max-width:100%;display:block}
 .lead{color:var(--soft);font-size:17px}
 .pfav{position:absolute;top:10px;inset-inline-end:10px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.28);display:grid;place-items:center;cursor:pointer;padding:0}
 .pfav svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2}.pfav.on svg{fill:#e0245e;stroke:#e0245e}
-.pbadge.feat{top:10px;inset-inline-start:10px;background:linear-gradient(135deg,#c2ab7e,#a88a4f);color:#fff;z-index:2}.pcard:has(.pbadge.feat) .pbadge.vid{top:44px}.pcard:has(.pbadge.feat) .pbadge.new{top:44px}.pcard:has(.pbadge.feat) .pbadge.new.two{top:78px}
+.pbadge.feat{background:linear-gradient(135deg,#c2ab7e,#a88a4f);color:#fff;z-index:2}.pcard:has(.pbadge.feat) .pbadge.vid{top:44px}.pcard:has(.pbadge.feat) .pbadge.new{top:44px}.pcard:has(.pbadge.feat) .pbadge.new.two{top:78px}
 .pfeat{margin:8px 0 34px;padding:22px;border-radius:18px;background:light-dark(#faf6ee,#1a1f3a);border:1px solid light-dark(#e8dcc2,#3a3550)}.pfeat h3{margin:0;font-family:"EB Garamond",Georgia,serif;font-size:26px;color:#a88a4f}.pfeat .pcard{outline:2px solid #c2ab7e;outline-offset:-1px}
-.pbadge.new{top:10px;inset-inline-start:10px;background:#0a8f5a}.pbadge.new.two{top:44px}
+.pbadge.new{background:#0a8f5a}.pbadge.new.two{top:44px}
 .dfav{position:static;width:auto;height:auto;border-radius:999px;background:none;display:inline-flex;gap:8px;padding:10px 18px;margin:14px 0 4px;color:var(--navy)}
 .dfav svg{stroke:var(--navy)}.dfav.on svg{fill:#e0245e;stroke:#e0245e}
 .pareas{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:14px;color:var(--soft)}
@@ -230,7 +230,7 @@ header.open nav a{padding:12px 6px;font-size:17px;border-bottom:1px solid var(--
 .pimg img{width:100%;height:100%;object-fit:cover}
 .pbadge{position:absolute;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(12,19,48,.78);color:#fff}
 .pbadge svg{width:14px;height:14px}
-.pbadge.vid{top:10px;inset-inline-start:10px;background:#ce1126}.pbadge.cnt{bottom:10px;inset-inline-end:10px}
+.pbs{position:absolute;bottom:10px;inset-inline-start:10px;display:flex;gap:5px;align-items:center;z-index:2}.pbs .pbadge{position:static;font-size:10.5px;padding:3px 8px;letter-spacing:.02em}.pbs .pbadge.vid{background:rgba(206,17,38,.9);width:24px;height:24px;padding:0;justify-content:center;border-radius:50%}.pbs .pbadge.vid svg{width:11px;height:11px}.pbadge.cnt{bottom:10px;inset-inline-end:10px}
 .pbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .pprice{font:600 22px "EB Garamond",serif;color:var(--navy)}.pprice small{font:500 13px Montserrat,sans-serif;color:var(--soft)}
 [dir=rtl] .pprice{font-family:Amiri,serif}

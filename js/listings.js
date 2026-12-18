@@ -55,7 +55,7 @@ function card(x){
  const a=agentOf(x);
  return `<article class="pcard" data-id="${esc(x.id)}">
   <div class="pimgw"><button type="button" class="pfav${FAV.includes(x.id)?' on':''}" data-fav="${esc(x.id)}" aria-label="Save to shortlist" title="Save to shortlist">${HEART}</button><a class="pimg" href="#p-${esc(x.id)}" aria-label="${esc(x.ti)}"><img data-pk="t:${esc(x.id)}" alt="">
-   ${isFeat(x)?`<span class="pbadge feat">★ ${both('Featured','مميز')}</span>`:''}${x.v?`<span class="pbadge vid">${ic.play}${both('Video','فيديو')}</span>`:''}${isNew(x)?`<span class="pbadge new${x.v?' two':''}">${both('New','جديد')}</span>`:''}<span class="pbadge cnt">${esc(x.ic||x.nimg)} ${both('photos','صور')}</span></a>
+   <span class="pbs">${isFeat(x)?`<span class="pbadge feat">★ ${both('Featured','مميز')}</span>`:''}${isNew(x)?`<span class="pbadge new">${both('New','جديد')}</span>`:''}${x.v?`<span class="pbadge vid" title="Video tour" aria-label="Video tour">${ic.play}</span>`:''}</span><span class="pbadge cnt">${esc(x.ic||x.nimg)} ${both('photos','صور')}</span></a>
    ${cn(x)>1?`<button type="button" class="cnav cp" data-cs="-1" aria-label="Previous photo">‹</button><button type="button" class="cnav cn" data-cs="1" aria-label="Next photo">›</button><span class="cdots">${Array.from({length:cn(x)},(_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</span>`:''}</div>
   <div class="pbody">
    <div class="pprice">${priceHTML(x)}<span class="pref" title="Property Finder reference">Ref ${esc(x.id)}</span></div>

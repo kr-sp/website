@@ -205,7 +205,7 @@ def wa_link(x):
 
 def card(x):
     feat = f'<span class="b feat">★ {t("Featured", "مميز")}</span>' if x.id in FEAT else ""
-    vid = f'<span class="b vid">▶ {t("Video", "فيديو")}</span>' if x.v else ""
+    vid = f'<span class="b vid" title="{t("Video tour", "جولة فيديو")}">▶</span>' if x.v else ""
     n = min(3, x.nphotos); u = P(x.url)
     img = "".join(f'<img src="{x.photo(k)}" alt="{e(H1(x))}{" " + str(k + 1) if k else ""}" loading="lazy" width="320" height="213"{"" if k == 0 else " hidden"}>' for k in range(n))
     nav = f'<button type="button" class="sa l" aria-label="{t("Previous photo", "الصورة السابقة")}">‹</button><button type="button" class="sa r" aria-label="{t("Next photo", "الصورة التالية")}">›</button><span class="dots">' + "<i></i>" * n + "</span>" if n > 1 else ""
@@ -214,7 +214,7 @@ def card(x):
         facts = " · ".join(f for f in [x.beds_ar or "", f"{x.ba} حمام" if x.ba else "", f"{x.sz} م²" if x.sz else "", furn[1]] if f)
     else:
         facts = " · ".join(f for f in [x.beds_en or "", f"{x.ba} bath" if x.ba else "", f"{x.sz} m²" if x.sz else "", furn[0]] if f)
-    return f"""<article class="card"><div class="ph sl"><a href="{u}" tabindex="-1">{img}</a>{nav}{feat}{vid}</div><a href="{u}">
+    return f"""<article class="card"><div class="ph sl"><a href="{u}" tabindex="-1">{img}</a>{nav}<span class="bs">{feat}{vid}</span></div><a href="{u}">
 <div class="cb"><p class="pr">{e(PRICE(x))}</p><h3>{e(H1(x))}</h3><p class="ar" lang="{"en" if AR() else "ar"}" dir="{"ltr" if AR() else "rtl"}">{e(H1o(x))}</p><p class="fx">{e(facts)}</p><p class="ref">{t("Ref", "رقم")} <span dir="ltr">{x.id}</span></p></div></a></article>"""
 
 def grid(xs): return '<div class="grid">' + "".join(card(x) for x in xs) + "</div>"
