@@ -163,7 +163,7 @@ function openP(id){
     ${a.tt?`<a class="btn o" href="${ttUrl(a.tt)}" target="_blank" rel="noopener">${ic.tt}@${esc(a.tt)}</a>`:''}
     ${a.qr?`<figure class="dqr"><img src="${esc(a.qr)}" alt="RERA QR"><figcaption>${both('Scan to verify licence','امسح للتحقق من الترخيص')}</figcaption></figure>`:''}
     <p class="dshare">${both('Share this property','شارك هذا العقار')}</p>
-    <div class="dsh"><a class="shbig" target="_blank" rel="noopener" href="${shareWa(x)}">${ic.wa}<span>${both('Share on WhatsApp','مشاركة عبر واتساب')}</span></a><button type="button" class="shbig o" data-copy="${esc(x.id)}">${ic.copy}<span>${both('Copy link','نسخ الرابط')}</span></button>${navigator.share?`<button type="button" class="shbig o" data-native="${esc(x.id)}" data-force="1">${ic.share}<span>${both('Instagram & more','إنستغرام والمزيد')}</span></button>`:''}<a class="icb" title="Property Finder" href="${pfUrl(x)}">PF</a></div>
+    <div class="dsh"><a class="shbig" target="_blank" rel="noopener" href="${shareWa(x)}">${ic.wa}<span>${both('Share on WhatsApp','مشاركة عبر واتساب')}</span></a><button type="button" class="shbig o" data-copy="${esc(x.id)}">${ic.copy}<span>${both('Copy link','نسخ الرابط')}</span></button>${navigator.share?`<button type="button" class="shbig o" data-native="${esc(x.id)}" data-force="1">${ic.share}<span>${both('Instagram & more','إنستغرام والمزيد')}</span></button>`:''}</div>
     <p class="dlink"><input readonly value="${esc(shareUrl(x))}" aria-label="Share link" id="pdlink"></p>
     <a class="dmore" href="#agent-${esc(x.ag)}">${both('More from '+esc(a.n),'المزيد من '+esc(a.n))}</a>
    </aside>

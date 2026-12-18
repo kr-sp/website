@@ -413,7 +413,6 @@ def build_llms(groups):
 - Email: info@kr-sp.com
 - Address: Building 94, Road 17, Block 917, Riffa, Bahrain
 - Instagram: @khawlarealestate (Khawla), @sahala.properties (Sahala); TikTok: @khawla.real.estate
-- Property Finder: https://www.propertyfinder.bh/en/broker/khawla-real-estate-918
 
 ## Live listings ({len(ALL)} on {UPDATED}, updated daily)
 - Rentals: {SITE}/rent/
