@@ -55,3 +55,4 @@ header.top nav a.lang{border:1px solid #d9d9e3;border-radius:999px;padding:6px 1
 [dir=rtl] .guide{border-radius:12px 0 0 12px}
 [dir=rtl] .price,[dir=rtl] .cnt{direction:ltr;unicode-bidi:isolate}
 .shr{margin-top:16px;padding-top:14px;border-top:1px solid #eee;display:flex;flex-direction:column;gap:8px}.shr b{font-size:14px}
+.refno{display:inline-block;margin:0 0 10px;padding:4px 10px;border:1px solid #e3e3ea;border-radius:8px;font-size:14px;color:#5b5b66}.refno b{color:#1c1c28}.card .ref{font-size:12px;color:#77778a}

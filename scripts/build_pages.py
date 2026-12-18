@@ -215,7 +215,7 @@ def card(x):
     else:
         facts = " · ".join(f for f in [x.beds_en or "", f"{x.ba} bath" if x.ba else "", f"{x.sz} m²" if x.sz else "", furn[0]] if f)
     return f"""<article class="card"><div class="ph sl"><a href="{u}" tabindex="-1">{img}</a>{nav}{feat}{vid}</div><a href="{u}">
-<div class="cb"><p class="pr">{e(PRICE(x))}</p><h3>{e(H1(x))}</h3><p class="ar" lang="{"en" if AR() else "ar"}" dir="{"ltr" if AR() else "rtl"}">{e(H1o(x))}</p><p class="fx">{e(facts)}</p></div></a></article>"""
+<div class="cb"><p class="pr">{e(PRICE(x))}</p><h3>{e(H1(x))}</h3><p class="ar" lang="{"en" if AR() else "ar"}" dir="{"ltr" if AR() else "rtl"}">{e(H1o(x))}</p><p class="fx">{e(facts)}</p><p class="ref">{t("Ref", "رقم")} <span dir="ltr">{x.id}</span></p></div></a></article>"""
 
 def grid(xs): return '<div class="grid">' + "".join(card(x) for x in xs) + "</div>"
 
@@ -294,7 +294,7 @@ def build_listing(x):
     body = f"""<p class="ar h1ar" lang="{"en" if AR() else "ar"}" dir="{"ltr" if AR() else "rtl"}">{e(H1o(x))}</p><p class="pr big">{e(PRICE(x))}</p>
 {'<p class="feat-note">★ ' + t("Featured property", "عقار مميز") + '</p>' if x.id in FEAT else ''}
 <div class="gal sl big">{photos}</div>{vframe}
-<div class="two"><div><p class="lead" dir="auto">{e(x.ti)}</p><p>{e(intro_ar if AR() else intro_en)}</p>{golden}
+<div class="two"><div><p class="refno">{t("Ref", "الرقم المرجعي")} <b dir="ltr">{x.id}</b> · <span dir="ltr">{PRICE(x)}</span></p><p class="lead" dir="auto">{e(x.ti)}</p><p>{e(intro_ar if AR() else intro_en)}</p>{golden}
 <table class="facts">{rows}</table>{amen}</div>{agent}</div>
 <h2>{t("Similar properties", "عقارات مشابهة")}</h2>{grid(similar)}
 <p><a href="{P(dp + slug(x.ln) + '/')}">{t(("See all rentals" if x.rent else "See all properties for sale") + " in " + x.ln, ("كل العقارات للإيجار" if x.rent else "كل العقارات للبيع") + " في " + x.ar_area)} →</a></p>"""

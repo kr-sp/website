@@ -58,7 +58,7 @@ function card(x){
    ${isFeat(x)?`<span class="pbadge feat">★ ${both('Featured','مميز')}</span>`:''}${x.v?`<span class="pbadge vid">${ic.play}${both('Video','فيديو')}</span>`:''}${isNew(x)?`<span class="pbadge new${x.v?' two':''}">${both('New','جديد')}</span>`:''}<span class="pbadge cnt">${esc(x.ic||x.nimg)} ${both('photos','صور')}</span></a>
    ${cn(x)>1?`<button type="button" class="cnav cp" data-cs="-1" aria-label="Previous photo">‹</button><button type="button" class="cnav cn" data-cs="1" aria-label="Next photo">›</button><span class="cdots">${Array.from({length:cn(x)},(_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</span>`:''}</div>
   <div class="pbody">
-   <div class="pprice">${priceHTML(x)}</div>
+   <div class="pprice">${priceHTML(x)}<span class="pref" title="Property Finder reference">Ref ${esc(x.id)}</span></div>
    <a class="ptitle" href="#p-${esc(x.id)}">${esc(x.ti)}</a>
    <div class="ploc">${esc(x.t)} · ${esc(x.lf)}</div>
    <div class="pfacts"><span>${ic.bed}${bedsTxt(x)}</span><span>${ic.bath}${esc(x.ba)}</span><span>${ic.area}${esc(x.sz)} m²</span></div>
@@ -71,6 +71,7 @@ function card(x){
 
 function apply(){const fa=$('#fagent');if(fa)fa.value=st.agent||'';
  const q=st.q.toLowerCase().trim();
+ if(/^\d{5,}$/.test(q)){view=ALL.filter(x=>x.id.includes(q))}else
  view=st.fav?ALL.filter(x=>FAV.includes(x.id)):ALL.filter(x=>String(x.c)===st.cat&&(!st.agent||x.ag===st.agent)&&(!st.area||x.ln===st.area)&&(!st.type||x.t===st.type)
   &&(!st.beds||(st.beds==='studio'?x.b==='studio':st.beds==='4'?(parseInt(x.b)>=4):x.b===st.beds))
   &&(!st.max||x.pr<=+st.max)&&(!q||(x.ti+' '+x.lf+' '+x.t+' '+x.id).toLowerCase().includes(q)));
