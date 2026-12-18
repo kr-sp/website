@@ -42,7 +42,7 @@ const isRent=x=>x.c==2||x.c==3;
 const priceHTML=x=>{const p='BHD '+fmt(x.pr),pa=fmt(x.pr)+' د.ب';const per=x.per==='monthly'?['/month','شهرياً']:x.per==='yearly'?['/year','سنوياً']:['',''];return both(`${p} <small>${per[0]}</small>`,`${pa} <small>${per[1]}</small>`)};
 const bedsTxt=x=>x.b==='studio'?both('Studio','استوديو'):both(esc(x.b)+' bed',esc(x.b)+' غرف');
 const pfUrl=x=>`https://www.propertyfinder.bh/to/${x.id}/en`;
-const shareUrl=x=>`${SITE}#p-${x.id}`;
+let URLS={};const shareUrl=x=>URLS[x.id]?SITE.replace(/\/$/,'')+URLS[x.id]:`${SITE}#p-${x.id}`;
 const agentOf=x=>DB.agents[x.ag]||{n:'Khawla Real Estate'};
 const cn=x=>Math.min(3,(PK&&PK[x.id]&&PK[x.id].g.length)||x.nimg||1);
 const awa=x=>agentOf(x).wa||WA;
@@ -219,7 +219,7 @@ function route(){
 }
 addEventListener('hashchange',route);
 
-Promise.all([fetch('data/listings.json').then(r=>r.json()),fetch('data/packs.json').then(r=>r.json()).catch(()=>({})),fetch('data/featured.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>({ids:[]}))]).then(([d,pk,fe])=>{
+Promise.all([fetch('data/listings.json').then(r=>r.json()),fetch('data/packs.json').then(r=>r.json()).catch(()=>({})),fetch('data/featured.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>({ids:[]})),fetch('data/urls.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([d,pk,fe,ur])=>{URLS=ur||{};
  PK=pk;DB=d;FEAT=(fe.ids||[]).map(String);ALL=d.rows.map(toObj);
  const fx=FEAT.map(id=>ALL.find(x=>String(x.id)===id)).filter(Boolean);if(fx.length){$('#pfeat').hidden=false;$('#pfeatlist').innerHTML=fx.map(card).join('')}
  $('#pupd').innerHTML=both('Updated from Property Finder on '+esc(d.updated),'آخر تحديث من بروبرتي فايندر '+esc(d.updated));
