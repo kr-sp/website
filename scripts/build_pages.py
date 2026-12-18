@@ -198,9 +198,13 @@ def H1(x): return x.h1_ar if AR() else x.h1
 def H1o(x): return x.h1 if AR() else x.h1_ar
 def PRICE(x): return x.price_ar if AR() else x.price_en
 
+def enq_msg(x):
+    return t(f"Hello, I'm interested in {x.h1} ({x.price_en}).\nRef: {x.id}\nLink: {SITE}{x.url}\nMy name: ",
+             f"مرحباً، أنا مهتم بـ {x.h1_ar} ({x.price_ar}).\nالرقم المرجعي: {x.id}\nالرابط: {SITE}/ar{x.url}\nاسمي: ")
+
 def wa_link(x):
     a = AG.get(x.ag, {})
-    msg = t(f"Hello, I'm interested in {x.h1} ({x.price_en}), ref {x.id}: {SITE}{x.url}", f"مرحباً، أنا مهتم بـ {x.h1_ar} ({x.price_ar})، رقم {x.id}: {SITE}/ar{x.url}")
+    msg = enq_msg(x)
     return f"https://wa.me/{a.get('wa') or WA}?text={quote(msg)}"
 
 def card(x):
@@ -277,7 +281,7 @@ def build_listing(x):
     first = a.get('n', '').split(' ')[0]
     agent = f"""<aside class="agent"><img src="/{e(a.get('img', 'img/logo.png'))}" alt="{e(a.get('n', ''))}" width="72" height="72">
 <div><b>{e(a.get('n', 'Khawla Real Estate'))}</b><br><small>{t("Khawla Real Estate", "خولة للعقارات")} · RERA {e(a.get('lic', 'B201804/0115'))}</small></div>
-<a class="btn wa" href="{wa_link(x)}" rel="noopener">{t("WhatsApp " + first, "واتساب " + first)}</a>{f'<a class="btn o" href="mailto:{a["em"]}?subject={quote("Enquiry: " + x.h1 + " (Ref " + x.id + ")")}">✉ {e(a["em"])}</a>' if a.get("em") else ""}
+<a class="btn wa" href="{wa_link(x)}" rel="noopener">{t("WhatsApp " + first, "واتساب " + first)}</a>{f'<a class="btn o" href="mailto:{a["em"]}?subject={quote("Enquiry: " + x.h1 + " (Ref " + x.id + ")")}&amp;body={quote(enq_msg(x))}">✉ {e(a["em"])}</a>' if a.get("em") else ""}
 <a class="btn o" href="/#p-{x.id}">{t("All photos &amp; book a viewing", "كل الصور وحجز معاينة")}</a>
 <div class="shr"><b>{t("Share this property", "شارك هذا العقار")}</b>
 <a class="btn wa" href="https://wa.me/?text={quote(H1(x) + ' – ' + PRICE(x) + chr(10) + SITE + P(x.url))}" target="_blank" rel="noopener">{t("Share on WhatsApp", "مشاركة عبر واتساب")}</a>

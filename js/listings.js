@@ -49,7 +49,7 @@ const awa=x=>agentOf(x).wa||WA;
 const ttUrl=h=>`https://www.tiktok.com/@${encodeURIComponent(h)}`;
 const igUrl=h=>`https://www.instagram.com/${encodeURIComponent(h)}/`;
 const shareWa=x=>'https://wa.me/?text='+encodeURIComponent(x.ti+' – '+x.ln+', BHD '+fmt(x.pr)+(x.per==='monthly'?'/month':'')+'\n'+shareUrl(x));
-const waMsg=x=>`Hello Khawla Real Estate${agentOf(x).n?', '+agentOf(x).n:''}. I am interested in: ${x.ti} (${x.t}, ${x.ln}, BHD ${fmt(x.pr)}${x.per==='monthly'?'/month':''}). Ref ${x.id}. ${shareUrl(x)}`;
+const waMsg=x=>`Hello Khawla Real Estate${agentOf(x).n?', '+agentOf(x).n:''}. I am interested in: ${x.ti} (${x.t}, ${x.ln}, BHD ${fmt(x.pr)}${x.per==='monthly'?'/month':''}).\nRef: ${x.id}\nLink: ${shareUrl(x)}\nMy name: `;
 
 function card(x){
  const a=agentOf(x);
@@ -124,7 +124,7 @@ function similar(x){
 function mortCalc(){const o=$('#mout');if(!o)return;const P=+o.dataset.pr*(1-(+$('#mdp').value||0)/100),n=(+$('#myr').value||25)*12,i=(+$('#mrt').value||0)/1200;
  const m=i?P*i/(1-Math.pow(1+i,-n)):P/n;o.innerHTML=both(`About <b>BHD ${fmt(Math.round(m))}</b> a month · loan BHD ${fmt(Math.round(P))}`,`حوالي <b>${fmt(Math.round(m))} د.ب</b> شهرياً · مبلغ التمويل ${fmt(Math.round(P))} د.ب`)}
 function bookLink(){const g=$('#bkgo');if(!g)return;const x=ALL.find(y=>y.id===g.dataset.ref);const d=$('#bkd').value,t=$('#bkt').value;
- g.href=`https://wa.me/${g.dataset.ag}?text=${encodeURIComponent(`Hello ${agentOf(x).n}, I would like to view this property${d?` on ${new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}`:''} at ${t}: ${x.ti} (Ref ${x.id}). ${shareUrl(x)}`)}`}
+ g.href=`https://wa.me/${g.dataset.ag}?text=${encodeURIComponent(`Hello ${agentOf(x).n}, I would like to view this property${d?` on ${new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}`:''} at ${t}: ${x.ti}.\nRef: ${x.id}\nLink: ${shareUrl(x)}\nMy name: `)}`}
 document.addEventListener('input',e=>{if(e.target.closest('.mort'))mortCalc();if(e.target.closest('.book'))bookLink()});
 document.addEventListener('change',e=>{if(e.target.closest('.book'))bookLink()});
 function openP(id){
