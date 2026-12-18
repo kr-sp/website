@@ -113,7 +113,7 @@ function fillSelects(){
 }
 function agentsBar(){
  const ids=Object.keys(DB.agents).filter(id=>ALL.some(x=>x.ag===id));
- if($('#agrid'))$('#agrid').innerHTML=ids.map(id=>{const a=DB.agents[id];const n=ALL.filter(x=>x.ag===id).length;const msg=encodeURIComponent(`Hello, I would like to speak with ${a.n} from Khawla Real Estate.`);return `<div class="acard"><img src="${esc(a.img)}" alt=""><b>${esc(a.n)}</b><small>${n} ${both('listings','عقار')}${a.exp?' · '+both('Since '+a.exp,'منذ '+a.exp):''}</small>${a.areas?`<small class="aar">${esc(a.areas)}</small>`:''}${a.lic?`<small>${both('RERA licence','ترخيص ريرا')} <span dir="ltr">${esc(a.lic)}</span></small>`:''}<div class="ab"><a class="btn" href="#agent-${id}">${both('View listings','عرض العقارات')}</a><a class="btn wa" href="https://wa.me/${a.wa||WA}?text=${msg}" target="_blank" rel="noopener">${ic.wa}${both('WhatsApp','واتساب')}</a>${a.ig?`<a class="icb" href="${igUrl(a.ig)}" target="_blank" rel="noopener" title="@${esc(a.ig)}" aria-label="Instagram">${ic.ig}</a>`:''}${a.tt?`<a class="icb" href="${ttUrl(a.tt)}" target="_blank" rel="noopener" title="@${esc(a.tt)}" aria-label="TikTok">${ic.tt}</a>`:''}</div></div>`}).join('');
+ if($('#agrid'))$('#agrid').innerHTML=ids.map(id=>{const a=DB.agents[id];const n=ALL.filter(x=>x.ag===id).length;const msg=encodeURIComponent(`Hello, I would like to speak with ${a.n} from Khawla Real Estate.`);return `<div class="acard"><img src="${esc(a.img)}" alt=""><b>${esc(a.n)}</b>${a.ti?`<small class="ati">${both(a.ti,a.tia||a.ti)}</small>`:''}<small>${n} ${both('listings','عقار')}${a.exp?' · '+both('Since '+a.exp,'منذ '+a.exp):''}</small>${a.areas?`<small class="aar">${esc(a.areas)}</small>`:''}${a.lic?`<small>${both('RERA licence','ترخيص ريرا')} <span dir="ltr">${esc(a.lic)}</span></small>`:''}<div class="ab"><a class="btn" href="#agent-${id}">${both('View listings','عرض العقارات')}</a><a class="btn wa" href="https://wa.me/${a.wa||WA}?text=${msg}" target="_blank" rel="noopener">${ic.wa}${both('WhatsApp','واتساب')}</a>${a.ig?`<a class="icb" href="${igUrl(a.ig)}" target="_blank" rel="noopener" title="@${esc(a.ig)}" aria-label="Instagram">${ic.ig}</a>`:''}${a.tt?`<a class="icb" href="${ttUrl(a.tt)}" target="_blank" rel="noopener" title="@${esc(a.tt)}" aria-label="TikTok">${ic.tt}</a>`:''}</div></div>`}).join('');
 }
 
 /* detail */
@@ -155,8 +155,9 @@ function openP(id){
    <aside class="dagent">
     ${a.img?`<img src="${esc(a.img)}" alt="">`:''}
     <b>${esc(a.n)}</b>
+    ${a.ti?`<small class="ati">${both(a.ti,a.tia||a.ti)}</small>`:''}
     <small>${a.sa?both('SuperAgent','وسيط مميز')+' · ':''}${a.exp?both('Since '+a.exp,'منذ '+a.exp):''}</small>
-    ${a.lic?`<small>${both('RERA licence','ترخيص ريرا')} <span dir="ltr">${esc(a.lic)}</span></small>`:''}
+    ${a.lang?`<small>${both('Speaks '+a.lang,'تتحدث الإنجليزية')}</small>`:''}${a.lic?`<small>${both('RERA licence','ترخيص ريرا')} <span dir="ltr">${esc(a.lic)}</span></small>`:''}
     <a class="btn wa" href="https://wa.me/${awa(x)}?text=${encodeURIComponent(waMsg(x))}">${ic.wa}${both('WhatsApp','واتساب')}</a>
     <a class="btn o" href="tel:+${awa(x)}">${ic.phone}${both('Call','اتصال')} <span dir="ltr">+${awa(x).slice(0,3)} ${awa(x).slice(3,7)} ${awa(x).slice(7)}</span></a>
     ${a.em?`<a class="elink" href="mailto:${esc(a.em)}?subject=${encodeURIComponent('Enquiry: '+x.ti+' (Ref '+x.id+')')}&body=${encodeURIComponent(waMsg(x))}">✉ ${esc(a.em)}</a>`:''}

@@ -182,7 +182,7 @@ def page(path, title, desc, body, *, h1=None, ld=None, og_img="/img/bahrain_bay.
 <meta property="og:image" content="{SITE}{og_img}"><meta property="og:url" content="{canon}"><meta property="og:locale" content="{"ar_BH" if AR() else "en_BH"}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/logo.png"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Montserrat:wght@400;500;600&family=Amiri:wght@400;700&display=swap">
-<link rel="stylesheet" href="{CSS}?v=20261218d"><script src="/assets/pages.js" defer></script><script src="/assets/track.js" defer></script>{lds}</head>
+<link rel="stylesheet" href="{CSS}?v=20261219a"><script src="/assets/pages.js" defer></script><script src="/assets/track.js" defer></script>{lds}</head>
 <body><header class="top"><a class="logos" href="{home}"><img src="/img/logo.png" alt="Khawla Real Estate" height="44"><img src="/img/sahala_logo.jpg" alt="Sahala Properties" height="44"></a>
 <nav><a href="{P('/rent/')}">{t("Rent", "إيجار")}</a><a href="{P('/buy/')}">{t("Buy", "شراء")}</a><a href="{P('/commercial/')}">{t("Commercial", "تجاري")}</a><a href="{P('/areas/')}">{t("Areas", "المناطق")}</a><a href="/#sahala">{t("Property Management", "إدارة العقارات")}</a><a href="/#interior">{t("Interior Design", "التصميم الداخلي")}</a><a href="/#contact">{t("Contact", "تواصل")}</a>{sw}</nav></header>
 <main class="wrap">{bc}{f'<h1>{e(h1)}</h1>' if h1 else ''}{body}{first_look()}</main>
@@ -280,13 +280,14 @@ def build_listing(x):
     if len(similar) < 3: similar += [y for y in ALL if y.id != x.id and y.rent == x.rent and y.b == x.b and y not in similar][:6 - len(similar)]
     first = a.get('n', '').split(' ')[0]
     agent = f"""<aside class="agent"><img src="/{e(a.get('img', 'img/logo.png'))}" alt="{e(a.get('n', ''))}" width="72" height="72">
-<div><b>{e(a.get('n', 'Khawla Real Estate'))}</b><br><small>{t("Khawla Real Estate", "خولة للعقارات")} · RERA {e(a.get('lic', 'B201804/0115'))}</small></div>
+<div><b>{e(a.get('n', 'Khawla Real Estate'))}</b><br>{('<small class="ati">' + e(t(a['ti'], a.get('tia', a['ti']))) + '</small><br>') if a.get('ti') else ''}<small>{t("Khawla Real Estate", "خولة للعقارات")} · RERA {e(a.get('lic', 'B201804/0115'))}</small></div>
 <a class="btn wa" href="{wa_link(x)}" rel="noopener">{t("WhatsApp " + first, "واتساب " + first)}</a>{f'<a class="elink" href="mailto:{a["em"]}?subject={quote("Enquiry: " + x.h1 + " (Ref " + x.id + ")")}&amp;body={quote(enq_msg(x))}">✉ {e(a["em"])}</a>' if a.get("em") else ""}
 <a class="btn o" href="/#p-{x.id}">{t("All photos &amp; book a viewing", "كل الصور وحجز معاينة")}</a>
 <div class="shr"><b>{t("Share this property", "شارك هذا العقار")}</b>
 <a class="btn wa" href="https://wa.me/?text={quote(H1(x) + ' – ' + PRICE(x) + chr(10) + SITE + P(x.url))}" target="_blank" rel="noopener">{t("Share on WhatsApp", "مشاركة عبر واتساب")}</a>
 <button class="btn o" type="button" data-copy="{SITE}{P(x.url)}">{t("Copy link", "نسخ الرابط")}</button>
-<button class="btn o nat" type="button" hidden data-native="{SITE}{P(x.url)}" data-title="{e(H1(x))}">{t("Instagram &amp; more", "إنستغرام والمزيد")}</button></div></aside>"""
+<button class="btn o nat" type="button" hidden data-native="{SITE}{P(x.url)}" data-title="{e(H1(x))}">{t("Instagram &amp; more", "إنستغرام والمزيد")}</button></div></aside>
+<div class="sticky-wa"><a class="btn wa" href="{wa_link(x)}" rel="noopener">{t("WhatsApp " + first, "واتساب " + first)}</a><a class="btn o" href="/#p-{x.id}">{t("Book a viewing", "احجز معاينة")}</a></div>"""
     dp = deal_path(x)
     crumbs = [(t("Home", "الرئيسية"), "/"), (deal_name(x), dp), (area_t(x.ln), f"{dp}{slug(x.ln)}/"), (H1(x), x.url)]
     if AR():

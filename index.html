@@ -458,6 +458,25 @@ nav[aria-label="Main"] a.on{opacity:1;text-decoration:underline;text-underline-o
 #interior .igg .igw{position:relative;height:430px;overflow:hidden;border-radius:14px;border:1px solid #e2d6c3;background:#f3ede4}
 #interior .igg .igw iframe{position:absolute;top:-58px;left:0;width:100%;height:620px;border:0!important;border-radius:0;mix-blend-mode:multiply}
 @media(max-width:900px){#interior .igg .igw{height:auto;aspect-ratio:4/5}}
+.ati{color:#b08d57!important;font-weight:600;letter-spacing:.02em}
+
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:1200px;margin:22px auto 0;padding:0 24px}
+.trust div{background:#fff;border:1px solid #e6e6ee;border-radius:12px;padding:14px 10px;text-align:center}
+.trust b{display:block;font-family:"EB Garamond",Georgia,serif;font-size:28px;color:#1c2a5a;line-height:1.1}
+.trust span{font-size:13px;color:#5b5b66}.trust b span{font-size:inherit;color:inherit}
+@media(max-width:700px){.trust{grid-template-columns:repeat(2,1fr)}}
+.sa-why{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;margin:34px 0;align-items:start}
+.sa-why ul{margin:10px 0 0;padding-inline-start:20px;line-height:1.7}
+.sa-gr{margin-top:20px;padding:16px 18px;border-inline-start:3px solid #c9a24a;background:rgba(201,162,74,.08);border-radius:6px}
+.sa-gr p{margin:6px 0 0}
+.sa-stmt{background:#fff;color:#222;border-radius:12px;padding:18px 20px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.sa-stmt-h{display:flex;justify-content:space-between;align-items:center}
+.sa-stmt-h em{font-style:normal;font-size:11px;letter-spacing:.12em;color:#9a7b2a;border:1px solid #c9a24a;border-radius:4px;padding:2px 6px}
+.sa-stmt table{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:14px}
+.sa-stmt td{padding:7px 0;border-bottom:1px solid #eee}.sa-stmt td+td{text-align:end;white-space:nowrap}
+.sa-stmt tr.tot td{font-weight:700;border-bottom:0;color:#1c2a5a}
+.sa-stmt small{color:#777}
+@media(max-width:820px){.sa-why{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -482,6 +501,12 @@ nav[aria-label="Main"] a.on{opacity:1;text-decoration:underline;text-underline-o
 </header>
 
 <main id="top">
+<section class="trust" aria-label="Why Khawla and Sahala">
+ <div><b><span lang="en">Since 1991</span><span lang="ar">منذ ١٩٩١</span></b><span lang="en">Serving Bahrain</span><span lang="ar">في خدمة البحرين</span></div>
+ <div><b>Top 50</b><span lang="en">SuperAgents in Bahrain</span><span lang="ar">أفضل ٥٠ وسيطاً في البحرين</span></div>
+ <div><b>100+</b><span lang="en">Properties managed by Sahala</span><span lang="ar">عقار تديره سهالة</span></div>
+ <div><b>RERA</b><span lang="en">Licensed by RERA</span><span lang="ar">مرخصة من ريرا</span></div>
+</section>
 <section class="doors" aria-label="Choose a company">
  <a class="door kh-door flip" href="#listings">
   <img class="door-bg" src="img/bahrain_bay.jpg" alt="" style="object-position:68% 40%">
@@ -627,6 +652,34 @@ nav[aria-label="Main"] a.on{opacity:1;text-decoration:underline;text-underline-o
    <div><svg viewBox="0 0 40 40"><path d="M10 4 H25 L32 11 V36 H10 Z M25 4 V11 H32"/><path d="M15 19 H27 M15 25 H27 M15 31 H22"/></svg><h3><span lang="en">Owner statements</span><span lang="ar">كشوفات الملاك</span></h3><p><span lang="en">A statement on our letterhead showing rent in, costs out, our fee and the balance due to you.</span><span lang="ar">كشف على ورق الشركة يبين الإيجار المحصل والمصاريف وأتعابنا والرصيد المستحق لك.</span></p></div>
    <div><svg viewBox="0 0 40 40"><circle cx="15" cy="14" r="5"/><path d="M5 33 c1-7 5-10 10-10 s9 3 10 10"/><circle cx="28" cy="15" r="4"/><path d="M27 23 c4 0 7 3 8 9"/></svg><h3><span lang="en">Tenant care</span><span lang="ar">خدمة المستأجرين</span></h3><p><span lang="en">One point of contact for the tenant, from move-in to renewal or handover.</span><span lang="ar">جهة تواصل واحدة للمستأجر من الاستلام حتى التجديد أو التسليم.</span></p></div>
   </div>
+  <div class="sa-why">
+   <div>
+    <h3><span lang="en">Why owners choose Sahala</span><span lang="ar">لماذا يختار الملاك سهالة</span></h3>
+    <ul>
+     <li><span lang="en">100+ properties managed across Bahrain</span><span lang="ar">أكثر من ١٠٠ عقار تحت إدارتنا في البحرين</span></li>
+     <li><span lang="en">Tenants found through Khawla Real Estate, a Top 50 SuperAgent since 1991</span><span lang="ar">نجد المستأجرين عبر خولة للعقارات، من أفضل ٥٠ وسيطاً ومنذ ١٩٩١</span></li>
+     <li><span lang="en">Licensed property manager, RERA PM202508/1158</span><span lang="ar">مدير عقارات مرخص، ريرا PM202508/1158</span></li>
+     <li><span lang="en">Every dinar in and out recorded, with a monthly statement</span><span lang="ar">كل دينار مسجّل دخولاً وخروجاً، مع كشف شهري</span></li>
+     <li><span lang="en">One contact for rent, bills, repairs and renewals</span><span lang="ar">جهة واحدة للإيجار والفواتير والصيانة والتجديد</span></li>
+    </ul>
+    <div class="sa-gr">
+     <h3><span lang="en">Golden Residency through property</span><span lang="ar">الإقامة الذهبية عبر العقار</span></h3>
+     <p><span lang="en">Owners of property in Bahrain worth BD 130,000 or more may qualify for the Golden Residence Visa. We can help you find a qualifying property and prepare the paperwork. Subject to official approval.</span><span lang="ar">قد يتأهل ملاك العقارات في البحرين بقيمة ١٣٠٬٠٠٠ دينار أو أكثر لتأشيرة الإقامة الذهبية. نساعدك في إيجاد عقار مؤهل وتجهيز الأوراق. يخضع للموافقة الرسمية.</span></p>
+    </div>
+   </div>
+   <div class="sa-stmt" aria-label="Sample owner statement">
+    <div class="sa-stmt-h"><b><span lang="en">Owner statement</span><span lang="ar">كشف المالك</span></b><em><span lang="en">SAMPLE</span><span lang="ar">نموذج</span></em></div>
+    <small><span lang="en">Flat 12, Juffair · November</span><span lang="ar">شقة ١٢، الجفير · نوفمبر</span></small>
+    <table>
+     <tr><td><span lang="en">Rent received</span><span lang="ar">الإيجار المستلم</span></td><td dir="ltr">BD 450.000</td></tr>
+     <tr><td><span lang="en">Electricity and water</span><span lang="ar">الكهرباء والماء</span></td><td dir="ltr">− BD 38.500</td></tr>
+     <tr><td><span lang="en">AC service</span><span lang="ar">صيانة المكيف</span></td><td dir="ltr">− BD 15.000</td></tr>
+     <tr><td><span lang="en">Management fee</span><span lang="ar">رسوم الإدارة</span></td><td dir="ltr">− BD 45.000</td></tr>
+     <tr class="tot"><td><span lang="en">Paid to you</span><span lang="ar">المحوّل لك</span></td><td dir="ltr">BD 351.500</td></tr>
+    </table>
+    <small class="sa-note"><span lang="en">Example figures only, to show the format.</span><span lang="ar">أرقام توضيحية فقط لعرض الشكل.</span></small>
+   </div>
+  </div>
   <form class="sa-est" id="saest">
    <div><h3><span lang="en">What will my flat rent for?</span><span lang="ar">كم سيكون إيجار شقتي؟</span></h3>
    <p><span lang="en">Tell us about your property and we'll send you a free rent estimate on WhatsApp.</span><span lang="ar">أخبرنا عن عقارك وسنرسل لك تقديراً مجانياً للإيجار عبر واتساب.</span></p></div>
@@ -648,7 +701,7 @@ nav[aria-label="Main"] a.on{opacity:1;text-decoration:underline;text-underline-o
   <div class="sa-contact">
    <div><b><span lang="en">Mobile and WhatsApp</span><span lang="ar">الجوال وواتساب</span></b><a href="tel:+97336634994" dir="ltr">+973 3663 4994</a></div>
    <div><b><span lang="en">Office</span><span lang="ar">المكتب</span></b><a href="tel:+97313300603" dir="ltr">+973 1330 0603</a></div>
-   <div><b><span lang="en">Email</span><span lang="ar">البريد الإلكتروني</span></b><a href="mailto:sahala.bh@hotmail.com">sahala.bh@hotmail.com</a></div>
+   <div><b><span lang="en">Email</span><span lang="ar">البريد الإلكتروني</span></b><a href="mailto:info@kr-sp.com">info@kr-sp.com</a></div>
    <div><b>Instagram</b><a href="https://www.instagram.com/sahala.properties/" dir="ltr">@sahala.properties</a></div>
    <div><b><span lang="en">Post</span><span lang="ar">العنوان البريدي</span></b><span><span lang="en">PO Box 39165, Kingdom of Bahrain</span><span lang="ar">ص.ب ٣٩١٦٥، مملكة البحرين</span></span></div>
    <div><b><span lang="en">Licensed by RERA</span><span lang="ar">مرخصة من مؤسسة التنظيم العقاري</span></b><img src="img/sahala_rera_qr.jpg" alt="Sahala Properties RERA licence QR code"><span style="font-size:14px"><span lang="en">Scan to verify our licence.</span><span lang="ar">امسح الرمز للتحقق من الترخيص.</span></span></div>
@@ -724,7 +777,7 @@ nav[aria-label="Main"] a.on{opacity:1;text-decoration:underline;text-underline-o
    <p class="lead"><span lang="en">Looking for a home, or an owner looking for management? Fill this in and it opens WhatsApp with your message ready to send to our team.</span><span lang="ar">تبحث عن سكن، أو مالك تبحث عن إدارة لعقارك؟ املأ النموذج وسيفتح واتساب برسالتك جاهزة للإرسال إلى فريقنا.</span></p>
    <div class="contact">
     <a href="tel:+97336634994"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span dir="ltr">+973 3663 4994</span></a>
-    <a href="mailto:Khawlarealestate@outlook.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Khawlarealestate@outlook.com</a>
+    <a href="mailto:info@kr-sp.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>info@kr-sp.com</a>
     <a href="https://www.instagram.com/khawlarealestate/"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg>@khawlarealestate</a>
     <span><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span lang="en">Riffa, Bu Kowarah, Bahrain</span><span lang="ar">الرفاع، بوكوارة، البحرين</span></span>
    </div>
@@ -754,7 +807,7 @@ nav[aria-label="Main"] a.on{opacity:1;text-decoration:underline;text-underline-o
      <p class="cr"><span lang="en">CR No.</span><span lang="ar">سجل تجاري رقم</span> <span dir="ltr">25342-1</span><br><span lang="en">RERA Licence No.</span><span lang="ar">رقم ترخيص RERA</span> <span dir="ltr">B201804/0115</span></p>
      <span><a class="ic" href="https://www.instagram.com/khawlarealestate/" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" class="ln"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor"/></svg></a><a href="https://www.instagram.com/khawlarealestate/" dir="ltr">@khawlarealestate</a></span>
      <span><a class="ic" href="https://www.tiktok.com/@khawla.real.estate" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" class="fl"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .8.1V9.2a6.3 6.3 0 1 0 5.4 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8a4.7 4.7 0 0 1-4.7-4.8z"/></svg></a><a href="https://www.tiktok.com/@khawla.real.estate" dir="ltr">@khawla.real.estate</a></span>
-     <span><a class="ic" href="mailto:Khawlarealestate@outlook.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" class="ln"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a><a href="mailto:Khawlarealestate@outlook.com" dir="ltr">Khawlarealestate@outlook.com</a></span>
+     <span><a class="ic" href="mailto:info@kr-sp.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" class="ln"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a><a href="mailto:info@kr-sp.com" dir="ltr">info@kr-sp.com</a></span>
     </div>
     <figure class="qrc"><img src="img/rera_qr.jpg" alt="Khawla Real Estate RERA licence QR code"><figcaption><span lang="en">RERA licensed. Scan to verify</span><span lang="ar">مرخصة من RERA. امسح للتحقق</span></figcaption></figure>
    </div>
@@ -765,7 +818,7 @@ nav[aria-label="Main"] a.on{opacity:1;text-decoration:underline;text-underline-o
     <div class="flinks">
      <p class="cr"><span lang="en">CR No.</span><span lang="ar">سجل تجاري رقم</span> <span dir="ltr">140450-1</span><br><span lang="en">RERA Licence No.</span><span lang="ar">رقم ترخيص RERA</span> <span dir="ltr">PM202508/1158</span></p>
      <span><a class="ic" href="https://www.instagram.com/sahala.properties/" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" class="ln"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor"/></svg></a><a href="https://www.instagram.com/sahala.properties/" dir="ltr">@sahala.properties</a></span>
-     <span><a class="ic" href="mailto:sahala.bh@hotmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" class="ln"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a><a href="mailto:sahala.bh@hotmail.com" dir="ltr">sahala.bh@hotmail.com</a></span>
+     <span><a class="ic" href="mailto:info@kr-sp.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" class="ln"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a><a href="mailto:info@kr-sp.com" dir="ltr">info@kr-sp.com</a></span>
     </div>
     <figure class="qrc"><img src="img/sahala_rera_qr.jpg" alt="Sahala Properties RERA licence QR code"><figcaption><span lang="en">RERA licensed. Scan to verify</span><span lang="ar">مرخصة من RERA. امسح للتحقق</span></figcaption></figure>
    </div>
@@ -815,7 +868,7 @@ document.getElementById('f').addEventListener('submit',e=>{
 });
 }
 </script>
-<script src="js/listings.js?v=20261218c"></script>
+<script src="js/listings.js?v=20261219a"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>{const f=document.getElementById('saest');if(f)f.addEventListener('submit',e=>{e.preventDefault();const g=i=>document.getElementById(i).value;
 const m=`Hello Sahala, I would like a free rent estimate for my property.\nArea/building: ${g('se-area')}\nBedrooms: ${g('se-beds')}\nFurnishing: ${g('se-furn')}${g('se-size')?`\nSize: ${g('se-size')} m²`:''}`;
