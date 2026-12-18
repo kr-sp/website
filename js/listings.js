@@ -126,12 +126,12 @@ document.addEventListener('input',e=>{if(e.target.closest('.mort'))mortCalc();if
 document.addEventListener('change',e=>{if(e.target.closest('.book'))bookLink()});
 function openP(id){
  const x=ALL.find(y=>y.id===id);if(!x)return;
- const NG=(PK&&PK[x.id]&&PK[x.id].g.length)||x.nimg,NS=NG+(x.v?1:0);
+ const NG=(PK&&PK[x.id]&&PK[x.id].g.length)||x.nimg,NS=NG;const EMB=/kr-sp\.com$/.test(location.hostname)||location.hostname==='localhost';
  const a=agentOf(x);const f=FURN[x.f];
  const am=x.am.map(i=>DB.amen[i]).filter(Boolean);
  $('#pdbody').innerHTML=`
-  <div class="dgw"><div class="dgal" tabindex="0" aria-label="Photos">${Array.from({length:NG},(_,i)=>`<img data-pk="g:${esc(x.id)}:${i}" alt="Photo ${i+1}">`).join('')}${x.v?`<a class="vslide" href="https://youtu.be/${esc(x.v)}" target="_blank" rel="noopener"><img data-pk="g:${esc(x.id)}:0" alt=""><span class="vplay">${ic.play}</span><b>${both('Watch the video tour','شاهد جولة الفيديو')}</b></a>`:''}</div>${NS>1?`<button type="button" class="garr gl" data-g="-1" aria-label="Previous photo">‹</button><button type="button" class="garr gr" data-g="1" aria-label="Next photo">›</button><span class="gcnt">1 / ${NS}</span>`:''}</div>
-  <div class="dnav" style="justify-content:center"><span>${both(`${NG} photos`,`${NG} صورة`)}${x.v?both(' · video tour at the end',' · جولة فيديو في النهاية'):''}</span></div>
+  <div class="dgw"><div class="dgal" tabindex="0" aria-label="Photos">${Array.from({length:NG},(_,i)=>`<img data-pk="g:${esc(x.id)}:${i}" alt="Photo ${i+1}">`).join('')}</div>${NS>1?`<button type="button" class="garr gl" data-g="-1" aria-label="Previous photo">‹</button><button type="button" class="garr gr" data-g="1" aria-label="Next photo">›</button><span class="gcnt">1 / ${NS}</span>`:''}</div>
+  ${x.v?(EMB?`<div class="dvid"><iframe src="https://www.youtube-nocookie.com/embed/${esc(x.v)}?rel=0&modestbranding=1&playsinline=1" title="Video tour" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:`<a class="dvid out" href="https://youtu.be/${esc(x.v)}" target="_blank" rel="noopener">${ic.play}${both('Play the video tour','شغّل جولة الفيديو')}</a>`):''}
   <div class="dgrid">
    <div>
     <p class="dcat">${both(...CAT[x.c])} · ${esc(x.t)} · Ref ${esc(x.id)}</p>
@@ -139,7 +139,6 @@ function openP(id){
     <p class="dloc">${esc(x.lf)}</p>
     <div class="pprice big">${priceHTML(x)}</div>
     <div class="pfacts big"><span>${ic.bed}${bedsTxt(x)}</span><span>${ic.bath}${esc(x.ba)} ${both('bath','حمام')}</span><span>${ic.area}${esc(x.sz)} m²</span>${f?`<span>${both(...f)}</span>`:''}${x.u==='inclusive'?`<span>${both('Bills included','شامل الفواتير')}</span>`:''}</div>
-    ${x.v?`<a class="btn vbtn" href="https://youtu.be/${esc(x.v)}">${ic.play}${both('Watch the video tour','شاهد جولة الفيديو')}</a>`:''}
     <button type="button" class="btn o dfav pfav${FAV.includes(x.id)?' on':''}" data-fav="${esc(x.id)}">${HEART}${both('Save to my shortlist','أضف إلى قائمتي')}</button>
     <div class="book"><h3>${both('Book a viewing','احجز موعد معاينة')}</h3>
      <div class="brow"><label>${both('Day','اليوم')}<input type="date" id="bkd" min="${new Date().toLocaleDateString('en-CA')}"></label>

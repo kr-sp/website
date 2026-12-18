@@ -146,7 +146,7 @@ def page(path, title, desc, body, *, h1=None, ld=None, og_img="/img/bahrain_bay.
 <meta property="og:image" content="{SITE}{og_img}"><meta property="og:url" content="{canon}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/logo.png"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Montserrat:wght@400;500;600&family=Amiri:wght@400;700&display=swap">
-<link rel="stylesheet" href="{CSS}">{lds}</head>
+<link rel="stylesheet" href="{CSS}"><script src="/assets/pages.js" defer></script>{lds}</head>
 <body><header class="top"><a class="logos" href="/"><img src="/img/logo.png" alt="Khawla Real Estate" height="44"><img src="/img/sahala_logo.jpg" alt="Sahala Properties" height="44"></a>
 <nav><a href="/rent/">Rent <span lang="ar">إيجار</span></a><a href="/buy/">Buy <span lang="ar">بيع</span></a><a href="/commercial/">Commercial</a><a href="/areas/">Areas <span lang="ar">المناطق</span></a><a href="/#contact">Contact</a></nav></header>
 <main class="wrap">{bc}{f'<h1>{e(h1)}</h1>' if h1 else ''}{body}</main>
@@ -167,9 +167,11 @@ def wa_link(x):
 def card(x):
     feat = '<span class="b feat">★ Featured</span>' if x.id in FEAT else ""
     vid = '<span class="b vid">▶ Video</span>' if x.v else ""
-    img = f'<img src="{x.photo(0)}" alt="{e(x.h1)}" loading="lazy" width="320" height="213">' if x.nphotos else ""
+    n = min(3, x.nphotos)
+    img = "".join(f'<img src="{x.photo(k)}" alt="{e(x.h1)}{" photo " + str(k + 1) if k else ""}" loading="lazy" width="320" height="213"{"" if k == 0 else " hidden"}>' for k in range(n))
+    nav = '<button type="button" class="sa l" aria-label="Previous photo">‹</button><button type="button" class="sa r" aria-label="Next photo">›</button><span class="dots">' + "<i></i>" * n + "</span>" if n > 1 else ""
     facts = " · ".join(f for f in [x.beds_en or "", f"{x.ba} bath" if x.ba else "", f"{x.sz} m²" if x.sz else "", FURN.get(x.f, ("", ""))[0]] if f)
-    return f"""<article class="card"><a href="{x.url}"><div class="ph">{img}{feat}{vid}</div>
+    return f"""<article class="card"><div class="ph sl"><a href="{x.url}" tabindex="-1">{img}</a>{nav}{feat}{vid}</div><a href="{x.url}">
 <div class="cb"><p class="pr">{e(x.price_en)}</p><h3>{e(x.h1)}</h3><p class="ar" lang="ar" dir="rtl">{e(x.h1_ar)}</p><p class="fx">{e(facts)}</p></div></a></article>"""
 
 def grid(xs): return '<div class="grid">' + "".join(card(x) for x in xs) + "</div>"
@@ -201,7 +203,11 @@ def build_listing(x):
              ("Bills", "Included" if x.u == "inclusive" else "", "الفواتير", "شاملة" if x.u == "inclusive" else ""),
              ("Reference", x.id, "الرقم المرجعي", x.id), ("Listed", x.dt, "تاريخ الإعلان", x.dt)]
     rows = "".join(f"<tr><th>{k}</th><td>{e(v)}</td><td lang='ar' dir='rtl'>{e(av)}</td><th lang='ar' dir='rtl'>{ak}</th></tr>" for k, v, ak, av in facts if v)
-    photos = "".join(f'<img src="{x.photo(k)}" alt="{e(x.h1)} photo {k+1}" loading="{"eager" if k == 0 else "lazy"}" width="640" height="480">' for k in range(x.nphotos))
+    photos = "".join(f'<img src="{x.photo(k)}" alt="{e(x.h1)} photo {k+1}" loading="{"eager" if k == 0 else "lazy"}" width="640" height="480"{"" if k == 0 else " hidden"}>' for k in range(x.nphotos))
+    if x.nphotos > 1:
+        photos += '<button type="button" class="sa l" aria-label="Previous photo">‹</button><button type="button" class="sa r" aria-label="Next photo">›</button>' + f'<span class="cnt">1 / {x.nphotos}</span>'
+    vframe = (f'<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/{e(x.v)}?rel=0&amp;modestbranding=1&amp;playsinline=1" title="Video tour of {e(x.h1)}" loading="lazy" '
+              'allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>') if x.v else ""
     golden = ""
     if not x.rent and x.pr >= GOLDEN:
         golden = f'<p class="note">At BHD {money(x.pr)} this property is above the BD 130,000 property threshold for Bahrain Golden Residency (other conditions apply). <span lang="ar" dir="rtl">السعر أعلى من حد 130,000 دينار للإقامة الذهبية في البحرين (تطبق شروط أخرى).</span></p>'
@@ -213,7 +219,7 @@ def build_listing(x):
     intro_ar = (f"{x.h1_ar}، بسعر {x.price_ar}{' شامل الفواتير' if x.u == 'inclusive' else ''}. "
                 f"{(str(x.sz) + ' متر مربع. ') if x.sz else ''}يعرضها {a.get('n', 'خولة للعقارات')} من خولة للعقارات، وسيط عقاري مرخص من مؤسسة التنظيم العقاري.")
     amen = ("<h2>Amenities <span lang='ar'>المرافق</span></h2><ul class='am'>" + "".join(f"<li>{e(m)}</li>" for m in x.am) + "</ul>") if x.am else ""
-    video = f'<p><a class="btn o" href="https://www.youtube.com/watch?v={e(x.v)}" rel="noopener">▶ Watch the video tour</a></p>' if x.v else ""
+    video = ""
     similar = [y for y in ALL if y.id != x.id and y.ln == x.ln and y.rent == x.rent][:6]
     if len(similar) < 3: similar += [y for y in ALL if y.id != x.id and y.rent == x.rent and y.b == x.b and y not in similar][:6 - len(similar)]
     agent = f"""<aside class="agent"><img src="/{e(a.get('img', 'img/logo.png'))}" alt="{e(a.get('n', ''))}" width="72" height="72">
@@ -227,7 +233,7 @@ def build_listing(x):
     desc = f"{x.h1}: {x.price_en}{', ' + furn[0].lower() if furn[0] else ''}{', ' + str(x.sz) + ' m²' if x.sz else ''}. {x.ti[:80]}. WhatsApp the agent directly. Ref {x.id}."
     body = f"""<p class="ar h1ar" lang="ar" dir="rtl">{e(x.h1_ar)}</p><p class="pr big">{e(x.price_en)} <span lang="ar" dir="rtl">{e(x.price_ar)}</span></p>
 {'<p class="feat-note">★ Featured property</p>' if x.id in FEAT else ''}
-<div class="gal">{photos}</div>
+<div class="gal sl big">{photos}</div>{vframe}
 <div class="two"><div><p class="lead">{e(x.ti)}</p><p>{e(intro)}</p><p lang="ar" dir="rtl">{e(intro_ar)}</p>{golden}{video}
 <table class="facts">{rows}</table>{amen}</div>{agent}</div>
 <h2>Similar properties <span lang="ar">عقارات مشابهة</span></h2>{grid(similar)}
