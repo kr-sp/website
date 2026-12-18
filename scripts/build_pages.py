@@ -16,6 +16,7 @@ data/featured.json is read (featured listings are kept and badged) but never wri
 import json, os, re, shutil, html, datetime
 from collections import Counter, defaultdict
 from PIL import Image
+from urllib.parse import quote
 
 SITE = "https://kr-sp.com"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -28,6 +29,7 @@ except Exception:
     FEAT = []
 AG = D["agents"]
 AMEN = D.get("amen", [])
+GUIDES = json.load(open("data/area_guides.json")) if os.path.exists("data/area_guides.json") else {}
 UPDATED = D.get("updated", datetime.date.today().isoformat())
 WA = "97336634994"
 GOLDEN = 130000
@@ -128,56 +130,97 @@ def build_photos():
     for f in os.listdir("photos"):
         if f"photos/{f}" not in want: os.remove(f"photos/{f}")
 
+# ---------- language ----------
+LANG = "en"
+def AR(): return LANG == "ar"
+def t(en, ar): return ar if AR() else en
+def P(path): return ("/ar" + path) if AR() else path
+AR_AMEN = {"Balcony": "شرفة", "Barbecue Area": "منطقة شواء", "Built in Wardrobes": "خزائن مدمجة", "Central A/C": "تكييف مركزي",
+    "Covered Parking": "موقف مغطى", "Private Gym": "نادٍ رياضي خاص", "Private Jacuzzi": "جاكوزي خاص", "Kitchen Appliances": "أجهزة مطبخ",
+    "Pets Allowed": "يسمح بالحيوانات الأليفة", "Shared Pool": "مسبح مشترك", "View of Water": "إطلالة على الماء", "Security": "أمن وحراسة",
+    "Shared Gym": "نادٍ رياضي مشترك", "Children's Pool": "مسبح أطفال", "Children's Play Area": "منطقة ألعاب أطفال", "Lobby in Building": "ردهة استقبال",
+    "Walk-in Closet": "غرفة ملابس", "Shared Spa": "سبا مشترك", "Maids Room": "غرفة خادمة", "Study": "غرفة مكتب", "Concierge": "خدمة الكونسيرج",
+    "View of Landmark": "إطلالة على معلم", "Maid Service": "خدمة تنظيف", "Private Garden": "حديقة خاصة", "Private Pool": "مسبح خاص"}
+def amen_t(a): return AR_AMEN.get(a, a) if AR() else a
+def area_t(a): return AR_AREA.get(a, a) if AR() else a
+def guide(area):
+    g = GUIDES.get(area)
+    if g and g.get("same_as"): return GUIDES.get(g["same_as"]), g["same_as"]
+    return g, area
+
 # ---------- layout ----------
 CSS = "/assets/pages.css"
-def page(path, title, desc, body, *, h1=None, ld=None, og_img="/img/bahrain_bay.jpg", crumbs=None):
-    canon = SITE + path
+TOP_AREAS = ["Al Juffair", "Seef", "Amwaj Islands", "Reef Island", "Bahrain Bay", "Marassi Al Bahrain", "Hidd", "Adliya", "Diyar Al Muharraq", "Sanabis", "Busaiteen", "Water Garden City"]
+def first_look():
+    opts = "".join(f'<option value="{e(a)}">{e(area_t(a))}</option>' for a in TOP_AREAS)
+    return f"""<section class="fl" id="first-look"><h2>{t("★ First Look: get new flats before Property Finder", "★ أول نظرة: احصل على العقارات الجديدة قبل بروبرتي فايندر")}</h2>
+<p>{t("Tell us what you want. When a matching home comes in, we send it to you on WhatsApp first, before it goes online.", "أخبرنا بما تبحث عنه، وعندما يتوفر عقار مناسب نرسله لك عبر واتساب أولاً قبل نشره.")}</p>
+<form class="flf" data-wa="{WA}" data-lang="{LANG}">
+<label>{t("Looking to", "أبحث عن")}<select name="deal"><option value="rent">{t("Rent", "إيجار")}</option><option value="buy">{t("Buy", "شراء")}</option></select></label>
+<label>{t("Area", "المنطقة")}<select name="area"><option value="">{t("Any area", "أي منطقة")}</option>{opts}</select></label>
+<label>{t("Bedrooms", "غرف النوم")}<select name="beds"><option value="">{t("Any", "أي عدد")}</option><option value="Studio">{t("Studio", "استوديو")}</option><option>1</option><option>2</option><option>3</option><option value="4+">4+</option></select></label>
+<label>{t("Budget (BHD)", "الميزانية (د.ب)")}<input name="budget" inputmode="numeric" placeholder="{t("e.g. 600 a month", "مثال: 600 شهرياً")}"></label>
+<label>{t("Your name", "اسمك")}<input name="name" autocomplete="name"></label>
+<button class="btn wa" type="submit">{t("Send on WhatsApp", "أرسل عبر واتساب")}</button></form></section>"""
+
+def page(path, title, desc, body, *, h1=None, ld=None, og_img="/img/bahrain_bay.jpg", crumbs=None, alt=True):
+    me = P(path); canon = SITE + me
     lds = "".join(f'<script type="application/ld+json">{json.dumps(o, ensure_ascii=False)}</script>' for o in (ld or []))
     if crumbs:
         lds += '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList",
-            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(crumbs)]}, ensure_ascii=False) + "</script>"
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + P(u)} for i, (n, u) in enumerate(crumbs)]}, ensure_ascii=False) + "</script>"
     bc = ""
     if crumbs:
-        bc = '<nav class="bc" aria-label="Breadcrumb">' + " › ".join(f'<a href="{u}">{e(n)}</a>' for n, u in crumbs[:-1]) + f" › <span>{e(crumbs[-1][0])}</span></nav>"
+        bc = '<nav class="bc" aria-label="Breadcrumb">' + " › ".join(f'<a href="{P(u) if u != "/" else ("/ar/" if AR() else "/")}">{e(n)}</a>' for n, u in crumbs[:-1]) + f" › <span>{e(crumbs[-1][0])}</span></nav>"
+    hl = f'<link rel="alternate" hreflang="en" href="{SITE}{path}"><link rel="alternate" hreflang="ar" href="{SITE}/ar{path}"><link rel="alternate" hreflang="x-default" href="{SITE}{path}">' if alt else ""
+    sw = f'<a class="lang" href="{path if AR() else "/ar" + path}" hreflang="{"en" if AR() else "ar"}">{"English" if AR() else "العربية"}</a>'
+    home = "/"
     doc = f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canon}">
+<html lang="{LANG}" dir="{"rtl" if AR() else "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canon}">{hl}
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="{SITE}{og_img}"><meta property="og:url" content="{canon}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{SITE}{og_img}"><meta property="og:url" content="{canon}"><meta property="og:locale" content="{"ar_BH" if AR() else "en_BH"}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/logo.png"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Montserrat:wght@400;500;600&family=Amiri:wght@400;700&display=swap">
 <link rel="stylesheet" href="{CSS}"><script src="/assets/pages.js" defer></script>{lds}</head>
-<body><header class="top"><a class="logos" href="/"><img src="/img/logo.png" alt="Khawla Real Estate" height="44"><img src="/img/sahala_logo.jpg" alt="Sahala Properties" height="44"></a>
-<nav><a href="/rent/">Rent <span lang="ar">إيجار</span></a><a href="/buy/">Buy <span lang="ar">بيع</span></a><a href="/commercial/">Commercial</a><a href="/areas/">Areas <span lang="ar">المناطق</span></a><a href="/#contact">Contact</a></nav></header>
-<main class="wrap">{bc}{f'<h1>{e(h1)}</h1>' if h1 else ''}{body}</main>
-<footer class="foot"><div class="wrap"><p><b>Khawla Real Estate</b> · RERA licence B201804/0115 · since 1991 · <b>Sahala Properties &amp; Trading</b> · RERA PM202508/1158</p>
-<p><a href="https://wa.me/{WA}">WhatsApp +973 3663 4994</a> · <a href="tel:+97313300603">+973 1330 0603</a> · <a href="mailto:info@kr-sp.com">info@kr-sp.com</a> · <a href="https://www.instagram.com/khawlarealestate/">Instagram</a> · <a href="https://www.tiktok.com/@khawla.real.estate">TikTok</a></p>
-<p class="small">Listings updated {e(UPDATED)} from our Property Finder account. <a href="/">Back to the full search</a></p></div></footer></body></html>"""
-    out = path.strip("/")
-    os.makedirs(out, exist_ok=True) if out else None
+<body><header class="top"><a class="logos" href="{home}"><img src="/img/logo.png" alt="Khawla Real Estate" height="44"><img src="/img/sahala_logo.jpg" alt="Sahala Properties" height="44"></a>
+<nav><a href="{P('/rent/')}">{t("Rent", "إيجار")}</a><a href="{P('/buy/')}">{t("Buy", "شراء")}</a><a href="{P('/commercial/')}">{t("Commercial", "تجاري")}</a><a href="{P('/areas/')}">{t("Areas", "المناطق")}</a><a href="/#sahala">{t("Property Management", "إدارة العقارات")}</a><a href="/#interior">{t("Interior Design", "التصميم الداخلي")}</a><a href="/#contact">{t("Contact", "تواصل")}</a>{sw}</nav></header>
+<main class="wrap">{bc}{f'<h1>{e(h1)}</h1>' if h1 else ''}{body}{first_look()}</main>
+<footer class="foot"><div class="wrap"><p><b>{t("Khawla Real Estate", "خولة للعقارات")}</b> · {t("RERA licence", "ترخيص مؤسسة التنظيم العقاري")} B201804/0115 · {t("since 1991", "منذ 1991")} · <b>{t("Sahala Properties &amp; Trading", "سهالة للعقارات والتجارة")}</b> · RERA PM202508/1158</p>
+<p><a href="https://wa.me/{WA}" dir="ltr">WhatsApp +973 3663 4994</a> · <a href="tel:+97313300603" dir="ltr">+973 1330 0603</a> · <a href="mailto:info@kr-sp.com">info@kr-sp.com</a> · <a href="https://www.instagram.com/khawlarealestate/">Instagram</a> · <a href="https://www.tiktok.com/@khawla.real.estate">TikTok</a></p>
+<p class="small">{t("Listings updated", "آخر تحديث للعقارات")} {e(UPDATED)}. <a href="/">{t("Back to the full search", "العودة إلى البحث الكامل")}</a></p></div></footer></body></html>"""
+    out = me.strip("/")
+    if out: os.makedirs(out, exist_ok=True)
     open(os.path.join(out, "index.html") if out else "index.html", "w").write(doc)
-    return canon
+    return me
+
+def H1(x): return x.h1_ar if AR() else x.h1
+def H1o(x): return x.h1 if AR() else x.h1_ar
+def PRICE(x): return x.price_ar if AR() else x.price_en
 
 def wa_link(x):
     a = AG.get(x.ag, {})
-    msg = f"Hello, I'm interested in {x.h1} ({x.price_en}), ref {x.id}: {SITE}{x.url}"
-    from urllib.parse import quote
+    msg = t(f"Hello, I'm interested in {x.h1} ({x.price_en}), ref {x.id}: {SITE}{x.url}", f"مرحباً، أنا مهتم بـ {x.h1_ar} ({x.price_ar})، رقم {x.id}: {SITE}/ar{x.url}")
     return f"https://wa.me/{a.get('wa') or WA}?text={quote(msg)}"
 
 def card(x):
-    feat = '<span class="b feat">★ Featured</span>' if x.id in FEAT else ""
-    vid = '<span class="b vid">▶ Video</span>' if x.v else ""
-    n = min(3, x.nphotos)
-    img = "".join(f'<img src="{x.photo(k)}" alt="{e(x.h1)}{" photo " + str(k + 1) if k else ""}" loading="lazy" width="320" height="213"{"" if k == 0 else " hidden"}>' for k in range(n))
-    nav = '<button type="button" class="sa l" aria-label="Previous photo">‹</button><button type="button" class="sa r" aria-label="Next photo">›</button><span class="dots">' + "<i></i>" * n + "</span>" if n > 1 else ""
-    facts = " · ".join(f for f in [x.beds_en or "", f"{x.ba} bath" if x.ba else "", f"{x.sz} m²" if x.sz else "", FURN.get(x.f, ("", ""))[0]] if f)
-    return f"""<article class="card"><div class="ph sl"><a href="{x.url}" tabindex="-1">{img}</a>{nav}{feat}{vid}</div><a href="{x.url}">
-<div class="cb"><p class="pr">{e(x.price_en)}</p><h3>{e(x.h1)}</h3><p class="ar" lang="ar" dir="rtl">{e(x.h1_ar)}</p><p class="fx">{e(facts)}</p></div></a></article>"""
+    feat = f'<span class="b feat">★ {t("Featured", "مميز")}</span>' if x.id in FEAT else ""
+    vid = f'<span class="b vid">▶ {t("Video", "فيديو")}</span>' if x.v else ""
+    n = min(3, x.nphotos); u = P(x.url)
+    img = "".join(f'<img src="{x.photo(k)}" alt="{e(H1(x))}{" " + str(k + 1) if k else ""}" loading="lazy" width="320" height="213"{"" if k == 0 else " hidden"}>' for k in range(n))
+    nav = f'<button type="button" class="sa l" aria-label="{t("Previous photo", "الصورة السابقة")}">‹</button><button type="button" class="sa r" aria-label="{t("Next photo", "الصورة التالية")}">›</button><span class="dots">' + "<i></i>" * n + "</span>" if n > 1 else ""
+    furn = FURN.get(x.f, ("", ""))
+    if AR():
+        facts = " · ".join(f for f in [x.beds_ar or "", f"{x.ba} حمام" if x.ba else "", f"{x.sz} م²" if x.sz else "", furn[1]] if f)
+    else:
+        facts = " · ".join(f for f in [x.beds_en or "", f"{x.ba} bath" if x.ba else "", f"{x.sz} m²" if x.sz else "", furn[0]] if f)
+    return f"""<article class="card"><div class="ph sl"><a href="{u}" tabindex="-1">{img}</a>{nav}{feat}{vid}</div><a href="{u}">
+<div class="cb"><p class="pr">{e(PRICE(x))}</p><h3>{e(H1(x))}</h3><p class="ar" lang="{"en" if AR() else "ar"}" dir="{"ltr" if AR() else "rtl"}">{e(H1o(x))}</p><p class="fx">{e(facts)}</p></div></a></article>"""
 
 def grid(xs): return '<div class="grid">' + "".join(card(x) for x in xs) + "</div>"
 
 def offer_ld(x):
-    o = {"@context": "https://schema.org", "@type": "RealEstateListing", "name": x.h1, "url": SITE + x.url,
+    o = {"@context": "https://schema.org", "@type": "RealEstateListing", "name": H1(x), "url": SITE + P(x.url), "inLanguage": LANG,
          "datePosted": x.dt, "image": [SITE + x.photo(k) for k in range(x.nphotos)],
          "offers": {"@type": "Offer", "price": x.pr, "priceCurrency": "BHD", "availability": "https://schema.org/InStock",
                     "businessFunction": "http://purl.org/goodrelations/v1#LeaseOut" if x.rent else "http://purl.org/goodrelations/v1#Sell",
@@ -191,55 +234,67 @@ def offer_ld(x):
     return o
 
 def deal_path(x): return "/commercial/" if x.commercial else ("/rent/" if x.rent else "/buy/")
+def deal_name(x): return t("Commercial", "تجاري") if x.commercial else (t("Rent", "إيجار") if x.rent else t("Buy", "شراء"))
+
+def guide_html(area, ln=None):
+    g, name = guide(area)
+    if not g: return ""
+    paras = g.get("ar" if AR() else "en") or g.get("en")
+    return f'<section class="guide"><h2>{t("Living in " + name, "السكن في " + AR_AREA.get(name, name))}</h2>' + "".join(f"<p>{e(p)}</p>" for p in paras) + "</section>"
 
 # ---------- listing pages ----------
 def build_listing(x):
     a = AG.get(x.ag, {})
     furn = FURN.get(x.f, ("", ""))
-    facts = [("Price", x.price_en, "السعر", x.price_ar), ("Type", x.type_en, "النوع", AR_TYPE.get(x.t, x.t)),
-             ("Bedrooms", "Studio" if x.b == "studio" else x.b, "غرف النوم", "استوديو" if x.b == "studio" else x.b),
-             ("Bathrooms", x.ba, "الحمامات", x.ba), ("Size", f"{x.sz} m²" if x.sz else "", "المساحة", f"{x.sz} م²" if x.sz else ""),
-             ("Furnishing", furn[0], "الأثاث", furn[1]), ("Location", x.lf, "الموقع", x.ar_area),
-             ("Bills", "Included" if x.u == "inclusive" else "", "الفواتير", "شاملة" if x.u == "inclusive" else ""),
-             ("Reference", x.id, "الرقم المرجعي", x.id), ("Listed", x.dt, "تاريخ الإعلان", x.dt)]
-    rows = "".join(f"<tr><th>{k}</th><td>{e(v)}</td><td lang='ar' dir='rtl'>{e(av)}</td><th lang='ar' dir='rtl'>{ak}</th></tr>" for k, v, ak, av in facts if v)
-    photos = "".join(f'<img src="{x.photo(k)}" alt="{e(x.h1)} photo {k+1}" loading="{"eager" if k == 0 else "lazy"}" width="640" height="480"{"" if k == 0 else " hidden"}>' for k in range(x.nphotos))
+    if AR():
+        facts = [("السعر", x.price_ar), ("النوع", AR_TYPE.get(x.t, x.t)), ("غرف النوم", "استوديو" if x.b == "studio" else x.b), ("الحمامات", x.ba),
+                 ("المساحة", f"{x.sz} م²" if x.sz else ""), ("الأثاث", furn[1]), ("الموقع", f"{x.ar_area} ({x.lf})"),
+                 ("الفواتير", "شاملة" if x.u == "inclusive" else ""), ("الرقم المرجعي", x.id), ("تاريخ الإعلان", x.dt)]
+    else:
+        facts = [("Price", x.price_en), ("Type", x.type_en), ("Bedrooms", "Studio" if x.b == "studio" else x.b), ("Bathrooms", x.ba),
+                 ("Size", f"{x.sz} m²" if x.sz else ""), ("Furnishing", furn[0]), ("Location", x.lf),
+                 ("Bills", "Included" if x.u == "inclusive" else ""), ("Reference", x.id), ("Listed", x.dt)]
+    rows = "".join(f"<tr><th>{k}</th><td>{e(v)}</td></tr>" for k, v in facts if v)
+    photos = "".join(f'<img src="{x.photo(k)}" alt="{e(H1(x))} {k+1}" loading="{"eager" if k == 0 else "lazy"}" width="640" height="480"{"" if k == 0 else " hidden"}>' for k in range(x.nphotos))
     if x.nphotos > 1:
-        photos += '<button type="button" class="sa l" aria-label="Previous photo">‹</button><button type="button" class="sa r" aria-label="Next photo">›</button>' + f'<span class="cnt">1 / {x.nphotos}</span>'
-    vframe = (f'<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/{e(x.v)}?rel=0&amp;modestbranding=1&amp;playsinline=1" title="Video tour of {e(x.h1)}" loading="lazy" '
+        photos += f'<button type="button" class="sa l" aria-label="{t("Previous photo", "الصورة السابقة")}">‹</button><button type="button" class="sa r" aria-label="{t("Next photo", "الصورة التالية")}">›</button><span class="cnt">1 / {x.nphotos}</span>'
+    vframe = (f'<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/{e(x.v)}?rel=0&amp;modestbranding=1&amp;playsinline=1" title="{t("Video tour", "جولة فيديو")}" loading="lazy" '
               'allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>') if x.v else ""
     golden = ""
     if not x.rent and x.pr >= GOLDEN:
-        golden = f'<p class="note">At BHD {money(x.pr)} this property is above the BD 130,000 property threshold for Bahrain Golden Residency (other conditions apply). <span lang="ar" dir="rtl">السعر أعلى من حد 130,000 دينار للإقامة الذهبية في البحرين (تطبق شروط أخرى).</span></p>'
+        golden = '<p class="note">' + t(f"At BHD {money(x.pr)} this property is above the BD 130,000 property threshold for Bahrain Golden Residency (other conditions apply).",
+                                        f"السعر {money(x.pr)} د.ب أعلى من حد 130,000 دينار للإقامة الذهبية في البحرين (تطبق شروط أخرى).") + "</p>"
     beds = x.beds_en.lower() + " " if x.b and x.b != "studio" else ""
-    intro = (f"This {furn[0].lower() + ' ' if furn[0] else ''}{beds}{x.type_en.lower()} is {'available to rent' if x.rent else 'for sale'} in {x.ln}"
+    intro_en = (f"This {furn[0].lower() + ' ' if furn[0] else ''}{beds}{x.type_en.lower()} is {'available to rent' if x.rent else 'for sale'} in {x.ln}"
              f"{', ' + x.district if x.district else ''}, Bahrain, at {x.price_en}"
              f"{' with bills included' if x.u == 'inclusive' else ''}. {('It has ' + str(x.ba) + ' bathrooms') if x.ba else ''}"
              f"{(' and ' + str(x.sz) + ' m² of space') if x.sz else ''}{'.' if x.ba or x.sz else ''} Listed by {a.get('n', 'Khawla Real Estate')} of Khawla Real Estate, a RERA-licensed Bahrain brokerage.")
-    intro_ar = (f"{x.h1_ar}، بسعر {x.price_ar}{' شامل الفواتير' if x.u == 'inclusive' else ''}. "
-                f"{(str(x.sz) + ' متر مربع. ') if x.sz else ''}يعرضها {a.get('n', 'خولة للعقارات')} من خولة للعقارات، وسيط عقاري مرخص من مؤسسة التنظيم العقاري.")
-    amen = ("<h2>Amenities <span lang='ar'>المرافق</span></h2><ul class='am'>" + "".join(f"<li>{e(m)}</li>" for m in x.am) + "</ul>") if x.am else ""
-    video = ""
+    intro_ar = (f"{x.h1_ar}، {furn[1] + '، ' if furn[1] else ''}بسعر {x.price_ar}{' شامل الفواتير' if x.u == 'inclusive' else ''}. "
+                f"{('عدد الحمامات ' + str(x.ba) + '. ') if x.ba else ''}{('المساحة ' + str(x.sz) + ' متر مربع. ') if x.sz else ''}يعرضها {a.get('n', 'خولة للعقارات')} من خولة للعقارات، وسيط عقاري مرخص من مؤسسة التنظيم العقاري في البحرين.")
+    amen = (f"<h2>{t('Amenities', 'المرافق')}</h2><ul class='am'>" + "".join(f"<li>{e(amen_t(m))}</li>" for m in x.am) + "</ul>") if x.am else ""
     similar = [y for y in ALL if y.id != x.id and y.ln == x.ln and y.rent == x.rent][:6]
     if len(similar) < 3: similar += [y for y in ALL if y.id != x.id and y.rent == x.rent and y.b == x.b and y not in similar][:6 - len(similar)]
+    first = a.get('n', '').split(' ')[0]
     agent = f"""<aside class="agent"><img src="/{e(a.get('img', 'img/logo.png'))}" alt="{e(a.get('n', ''))}" width="72" height="72">
-<div><b>{e(a.get('n', 'Khawla Real Estate'))}</b><br><small>Khawla Real Estate · RERA {e(a.get('lic', 'B201804/0115'))}</small></div>
-<a class="btn wa" href="{wa_link(x)}" rel="noopener">WhatsApp {e(a.get('n', '').split(' ')[0])}</a>
-<a class="btn o" href="/#p-{x.id}">All photos &amp; book a viewing</a></aside>"""
+<div><b>{e(a.get('n', 'Khawla Real Estate'))}</b><br><small>{t("Khawla Real Estate", "خولة للعقارات")} · RERA {e(a.get('lic', 'B201804/0115'))}</small></div>
+<a class="btn wa" href="{wa_link(x)}" rel="noopener">{t("WhatsApp " + first, "واتساب " + first)}</a>
+<a class="btn o" href="/#p-{x.id}">{t("All photos &amp; book a viewing", "كل الصور وحجز معاينة")}</a></aside>"""
     dp = deal_path(x)
-    crumbs = [("Home", "/"), ("Rent" if x.rent and not x.commercial else "Commercial" if x.commercial else "Buy", dp),
-              (x.ln, f"{dp}{slug(x.ln)}/"), (x.h1, x.url)]
-    title = f"{x.h1.replace(', Bahrain', '')} {x.price_en.replace(' / month', '/mo')} | Khawla"
-    desc = f"{x.h1}: {x.price_en}{', ' + furn[0].lower() if furn[0] else ''}{', ' + str(x.sz) + ' m²' if x.sz else ''}. {x.ti[:80]}. WhatsApp the agent directly. Ref {x.id}."
-    body = f"""<p class="ar h1ar" lang="ar" dir="rtl">{e(x.h1_ar)}</p><p class="pr big">{e(x.price_en)} <span lang="ar" dir="rtl">{e(x.price_ar)}</span></p>
-{'<p class="feat-note">★ Featured property</p>' if x.id in FEAT else ''}
+    crumbs = [(t("Home", "الرئيسية"), "/"), (deal_name(x), dp), (area_t(x.ln), f"{dp}{slug(x.ln)}/"), (H1(x), x.url)]
+    if AR():
+        title = f"{x.h1_ar.replace('، البحرين', '')} {x.price_ar} | خولة للعقارات"
+        desc = f"{x.h1_ar}: {x.price_ar}{'، ' + furn[1] if furn[1] else ''}{'، ' + str(x.sz) + ' م²' if x.sz else ''}. تواصل مع الوسيط مباشرة عبر واتساب. رقم {x.id}."
+    else:
+        title = f"{x.h1.replace(', Bahrain', '')} {x.price_en.replace(' / month', '/mo')} | Khawla"
+        desc = f"{x.h1}: {x.price_en}{', ' + furn[0].lower() if furn[0] else ''}{', ' + str(x.sz) + ' m²' if x.sz else ''}. {x.ti[:80]}. WhatsApp the agent directly. Ref {x.id}."
+    body = f"""<p class="ar h1ar" lang="{"en" if AR() else "ar"}" dir="{"ltr" if AR() else "rtl"}">{e(H1o(x))}</p><p class="pr big">{e(PRICE(x))}</p>
+{'<p class="feat-note">★ ' + t("Featured property", "عقار مميز") + '</p>' if x.id in FEAT else ''}
 <div class="gal sl big">{photos}</div>{vframe}
-<div class="two"><div><p class="lead">{e(x.ti)}</p><p>{e(intro)}</p><p lang="ar" dir="rtl">{e(intro_ar)}</p>{golden}{video}
+<div class="two"><div><p class="lead" dir="auto">{e(x.ti)}</p><p>{e(intro_ar if AR() else intro_en)}</p>{golden}
 <table class="facts">{rows}</table>{amen}</div>{agent}</div>
-<h2>Similar properties <span lang="ar">عقارات مشابهة</span></h2>{grid(similar)}
-<p><a href="{dp}{slug(x.ln)}/">See all {'rentals' if x.rent else 'properties for sale'} in {e(x.ln)} →</a></p>"""
-    page(x.url, title, desc, body, h1=x.h1, ld=[offer_ld(x)], og_img=x.photo(0) if x.nphotos else "/img/bahrain_bay.jpg", crumbs=crumbs)
-    return x.url
+<h2>{t("Similar properties", "عقارات مشابهة")}</h2>{grid(similar)}
+<p><a href="{P(dp + slug(x.ln) + '/')}">{t(("See all rentals" if x.rent else "See all properties for sale") + " in " + x.ln, ("كل العقارات للإيجار" if x.rent else "كل العقارات للبيع") + " في " + x.ar_area)} →</a></p>"""
+    return page(x.url, title, desc, body, h1=H1(x), ld=[offer_ld(x)], og_img=x.photo(0) if x.nphotos else "/img/bahrain_bay.jpg", crumbs=crumbs)
 
 # ---------- area & hub pages ----------
 def avg_table(xs):
@@ -247,86 +302,95 @@ def avg_table(xs):
     for x in xs:
         if x.per == "monthly": by[x.b or "-"].append(x.pr)
     order = ["studio", "1", "2", "3", "4", "5", "7+"]
-    rows = "".join(f"<tr><td>{'Studio' if b == 'studio' else b + ' bedroom'}</td><td>{len(v)}</td><td>BHD {money(sorted(v)[len(v)//2])}</td><td>BHD {money(min(v))} – {money(max(v))}</td></tr>"
+    def lab(b): return t("Studio" if b == "studio" else b + " bedroom", "استوديو" if b == "studio" else b + " غرف")
+    rows = "".join(f"<tr><td>{lab(b)}</td><td>{len(v)}</td><td>{t('BHD ', '')}{money(sorted(v)[len(v)//2])}{t('', ' د.ب')}</td><td>{money(min(v))} – {money(max(v))}</td></tr>"
                    for b in order if (v := by.get(b)))
     if not rows: return ""
-    return f"<h2>Rents in this area right now <span lang='ar'>الإيجارات الحالية</span></h2><table class='avg'><tr><th>Size</th><th>Listings</th><th>Typical (median) rent</th><th>Range per month</th></tr>{rows}</table><p class='small'>From Khawla's live listings on {e(UPDATED)}.</p>"
+    return (f"<h2>{t('Rents in this area right now', 'الإيجارات الحالية في المنطقة')}</h2><table class='avg'><tr><th>{t('Size', 'الحجم')}</th><th>{t('Listings', 'العقارات')}</th>"
+            f"<th>{t('Typical (median) rent', 'الإيجار المعتاد (الوسيط)')}</th><th>{t('Range per month (BHD)', 'النطاق الشهري (د.ب)')}</th></tr>{rows}</table>"
+            f"<p class='small'>{t('From Khawla live listings on', 'من عقارات خولة الحالية بتاريخ')} {e(UPDATED)}.</p>")
 
 def build_area(deal, area, xs, sub=None):
     ar = AR_AREA.get(area, area)
-    beds = None
-    if sub:
-        beds = sub
+    beds = sub
     types = Counter(x.t for x in xs)
     main_t = types.most_common(1)[0][0] if xs else "Apartment"
     share = types[main_t] / max(1, len(xs))
     noun = {"Apartment": "Flats", "Villa": "Villas", "Office Space": "Offices"}.get(main_t, "Properties") if share >= 0.7 else "Properties"
+    noun_ar = AR_TYPE_PL.get(main_t, "عقارات") if share >= 0.7 else "عقارات"
     if deal == "rent":
         bed_txt = ("Studio " if beds == "studio" else f"{beds} Bedroom ") if beds else ""
-        h1 = f"{bed_txt}{noun if not beds else 'Flats'} for Rent in {area}, Bahrain"
-        h1ar = f"{'استوديو' if beds == 'studio' else ''}{AR_TYPE_PL.get(main_t, 'عقارات') if beds != 'studio' else ''} للإيجار في {ar}" + (f" ({beds} غرف نوم)" if beds and beds != "studio" else "")
+        h1en = f"{bed_txt}{noun if not beds else 'Flats'} for Rent in {area}, Bahrain"
+        if beds == "studio": h1ar = f"استوديو للإيجار في {ar}، البحرين"
+        elif beds: h1ar = f"شقق {beds} غرف نوم للإيجار في {ar}، البحرين"
+        else: h1ar = f"{noun_ar} للإيجار في {ar}، البحرين"
     elif deal == "buy":
-        h1 = f"{'Apartments' if noun == 'Flats' else noun} for Sale in {area}, Bahrain"
-        h1ar = f"{AR_TYPE_PL.get(main_t, 'عقارات')} للبيع في {ar}"
+        h1en = f"{'Apartments' if noun == 'Flats' else noun} for Sale in {area}, Bahrain"; h1ar = f"{noun_ar} للبيع في {ar}، البحرين"
     else:
-        h1 = f"Commercial Property in {area}, Bahrain"; h1ar = f"عقارات تجارية في {ar}"
+        h1en = f"Commercial Property in {area}, Bahrain"; h1ar = f"عقارات تجارية في {ar}، البحرين"
+    h1 = t(h1en, h1ar)
     base = f"/{deal}/{slug(area)}/"
     path = base + (f"{'studio' if beds == 'studio' else beds + '-bedroom'}/" if beds else "")
     prices = [x.pr for x in xs]
-    lead = (f"{len(xs)} {h1.split(' in ')[0].lower()} in {area} listed with Khawla Real Estate right now, from BHD {money(min(prices))}"
-            f"{' a month' if deal == 'rent' else ''}. Every listing has photos, the price and a direct WhatsApp line to a RERA-licensed agent.")
-    lead_ar = f"{len(xs)} عقار {'للإيجار' if deal == 'rent' else 'للبيع'} في {ar} لدى خولة للعقارات الآن، تبدأ من {money(min(prices))} د.ب. تواصل مباشرة مع الوسيط عبر واتساب."
+    lead = t(f"{len(xs)} {h1en.split(' in ')[0].lower()} in {area} listed with Khawla Real Estate right now, from BHD {money(min(prices))}"
+             f"{' a month' if deal == 'rent' else ''}. Every listing has photos, the price and a direct WhatsApp line to a RERA-licensed agent.",
+             f"{len(xs)} عقار {'للإيجار' if deal == 'rent' else 'للبيع'} في {ar} لدى خولة للعقارات الآن، تبدأ من {money(min(prices))} د.ب{' شهرياً' if deal == 'rent' else ''}. كل عقار بالصور والسعر وتواصل مباشر مع وسيط مرخص عبر واتساب.")
     subs = ""
     if deal == "rent" and not beds:
         bc = Counter(x.b for x in xs if x.b)
-        links = [f'<a href="{base}{"studio" if b == "studio" else b + "-bedroom"}/">{"Studios" if b == "studio" else b + " bedroom"} ({n})</a>' for b, n in sorted(bc.items(), key=lambda t: (t[0] != "studio", t[0])) if n >= 3]
+        links = [f'<a href="{P(base + ("studio" if b == "studio" else b + "-bedroom") + "/")}">{t("Studios" if b == "studio" else b + " bedroom", "استوديو" if b == "studio" else b + " غرف")} ({n})</a>'
+                 for b, n in sorted(bc.items(), key=lambda q: (q[0] != "studio", q[0])) if n >= 3]
         if links: subs = '<p class="chips">' + "".join(links) + "</p>"
     other = "buy" if deal == "rent" else "rent"
     cross = ""
-    if any(y.ln == area and (y.rent if other == "rent" else (not y.rent and not y.commercial)) for y in ALL):
-        cross = f'<p><a href="/{other}/{slug(area)}/">{"Properties for sale" if other == "buy" else "Rentals"} in {e(area)} →</a></p>'
-    xs = sorted(xs, key=lambda x: (x.id not in FEAT, x.dt), reverse=False)
+    if deal != "commercial" and any(y.ln == area and (y.rent if other == "rent" else (not y.rent and not y.commercial)) for y in ALL):
+        cross = f'<p><a href="{P("/" + other + "/" + slug(area) + "/")}">{t(("Properties for sale" if other == "buy" else "Rentals") + " in " + area, ("عقارات للبيع" if other == "buy" else "عقارات للإيجار") + " في " + ar)} →</a></p>'
     xs = sorted(xs, key=lambda x: (x.id in FEAT, x.dt), reverse=True)
-    body = f"""<p class="ar h1ar" lang="ar" dir="rtl">{e(h1ar)}</p><p class="lead">{e(lead)}</p><p lang="ar" dir="rtl">{e(lead_ar)}</p>{subs}
-{avg_table(xs) if deal == 'rent' and not beds else ''}{grid(xs)}{cross}
-<p><a class="btn wa" href="https://wa.me/{WA}?text={e('Hello Khawla, I am looking for a property in ' + area)}">Tell us what you need in {e(area)} on WhatsApp</a></p>"""
-    hub = {"rent": "Rent", "buy": "Buy", "commercial": "Commercial"}[deal]
-    crumbs = [("Home", "/"), (hub, f"/{deal}/"), (area, base)] + ([(h1, path)] if beds else [])
-    ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": h1, "numberOfItems": len(xs),
-           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + x.url} for i, x in enumerate(xs[:50])]}]
-    title = f"{h1.replace(', Bahrain', '')}, Bahrain | Khawla"
-    if len(title) > 62: title = f"{h1.replace(', Bahrain', '')} | Khawla"
-    page(path, title, f"{lead} {lead_ar}"[:300], body, h1=h1, ld=ld, og_img=xs[0].photo(0) if xs and xs[0].nphotos else "/img/bahrain_bay.jpg", crumbs=crumbs)
-    return path
+    msg = quote(t("Hello Khawla, I am looking for a property in " + area, "مرحباً خولة، أبحث عن عقار في " + ar))
+    body = f"""<p class="ar h1ar" lang="{"en" if AR() else "ar"}" dir="{"ltr" if AR() else "rtl"}">{e(h1ar if not AR() else h1en)}</p><p class="lead">{e(lead)}</p>{subs}
+{avg_table(xs) if deal == 'rent' and not beds else ''}{grid(xs)}{'' if beds else guide_html(area)}{cross}
+<p><a class="btn wa" href="https://wa.me/{WA}?text={msg}">{t("Tell us what you need in " + area + " on WhatsApp", "أخبرنا بما تحتاجه في " + ar + " عبر واتساب")}</a></p>"""
+    hub = {"rent": t("Rent", "إيجار"), "buy": t("Buy", "شراء"), "commercial": t("Commercial", "تجاري")}[deal]
+    crumbs = [(t("Home", "الرئيسية"), "/"), (hub, f"/{deal}/"), (area_t(area), base)] + ([(h1, path)] if beds else [])
+    ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": h1, "numberOfItems": len(xs), "inLanguage": LANG,
+           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + P(x.url)} for i, x in enumerate(xs[:50])]}]
+    if AR(): title = f"{h1ar} | خولة للعقارات"
+    else:
+        title = f"{h1en.replace(', Bahrain', '')}, Bahrain | Khawla"
+        if len(title) > 62: title = f"{h1en.replace(', Bahrain', '')} | Khawla"
+    return page(path, title, lead[:300], body, h1=h1, ld=ld, og_img=xs[0].photo(0) if xs and xs[0].nphotos else "/img/bahrain_bay.jpg", crumbs=crumbs)
 
 def build_hub(deal, xs, groups):
     names = {"rent": ("Flats and Villas for Rent in Bahrain", "شقق وفلل للإيجار في البحرين"),
              "buy": ("Property for Sale in Bahrain", "عقارات للبيع في البحرين"),
              "commercial": ("Commercial Property for Rent and Sale in Bahrain", "مكاتب ومحلات وعقارات تجارية في البحرين")}
-    h1, h1ar = names[deal]
-    links = "".join(f'<li><a href="/{deal}/{slug(a)}/">{e(a)} <span lang="ar">{e(AR_AREA.get(a, ""))}</span></a> <small>{len(v)} listings</small></li>'
-                    for a, v in sorted(groups.items(), key=lambda t: -len(t[1])))
+    h1en, h1ar = names[deal]; h1 = t(h1en, h1ar)
+    links = "".join(f'<li><a href="{P("/" + deal + "/" + slug(a) + "/")}">{e(area_t(a))}</a> <small>{len(v)} {t("listings", "عقار")}</small></li>'
+                    for a, v in sorted(groups.items(), key=lambda q: -len(q[1])))
     extra = ""
     if deal == "buy":
-        extra = ("<h2>Buying in Bahrain as a foreigner <span lang='ar'>تملّك الأجانب</span></h2><p>Foreign buyers can own freehold property in Bahrain's designated freehold areas, which include Amwaj Islands, Reef Island, Bahrain Bay, Seef, Juffair and Diyar Al Muharraq. "
-                 "Property worth BD 130,000 or more can also count toward Bahrain's Golden Residency (other conditions apply). Ask our agents which listings qualify.</p>")
+        extra = (f"<h2>{t('Buying in Bahrain as a foreigner', 'تملّك الأجانب في البحرين')}</h2><p>" + t(
+            "Foreign buyers can own freehold property in Bahrain's designated freehold areas, which include Amwaj Islands, Reef Island, Bahrain Bay, Seef, Juffair and Diyar Al Muharraq. "
+            "Property worth BD 130,000 or more can also count toward Bahrain's Golden Residency (other conditions apply). Ask our agents which listings qualify.",
+            "يمكن للأجانب تملّك العقارات في مناطق التملك الحر المحددة في البحرين، ومنها جزر أمواج وجزيرة الريف وخليج البحرين والسيف والجفير وديار المحرق. "
+            "والعقار بقيمة 130,000 دينار أو أكثر قد يؤهل للإقامة الذهبية في البحرين (تطبق شروط أخرى). اسأل وسطاءنا عن العقارات المؤهلة.") + "</p>")
     feat = [x for x in xs if x.id in FEAT]
-    body = f"""<p class="ar h1ar" lang="ar" dir="rtl">{e(h1ar)}</p><p class="lead">{len(xs)} live listings across {len(groups)} areas, updated daily from Khawla's Property Finder account. Pick an area:</p>
-<ul class="areas">{links}</ul>{extra}{('<h2>★ Featured</h2>' + grid(feat)) if feat else ''}<h2>Newest listings <span lang="ar">أحدث العقارات</span></h2>{grid(sorted(xs, key=lambda x: x.dt, reverse=True)[:24])}"""
-    page(f"/{deal}/", f"{h1} | Khawla Real Estate"[:65], f"{h1}: {len(xs)} live listings with photos and prices in {', '.join(list(groups)[:6])}. {h1ar}.", body, h1=h1,
-         crumbs=[("Home", "/"), (h1, f"/{deal}/")])
-    return f"/{deal}/"
+    body = f"""<p class="lead">{t(f"{len(xs)} live listings across {len(groups)} areas, updated daily from Khawla's Property Finder account. Pick an area:", f"{len(xs)} عقاراً في {len(groups)} منطقة، تُحدَّث يومياً من حساب خولة على بروبرتي فايندر. اختر المنطقة:")}</p>
+<ul class="areas">{links}</ul>{extra}{('<h2>★ ' + t('Featured', 'عقارات مميزة') + '</h2>' + grid(feat)) if feat else ''}<h2>{t("Newest listings", "أحدث العقارات")}</h2>{grid(sorted(xs, key=lambda x: x.dt, reverse=True)[:24])}"""
+    title = t(f"{h1en} | Khawla Real Estate"[:65], f"{h1ar} | خولة للعقارات")
+    desc = t(f"{h1en}: {len(xs)} live listings with photos and prices in {', '.join(list(groups)[:6])}.", f"{h1ar}: {len(xs)} عقاراً بالصور والأسعار في {'، '.join(AR_AREA.get(a, a) for a in list(groups)[:6])}.")
+    return page(f"/{deal}/", title, desc, body, h1=h1, crumbs=[(t("Home", "الرئيسية"), "/"), (h1, f"/{deal}/")])
 
 def build_areas_index(groups):
     rows = []
     for a in sorted({a for g in groups.values() for a in g}, key=lambda a: -sum(len(g.get(a, [])) for g in groups.values())):
-        cells = " · ".join(f'<a href="/{d}/{slug(a)}/">{ {"rent": "Rent", "buy": "Buy", "commercial": "Commercial"}[d]} ({len(groups[d][a])})</a>' for d in ("rent", "buy", "commercial") if a in groups[d])
-        rows.append(f"<li><b>{e(a)}</b> <span lang='ar'>{e(AR_AREA.get(a, ''))}</span><br>{cells}</li>")
-    body = f"<p class='ar h1ar' lang='ar' dir='rtl'>المناطق في البحرين</p><p class='lead'>Every Bahrain area where Khawla has live listings today.</p><ul class='areas'>{''.join(rows)}</ul>"
-    page("/areas/", "Bahrain Areas: Flats for Rent and Sale by Area | Khawla", "Browse flats and villas for rent and sale in Juffair, Seef, Amwaj, Reef Island, Bahrain Bay and more. المناطق في البحرين.", body,
-         h1="Property in Bahrain by Area", crumbs=[("Home", "/"), ("Areas", "/areas/")])
-    return "/areas/"
-
+        cells = " · ".join(f'<a href="{P("/" + d + "/" + slug(a) + "/")}">{ {"rent": t("Rent", "إيجار"), "buy": t("Buy", "شراء"), "commercial": t("Commercial", "تجاري")}[d]} ({len(groups[d][a])})</a>' for d in ("rent", "buy", "commercial") if a in groups[d])
+        g, _ = guide(a)
+        rows.append(f"<li><b>{e(area_t(a))}</b>{' <small>· ' + t('area guide', 'دليل المنطقة') + '</small>' if g else ''}<br>{cells}</li>")
+    body = f"<p class='lead'>{t('Every Bahrain area where Khawla has live listings today.', 'كل المناطق في البحرين التي لدى خولة عقارات فيها اليوم.')}</p><ul class='areas'>{''.join(rows)}</ul>"
+    return page("/areas/", t("Bahrain Areas: Flats for Rent and Sale by Area | Khawla", "المناطق في البحرين: شقق للإيجار والبيع حسب المنطقة | خولة"),
+                t("Browse flats and villas for rent and sale in Juffair, Seef, Amwaj, Reef Island, Bahrain Bay and more.", "تصفح الشقق والفلل للإيجار والبيع في الجفير والسيف وأمواج وجزيرة الريف وخليج البحرين وغيرها."), body,
+                h1=t("Property in Bahrain by Area", "العقارات في البحرين حسب المنطقة"), crumbs=[(t("Home", "الرئيسية"), "/"), (t("Areas", "المناطق"), "/areas/")])
 # ---------- llms.txt ----------
 def build_llms(groups):
     rc = Counter(x.ln for x in ALL if x.rent and not x.commercial)
@@ -377,28 +441,32 @@ def build_sitemap(urls):
     open("sitemap.xml", "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{items}</urlset>\n')
 
 def main():
-    for d in ("property", "rent", "buy", "commercial", "areas"):
+    global LANG
+    for d in ("property", "rent", "buy", "commercial", "areas", "ar"):
         shutil.rmtree(d, ignore_errors=True)
     build_photos()
     urls = [("/", "1.0")]
     groups = {"rent": defaultdict(list), "buy": defaultdict(list), "commercial": defaultdict(list)}
     for x in ALL:
-        urls.append((build_listing(x), "0.6"))
         deal = "commercial" if x.commercial else ("rent" if x.rent else "buy")
         groups[deal][x.ln].append(x)
         if x.district and x.district not in ("Manama", "Riffa"):
             groups[deal][x.district].append(x)
-    for deal, g in groups.items():
-        if not g: continue
-        xs = [x for x in ALL if ("commercial" if x.commercial else ("rent" if x.rent else "buy")) == deal]
-        urls.append((build_hub(deal, xs, g), "0.9"))
-        for area, ys in g.items():
-            urls.append((build_area(deal, area, ys), "0.8"))
-            if deal == "rent":
-                for b, n in Counter(y.b for y in ys if y.b).items():
-                    if n >= 3:
-                        urls.append((build_area(deal, area, [y for y in ys if y.b == b], sub=b), "0.7"))
-    urls.append((build_areas_index(groups), "0.8"))
+    for LANG in ("en", "ar"):
+        for x in ALL:
+            urls.append((build_listing(x), "0.6"))
+        for deal, g in groups.items():
+            if not g: continue
+            xs = [x for x in ALL if ("commercial" if x.commercial else ("rent" if x.rent else "buy")) == deal]
+            urls.append((build_hub(deal, xs, g), "0.9"))
+            for area, ys in g.items():
+                urls.append((build_area(deal, area, ys), "0.8"))
+                if deal == "rent":
+                    for b, n in Counter(y.b for y in ys if y.b).items():
+                        if n >= 3:
+                            urls.append((build_area(deal, area, [y for y in ys if y.b == b], sub=b), "0.7"))
+        urls.append((build_areas_index(groups), "0.8"))
+    LANG = "en"
     build_sitemap(urls)
     json.dump({x.id: x.url for x in ALL}, open("data/urls.json", "w"), separators=(",", ":"))
     build_llms(groups)

@@ -11,3 +11,11 @@ document.querySelectorAll('.sl').forEach(sl=>{
   let x0=null;sl.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
   sl.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){e.preventDefault();go(dx<0?1:-1)}x0=null});
 });
+
+// First Look: build a WhatsApp message from the form.
+document.querySelectorAll('.flf').forEach(f=>f.addEventListener('submit',ev=>{
+  ev.preventDefault();const d=Object.fromEntries(new FormData(f));const ar=f.dataset.lang==='ar';
+  const L=ar?['أرغب في تلقي العقارات الجديدة أولاً (أول نظرة).','النوع','المنطقة','الغرف','الميزانية','الاسم','إيجار','شراء','أي']:['Please add me to First Look alerts.','Looking to','Area','Bedrooms','Budget (BHD)','Name','Rent','Buy','Any'];
+  const msg=[L[0],`${L[1]}: ${d.deal==='buy'?L[7]:L[6]}`,`${L[2]}: ${d.area||L[8]}`,`${L[3]}: ${d.beds||L[8]}`,d.budget?`${L[4]}: ${d.budget}`:'',d.name?`${L[5]}: ${d.name}`:'',location.href].filter(Boolean).join('\n');
+  window.open('https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent(msg),'_blank','noopener');
+}));
