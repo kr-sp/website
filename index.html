@@ -243,7 +243,7 @@ header.open nav a{padding:12px 6px;font-size:17px;border-bottom:1px solid var(--
 .pfacts svg,.icb svg,.vbtn svg,.dagent .btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .pfacts.big{font-size:15px;gap:10px}.pfacts.big span{background:var(--panel);padding:6px 12px;border-radius:999px}
 .pfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
-.pagent{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500}
+.pagent{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;min-width:0;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.pagent img{flex:none}.pan{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pacts{flex:none}
 .pagent img{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:50% 20%}
 .pacts{display:flex;gap:6px}
 .elink{order:9;font-size:12.5px;color:var(--soft);text-decoration:none;text-align:center;margin-top:2px}.elink:hover{text-decoration:underline}
@@ -279,7 +279,7 @@ header.open nav a{padding:12px 6px;font-size:17px;border-bottom:1px solid var(--
 .dagent b{font-size:18px}.dagent small{color:var(--soft)}
 .dagent .btn{width:100%;justify-content:center}
 .dshare{margin:8px 0 0;font-weight:600;font-size:14px}.dsh{display:flex;gap:8px;flex-wrap:wrap}
-.shp{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;background:#25d366;color:#fff;text-decoration:none;font:600 14px Montserrat,sans-serif}.shp svg{width:18px;height:18px}
+.shp{display:inline-grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;background:#25d366;color:#fff;text-decoration:none;font:600 14px Montserrat,sans-serif}.shp svg{width:18px;height:18px}
 .shbig{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#25d366;color:#fff;border:0;text-decoration:none;font:600 14px Montserrat,sans-serif;cursor:pointer}.shbig svg{width:18px;height:18px}.shbig.o{background:var(--bg);color:var(--navy);border:1.5px solid var(--line)}
 .dlink{margin:0;width:100%}.dlink input{width:100%;font-size:13px;min-height:40px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
 .dmore{font-size:14px;font-weight:600;color:var(--navy)}
@@ -410,6 +410,17 @@ nav[aria-label="Main"] a.on{opacity:1;text-decoration:underline;text-underline-o
 
 .dvid{display:block;position:relative;width:100%;aspect-ratio:16/9;margin:12px 0 4px;border-radius:14px;overflow:hidden;background:#000}.dvid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .dvid.out{aspect-ratio:auto;display:flex;align-items:center;justify-content:center;gap:10px;padding:16px;background:#0c1330;color:#fff;text-decoration:none;font-weight:600}.dvid.out svg{width:26px;height:26px;fill:#ce1126}
+
+/* lighter photo overlays so the pictures stay visible */
+.pbadge{background:rgba(20,24,40,.42)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);font-weight:600}
+.pbadge.cnt{font-size:11px;padding:3px 9px}
+.pbs .pbadge.new{background:rgba(10,143,90,.55)!important}
+.pbs .pbadge.vid{background:rgba(206,17,38,.55)!important}
+.pbs .pbadge.feat{background:rgba(168,138,79,.6)!important}
+.pfav{background:rgba(20,24,40,.25);backdrop-filter:blur(3px)}
+.pimg .cnav{opacity:.7}
+.shp{background:var(--bg)!important;color:var(--navy)!important;border:1.5px solid var(--line)}
+#pmapbtn{padding:8px 16px;min-height:0;font-size:14px}
 </style>
 </head>
 <body>
@@ -756,7 +767,7 @@ document.getElementById('f').addEventListener('submit',e=>{
 });
 }
 </script>
-<script src="js/listings.js"></script>
+<script src="js/listings.js?v=20261218b"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>{const f=document.getElementById('saest');if(f)f.addEventListener('submit',e=>{e.preventDefault();const g=i=>document.getElementById(i).value;
 const m=`Hello Sahala, I would like a free rent estimate for my property.\nArea/building: ${g('se-area')}\nBedrooms: ${g('se-beds')}\nFurnishing: ${g('se-furn')}${g('se-size')?`\nSize: ${g('se-size')} m²`:''}`;

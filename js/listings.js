@@ -63,8 +63,8 @@ function card(x){
    <div class="ploc">${esc(x.t)} · ${esc(x.lf)}</div>
    <div class="pfacts"><span>${ic.bed}${bedsTxt(x)}</span><span>${ic.bath}${esc(x.ba)}</span><span>${ic.area}${esc(x.sz)} m²</span></div>
    <div class="pfoot">
-    <span class="pagent">${a.img?`<img src="${esc(a.img)}" alt="">`:''}${esc(a.n)}</span>
-    <span class="pacts"><a class="icb wa" href="https://wa.me/${awa(x)}?text=${encodeURIComponent(waMsg(x))}" aria-label="WhatsApp" title="WhatsApp">${ic.wa}</a><a class="shp" data-native="${esc(x.id)}" href="${shareWa(x)}" target="_blank" rel="noopener" aria-label="Share on WhatsApp" title="Share on WhatsApp">${ic.share}<span>${both('Share','مشاركة')}</span></a><button class="icb" type="button" data-copy="${esc(x.id)}" aria-label="Copy link" title="Copy link">${ic.copy}</button></span>
+    <span class="pagent">${a.img?`<img src="${esc(a.img)}" alt="">`:''}<span class="pan" title="${esc(a.n)}">${esc((a.n||"").split(" ")[0])}</span></span>
+    <span class="pacts"><a class="icb wa" href="https://wa.me/${awa(x)}?text=${encodeURIComponent(waMsg(x))}" aria-label="WhatsApp" title="WhatsApp">${ic.wa}</a><a class="shp" data-native="${esc(x.id)}" href="${shareWa(x)}" target="_blank" rel="noopener" aria-label="Share on WhatsApp" title="Share on WhatsApp">${ic.share}</a><button class="icb" type="button" data-copy="${esc(x.id)}" aria-label="Copy link" title="Copy link">${ic.copy}</button></span>
    </div>
   </div></article>`;
 }
