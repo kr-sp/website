@@ -153,7 +153,7 @@ CSS = "/assets/pages.css"
 TOP_AREAS = ["Al Juffair", "Seef", "Amwaj Islands", "Reef Island", "Bahrain Bay", "Marassi Al Bahrain", "Hidd", "Adliya", "Diyar Al Muharraq", "Sanabis", "Busaiteen", "Water Garden City"]
 def first_look():
     opts = "".join(f'<option value="{e(a)}">{e(area_t(a))}</option>' for a in TOP_AREAS)
-    return f"""<section class="fl" id="first-look"><h2>{t("★ First Look: get new flats before Property Finder", "★ أول نظرة: احصل على العقارات الجديدة قبل بروبرتي فايندر")}</h2>
+    return f"""<section class="fl" id="first-look"><h2>{t("★ First Look: see new flats before anyone else", "★ أول نظرة: شاهد العقارات الجديدة قبل الجميع")}</h2>
 <p>{t("Tell us what you want. When a matching home comes in, we send it to you on WhatsApp first, before it goes online.", "أخبرنا بما تبحث عنه، وعندما يتوفر عقار مناسب نرسله لك عبر واتساب أولاً قبل نشره.")}</p>
 <form class="flf" data-wa="{WA}" data-lang="{LANG}">
 <label>{t("Looking to", "أبحث عن")}<select name="deal"><option value="rent">{t("Rent", "إيجار")}</option><option value="buy">{t("Buy", "شراء")}</option></select></label>
@@ -383,7 +383,7 @@ def build_hub(deal, xs, groups):
             "يمكن للأجانب تملّك العقارات في مناطق التملك الحر المحددة في البحرين، ومنها جزر أمواج وجزيرة الريف وخليج البحرين والسيف والجفير وديار المحرق. "
             "والعقار بقيمة 130,000 دينار أو أكثر قد يؤهل للإقامة الذهبية في البحرين (تطبق شروط أخرى). اسأل وسطاءنا عن العقارات المؤهلة.") + "</p>")
     feat = [x for x in xs if x.id in FEAT]
-    body = f"""<p class="lead">{t(f"{len(xs)} live listings across {len(groups)} areas, updated daily from Khawla's Property Finder account. Pick an area:", f"{len(xs)} عقاراً في {len(groups)} منطقة، تُحدَّث يومياً من حساب خولة على بروبرتي فايندر. اختر المنطقة:")}</p>
+    body = f"""<p class="lead">{t(f"{len(xs)} live listings across {len(groups)} areas, updated daily. Pick an area:", f"{len(xs)} عقاراً في {len(groups)} منطقة، تُحدَّث يومياً. اختر المنطقة:")}</p>
 <ul class="areas">{links}</ul>{extra}{('<h2>★ ' + t('Featured', 'عقارات مميزة') + '</h2>' + grid(feat)) if feat else ''}<h2>{t("Newest listings", "أحدث العقارات")}</h2>{grid(sorted(xs, key=lambda x: x.dt, reverse=True)[:24])}"""
     title = t(f"{h1en} | Khawla Real Estate"[:65], f"{h1ar} | خولة للعقارات")
     desc = t(f"{h1en}: {len(xs)} live listings with photos and prices in {', '.join(list(groups)[:6])}.", f"{h1ar}: {len(xs)} عقاراً بالصور والأسعار في {'، '.join(AR_AREA.get(a, a) for a in list(groups)[:6])}.")

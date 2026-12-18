@@ -58,7 +58,7 @@ function card(x){
    <span class="pbs">${isFeat(x)?`<span class="pbadge feat">★ ${both('Featured','مميز')}</span>`:''}${isNew(x)?`<span class="pbadge new">${both('New','جديد')}</span>`:''}${x.v?`<span class="pbadge vid" title="Video tour" aria-label="Video tour">${ic.play}</span>`:''}</span><span class="pbadge cnt">${esc(x.ic||x.nimg)} ${both('photos','صور')}</span></a>
    ${cn(x)>1?`<button type="button" class="cnav cp" data-cs="-1" aria-label="Previous photo">‹</button><button type="button" class="cnav cn" data-cs="1" aria-label="Next photo">›</button><span class="cdots">${Array.from({length:cn(x)},(_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</span>`:''}</div>
   <div class="pbody">
-   <div class="pprice">${priceHTML(x)}<span class="pref" title="Property Finder reference">Ref ${esc(x.id)}</span></div>
+   <div class="pprice">${priceHTML(x)}<span class="pref" title="Reference number">Ref ${esc(x.id)}</span></div>
    <a class="ptitle" href="#p-${esc(x.id)}">${esc(x.ti)}</a>
    <div class="ploc">${esc(x.t)} · ${esc(x.lf)}</div>
    <div class="pfacts"><span>${ic.bed}${bedsTxt(x)}</span><span>${ic.bath}${esc(x.ba)}</span><span>${ic.area}${esc(x.sz)} m²</span></div>
@@ -226,7 +226,7 @@ addEventListener('hashchange',route);
 Promise.all([fetch('data/listings.json').then(r=>r.json()),fetch('data/packs.json').then(r=>r.json()).catch(()=>({})),fetch('data/featured.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>({ids:[]})),fetch('data/urls.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([d,pk,fe,ur])=>{URLS=ur||{};
  PK=pk;DB=d;FEAT=(fe.ids||[]).map(String);ALL=d.rows.map(toObj);
  const fx=FEAT.map(id=>ALL.find(x=>String(x.id)===id)).filter(Boolean);if(fx.length){$('#pfeat').hidden=false;$('#pfeatlist').innerHTML=fx.map(card).join('')}
- $('#pupd').innerHTML=both('Updated from Property Finder on '+esc(d.updated),'آخر تحديث من بروبرتي فايندر '+esc(d.updated));
+ $('#pupd').innerHTML=both('Listings updated '+esc(d.updated),'آخر تحديث للعقارات '+esc(d.updated));
  agentsBar();fillSelects();apply();route();
 }).catch(()=>{$('#plist').innerHTML=`<p class="pnone">${both('Listings could not load. Please refresh.','تعذر تحميل العقارات. حدّث الصفحة.')}</p>`});
 
