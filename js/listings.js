@@ -48,6 +48,7 @@ const cn=x=>Math.min(3,(PK&&PK[x.id]&&PK[x.id].g.length)||x.nimg||1);
 const awa=x=>agentOf(x).wa||WA;
 const ttUrl=h=>`https://www.tiktok.com/@${encodeURIComponent(h)}`;
 const igUrl=h=>`https://www.instagram.com/${encodeURIComponent(h)}/`;
+const shareWa=x=>'https://wa.me/?text='+encodeURIComponent(x.ti+' – '+x.ln+', BHD '+fmt(x.pr)+(x.per==='monthly'?'/month':'')+'\n'+shareUrl(x));
 const waMsg=x=>`Hello Khawla Real Estate${agentOf(x).n?', '+agentOf(x).n:''}. I am interested in: ${x.ti} (${x.t}, ${x.ln}, BHD ${fmt(x.pr)}${x.per==='monthly'?'/month':''}). Ref ${x.id}. ${shareUrl(x)}`;
 
 function card(x){
@@ -63,7 +64,7 @@ function card(x){
    <div class="pfacts"><span>${ic.bed}${bedsTxt(x)}</span><span>${ic.bath}${esc(x.ba)}</span><span>${ic.area}${esc(x.sz)} m²</span></div>
    <div class="pfoot">
     <span class="pagent">${a.img?`<img src="${esc(a.img)}" alt="">`:''}${esc(a.n)}</span>
-    <span class="pacts"><a class="icb wa" href="https://wa.me/${awa(x)}?text=${encodeURIComponent(waMsg(x))}" aria-label="WhatsApp" title="WhatsApp">${ic.wa}</a><button class="icb sh" type="button" data-share="${esc(x.id)}" aria-label="Share" title="Share">${ic.share}</button></span>
+    <span class="pacts"><a class="icb wa" href="https://wa.me/${awa(x)}?text=${encodeURIComponent(waMsg(x))}" aria-label="WhatsApp" title="WhatsApp">${ic.wa}</a><a class="shp" data-native="${esc(x.id)}" href="${shareWa(x)}" target="_blank" rel="noopener" aria-label="Share on WhatsApp" title="Share on WhatsApp">${ic.share}<span>${both('Share','مشاركة')}</span></a><button class="icb" type="button" data-copy="${esc(x.id)}" aria-label="Copy link" title="Copy link">${ic.copy}</button></span>
    </div>
   </div></article>`;
 }
@@ -160,7 +161,7 @@ function openP(id){
     ${a.tt?`<a class="btn o" href="${ttUrl(a.tt)}" target="_blank" rel="noopener">${ic.tt}@${esc(a.tt)}</a>`:''}
     ${a.qr?`<figure class="dqr"><img src="${esc(a.qr)}" alt="RERA QR"><figcaption>${both('Scan to verify licence','امسح للتحقق من الترخيص')}</figcaption></figure>`:''}
     <p class="dshare">${both('Share this property','شارك هذا العقار')}</p>
-    <div class="dsh"><button type="button" class="icb" data-copy="${esc(x.id)}" title="Copy link">${ic.copy}</button><a class="icb wa" title="Send on WhatsApp" href="https://wa.me/?text=${encodeURIComponent(x.ti+' – '+x.ln+', BHD '+fmt(x.pr)+(x.per==='monthly'?'/month':'')+'\n'+shareUrl(x))}">${ic.wa}</a><a class="icb" title="Property Finder" href="${pfUrl(x)}">PF</a></div>
+    <div class="dsh"><a class="shbig" target="_blank" rel="noopener" href="${shareWa(x)}">${ic.wa}<span>${both('Share on WhatsApp','مشاركة عبر واتساب')}</span></a><button type="button" class="shbig o" data-copy="${esc(x.id)}">${ic.copy}<span>${both('Copy link','نسخ الرابط')}</span></button>${navigator.share?`<button type="button" class="shbig o" data-native="${esc(x.id)}" data-force="1">${ic.share}<span>${both('Instagram & more','إنستغرام والمزيد')}</span></button>`:''}<a class="icb" title="Property Finder" href="${pfUrl(x)}">PF</a></div>
     <p class="dlink"><input readonly value="${esc(shareUrl(x))}" aria-label="Share link" id="pdlink"></p>
     <a class="dmore" href="#agent-${esc(x.ag)}">${both('More from '+esc(a.n),'المزيد من '+esc(a.n))}</a>
    </aside>
@@ -182,6 +183,7 @@ function toast(t){const el=$('#ptoast');el.textContent=t;el.hidden=false;clearTi
 async function copy(text){try{await navigator.clipboard.writeText(text);toast(document.documentElement.lang==='ar'?'تم نسخ الرابط':'Link copied')}catch(_){const i=$('#pdlink');if(i){i.select()}toast(document.documentElement.lang==='ar'?'انسخ الرابط من المربع':'Copy the link from the box')}}
 document.addEventListener('click',e=>{
  const sh=e.target.closest('[data-share]');if(sh){e.preventDefault();location.hash='p-'+sh.dataset.share;return}
+ const nv=e.target.closest('[data-native]');if(nv&&navigator.share&&(nv.dataset.force||matchMedia('(pointer:coarse)').matches)){e.preventDefault();e.stopPropagation();const x=ALL.find(y=>y.id===nv.dataset.native);navigator.share({title:x.ti,text:x.ti+' – '+x.ln+', BHD '+fmt(x.pr)+(x.per==='monthly'?'/month':''),url:shareUrl(x)}).catch(()=>{});return}
  const cp=e.target.closest('[data-copy]');if(cp){copy(shareUrl({id:cp.dataset.copy}));return}
  if(e.target.closest('#pagentx')){location.hash='listings';st.agent='';apply();return}
  if(e.target.closest('#pagentsh')){copy(`${SITE}#agent-${st.agent}`);return}

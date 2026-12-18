@@ -19,3 +19,9 @@ document.querySelectorAll('.flf').forEach(f=>f.addEventListener('submit',ev=>{
   const msg=[L[0],`${L[1]}: ${d.deal==='buy'?L[7]:L[6]}`,`${L[2]}: ${d.area||L[8]}`,`${L[3]}: ${d.beds||L[8]}`,d.budget?`${L[4]}: ${d.budget}`:'',d.name?`${L[5]}: ${d.name}`:'',location.href].filter(Boolean).join('\n');
   window.open('https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent(msg),'_blank','noopener');
 }));
+
+// Share: copy link and the phone's own share sheet (Instagram, Messages, etc.).
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const ar=document.documentElement.lang==='ar';
+  try{await navigator.clipboard.writeText(b.dataset.copy);const o=b.textContent;b.textContent=ar?'تم النسخ ✓':'Copied ✓';setTimeout(()=>b.textContent=o,1800)}catch(_){prompt(ar?'انسخ الرابط':'Copy this link',b.dataset.copy)}}));
+document.querySelectorAll('[data-native]').forEach(b=>{if(!navigator.share)return;b.hidden=false;
+  b.addEventListener('click',()=>navigator.share({title:b.dataset.title,url:b.dataset.native}).catch(()=>{}))});
