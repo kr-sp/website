@@ -159,7 +159,7 @@ function openP(id){
     ${a.lic?`<small>${both('RERA licence','ترخيص ريرا')} <span dir="ltr">${esc(a.lic)}</span></small>`:''}
     <a class="btn wa" href="https://wa.me/${awa(x)}?text=${encodeURIComponent(waMsg(x))}">${ic.wa}${both('WhatsApp','واتساب')}</a>
     <a class="btn o" href="tel:+${awa(x)}">${ic.phone}${both('Call','اتصال')} <span dir="ltr">+${awa(x).slice(0,3)} ${awa(x).slice(3,7)} ${awa(x).slice(7)}</span></a>
-    ${a.em?`<a class="btn o" href="mailto:${esc(a.em)}?subject=${encodeURIComponent('Enquiry: '+x.ti+' (Ref '+x.id+')')}&body=${encodeURIComponent(waMsg(x))}">✉ ${esc(a.em)}</a>`:''}
+    ${a.em?`<a class="elink" href="mailto:${esc(a.em)}?subject=${encodeURIComponent('Enquiry: '+x.ti+' (Ref '+x.id+')')}&body=${encodeURIComponent(waMsg(x))}">✉ ${esc(a.em)}</a>`:''}
     ${a.ig?`<a class="btn o" href="${igUrl(a.ig)}" target="_blank" rel="noopener">${ic.ig}@${esc(a.ig)}</a>`:''}
     ${a.tt?`<a class="btn o" href="${ttUrl(a.tt)}" target="_blank" rel="noopener">${ic.tt}@${esc(a.tt)}</a>`:''}
     ${a.qr?`<figure class="dqr"><img src="${esc(a.qr)}" alt="RERA QR"><figcaption>${both('Scan to verify licence','امسح للتحقق من الترخيص')}</figcaption></figure>`:''}
