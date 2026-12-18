@@ -182,7 +182,7 @@ def page(path, title, desc, body, *, h1=None, ld=None, og_img="/img/bahrain_bay.
 <meta property="og:image" content="{SITE}{og_img}"><meta property="og:url" content="{canon}"><meta property="og:locale" content="{"ar_BH" if AR() else "en_BH"}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/logo.png"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Montserrat:wght@400;500;600&family=Amiri:wght@400;700&display=swap">
-<link rel="stylesheet" href="{CSS}?v=20261219a"><script src="/assets/pages.js" defer></script><script src="/assets/track.js" defer></script>{lds}</head>
+<link rel="stylesheet" href="{CSS}?v=20261219b"><script src="/assets/pages.js" defer></script><script src="/assets/track.js" defer></script>{lds}</head>
 <body><header class="top"><a class="logos" href="{home}"><img src="/img/logo.png" alt="Khawla Real Estate" height="44"><img src="/img/sahala_logo.jpg" alt="Sahala Properties" height="44"></a>
 <nav><a href="{P('/rent/')}">{t("Rent", "إيجار")}</a><a href="{P('/buy/')}">{t("Buy", "شراء")}</a><a href="{P('/commercial/')}">{t("Commercial", "تجاري")}</a><a href="{P('/areas/')}">{t("Areas", "المناطق")}</a><a href="/#sahala">{t("Property Management", "إدارة العقارات")}</a><a href="/#interior">{t("Interior Design", "التصميم الداخلي")}</a><a href="/#contact">{t("Contact", "تواصل")}</a>{sw}</nav></header>
 <main class="wrap">{bc}{f'<h1>{e(h1)}</h1>' if h1 else ''}{body}{first_look()}</main>
@@ -285,8 +285,8 @@ def build_listing(x):
 <a class="btn o" href="/#p-{x.id}">{t("All photos &amp; book a viewing", "كل الصور وحجز معاينة")}</a>
 <div class="shr"><b>{t("Share this property", "شارك هذا العقار")}</b>
 <a class="btn wa" href="https://wa.me/?text={quote(H1(x) + ' – ' + PRICE(x) + chr(10) + SITE + P(x.url))}" target="_blank" rel="noopener">{t("Share on WhatsApp", "مشاركة عبر واتساب")}</a>
-<button class="btn o" type="button" data-copy="{SITE}{P(x.url)}">{t("Copy link", "نسخ الرابط")}</button>
-<button class="btn o nat" type="button" hidden data-native="{SITE}{P(x.url)}" data-title="{e(H1(x))}">{t("Instagram &amp; more", "إنستغرام والمزيد")}</button></div></aside>
+<button class="btn o" type="button" data-copy="{SITE}{P(x.url)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg> {t("Copy link", "نسخ الرابط")}</button>
+<button class="btn o nat" type="button" hidden data-native="{SITE}{P(x.url)}" data-title="{e(H1(x))}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11A2.99 2.99 0 0 0 21 5a3 3 0 1 0-5.91.7L8.04 9.81A3 3 0 1 0 6 15c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65A2.92 2.92 0 1 0 18 16.08z"/></svg> {t("Share (Instagram &amp; more)", "مشاركة (إنستغرام والمزيد)")}</button></div></aside>
 <div class="sticky-wa"><a class="btn wa" href="{wa_link(x)}" rel="noopener">{t("WhatsApp " + first, "واتساب " + first)}</a><a class="btn o" href="/#p-{x.id}">{t("Book a viewing", "احجز معاينة")}</a></div>"""
     dp = deal_path(x)
     crumbs = [(t("Home", "الرئيسية"), "/"), (deal_name(x), dp), (area_t(x.ln), f"{dp}{slug(x.ln)}/"), (H1(x), x.url)]

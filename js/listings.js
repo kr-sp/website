@@ -16,9 +16,10 @@ const ic={tt:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d
  bath:'<svg viewBox="0 0 24 24"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V5a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/></svg>',
  area:'<svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9h5V4M20 15h-5v5"/></svg>',
  play:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg>',
- share:'<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
+ share:'<svg viewBox="0 0 24 24" class="fill"><path fill="currentColor" stroke="none" d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11A2.99 2.99 0 0 0 21 5a3 3 0 1 0-5.91.7L8.04 9.81A3 3 0 1 0 6 15c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65A2.92 2.92 0 1 0 18 16.08z"/></svg>',
  wa:'<svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg>',
  phone:'<svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>',
+ link:'<svg viewBox="0 0 24 24" class="lk"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>',
  copy:'<svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>'
 };
 let DB={rows:[],agents:{},amen:[]},ALL=[],view=[],shown=0;
@@ -64,7 +65,7 @@ function card(x){
    <div class="pfacts"><span>${ic.bed}${bedsTxt(x)}</span><span>${ic.bath}${esc(x.ba)}</span><span>${ic.area}${esc(x.sz)} m²</span></div>
    <div class="pfoot">
     <span class="pagent">${a.img?`<img src="${esc(a.img)}" alt="">`:''}<span class="pan" title="${esc(a.n)}">${esc((a.n||"").split(" ")[0])}</span></span>
-    <span class="pacts"><a class="icb wa" href="https://wa.me/${awa(x)}?text=${encodeURIComponent(waMsg(x))}" aria-label="WhatsApp" title="WhatsApp">${ic.wa}</a><a class="shp" data-native="${esc(x.id)}" href="${shareWa(x)}" target="_blank" rel="noopener" aria-label="Share on WhatsApp" title="Share on WhatsApp">${ic.share}</a><button class="icb" type="button" data-copy="${esc(x.id)}" aria-label="Copy link" title="Copy link">${ic.copy}</button></span>
+    <span class="pacts"><a class="icb wa" href="https://wa.me/${awa(x)}?text=${encodeURIComponent(waMsg(x))}" aria-label="WhatsApp" title="WhatsApp">${ic.wa}</a><a class="shp" data-native="${esc(x.id)}" href="${shareWa(x)}" target="_blank" rel="noopener" aria-label="Share" title="Share">${ic.share}</a><button class="icb" type="button" data-copy="${esc(x.id)}" aria-label="Copy link" title="Copy link">${ic.copy}</button></span>
    </div>
   </div></article>`;
 }
@@ -165,7 +166,7 @@ function openP(id){
     ${a.tt?`<a class="btn o" href="${ttUrl(a.tt)}" target="_blank" rel="noopener">${ic.tt}@${esc(a.tt)}</a>`:''}
     ${a.qr?`<figure class="dqr"><img src="${esc(a.qr)}" alt="RERA QR"><figcaption>${both('Scan to verify licence','امسح للتحقق من الترخيص')}</figcaption></figure>`:''}
     <p class="dshare">${both('Share this property','شارك هذا العقار')}</p>
-    <div class="dsh"><a class="shbig" target="_blank" rel="noopener" href="${shareWa(x)}">${ic.wa}<span>${both('Share on WhatsApp','مشاركة عبر واتساب')}</span></a><button type="button" class="shbig o" data-copy="${esc(x.id)}">${ic.copy}<span>${both('Copy link','نسخ الرابط')}</span></button>${navigator.share?`<button type="button" class="shbig o" data-native="${esc(x.id)}" data-force="1">${ic.share}<span>${both('Instagram & more','إنستغرام والمزيد')}</span></button>`:''}</div>
+    <div class="dsh"><a class="shbig" target="_blank" rel="noopener" href="${shareWa(x)}">${ic.wa}<span>${both('Share on WhatsApp','مشاركة عبر واتساب')}</span></a><button type="button" class="shbig o" data-copy="${esc(x.id)}">${ic.link}<span>${both('Copy link','نسخ الرابط')}</span></button>${navigator.share?`<button type="button" class="shbig o" data-native="${esc(x.id)}" data-force="1">${ic.share}<span>${both('Share (Instagram & more)','مشاركة (إنستغرام والمزيد)')}</span></button>`:''}</div>
     <p class="dlink"><input readonly value="${esc(shareUrl(x))}" aria-label="Share link" id="pdlink"></p>
     <a class="dmore" href="#agent-${esc(x.ag)}">${both('More from '+esc(a.n),'المزيد من '+esc(a.n))}</a>
    </aside>

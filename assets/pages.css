@@ -63,3 +63,4 @@ header.top nav a.lang{border:1px solid #d9d9e3;border-radius:999px;padding:6px 1
 .ati{color:#b08d57;font-weight:600}
 .sticky-wa{display:none}
 @media(max-width:760px){.sticky-wa{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);box-shadow:0 -4px 14px rgba(0,0,0,.08)}.sticky-wa .btn{flex:1;text-align:center;justify-content:center;margin:0}body{padding-bottom:72px}}
+.shr .btn svg{vertical-align:-4px;margin-inline-end:4px}
