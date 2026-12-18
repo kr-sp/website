@@ -27,6 +27,7 @@ let FAV=[];try{FAV=JSON.parse(localStorage.getItem('kfav')||'[]')}catch(e){}
 const saveFav=()=>{try{localStorage.setItem('kfav',JSON.stringify(FAV))}catch(e){}};
 const isNew=x=>DB&&DB.updated&&x.dt&&(Date.parse(DB.updated)-Date.parse(x.dt))<=5*864e5;
 const HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.8 1.2 5.3 3 1.5-1.8 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>';
+let FEAT=[];const isFeat=x=>FEAT.includes(String(x.id));
 const toObj=r=>({id:r[0],c:r[1],t:r[2],pr:r[3],per:r[4],ti:r[5],ln:r[6],lf:r[7],b:r[8],ba:r[9],sz:r[10],f:r[11],u:r[12],fo:r[13],nimg:(r[14]||[]).length,ic:r[15],ag:String(r[16]),v:r[17],dt:r[18],am:r[19]||[]});
 const img=(x,i)=>'';
 let PK=null;const PKF={},PKU={};
@@ -53,7 +54,7 @@ function card(x){
  const a=agentOf(x);
  return `<article class="pcard" data-id="${esc(x.id)}">
   <div class="pimgw"><button type="button" class="pfav${FAV.includes(x.id)?' on':''}" data-fav="${esc(x.id)}" aria-label="Save to shortlist" title="Save to shortlist">${HEART}</button><a class="pimg" href="#p-${esc(x.id)}" aria-label="${esc(x.ti)}"><img data-pk="t:${esc(x.id)}" alt="">
-   ${x.v?`<span class="pbadge vid">${ic.play}${both('Video','فيديو')}</span>`:''}${isNew(x)?`<span class="pbadge new${x.v?' two':''}">${both('New','جديد')}</span>`:''}<span class="pbadge cnt">${esc(x.ic||x.nimg)} ${both('photos','صور')}</span></a>
+   ${isFeat(x)?`<span class="pbadge feat">★ ${both('Featured','مميز')}</span>`:''}${x.v?`<span class="pbadge vid">${ic.play}${both('Video','فيديو')}</span>`:''}${isNew(x)?`<span class="pbadge new${x.v?' two':''}">${both('New','جديد')}</span>`:''}<span class="pbadge cnt">${esc(x.ic||x.nimg)} ${both('photos','صور')}</span></a>
    ${cn(x)>1?`<button type="button" class="cnav cp" data-cs="-1" aria-label="Previous photo">‹</button><button type="button" class="cnav cn" data-cs="1" aria-label="Next photo">›</button><span class="cdots">${Array.from({length:cn(x)},(_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</span>`:''}</div>
   <div class="pbody">
    <div class="pprice">${priceHTML(x)}</div>
@@ -218,8 +219,9 @@ function route(){
 }
 addEventListener('hashchange',route);
 
-Promise.all([fetch('data/listings.json').then(r=>r.json()),fetch('data/packs.json').then(r=>r.json()).catch(()=>({}))]).then(([d,pk])=>{
- PK=pk;DB=d;ALL=d.rows.map(toObj);
+Promise.all([fetch('data/listings.json').then(r=>r.json()),fetch('data/packs.json').then(r=>r.json()).catch(()=>({})),fetch('data/featured.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>({ids:[]}))]).then(([d,pk,fe])=>{
+ PK=pk;DB=d;FEAT=(fe.ids||[]).map(String);ALL=d.rows.map(toObj);
+ const fx=FEAT.map(id=>ALL.find(x=>String(x.id)===id)).filter(Boolean);if(fx.length){$('#pfeat').hidden=false;$('#pfeatlist').innerHTML=fx.map(card).join('')}
  $('#pupd').innerHTML=both('Updated from Property Finder on '+esc(d.updated),'آخر تحديث من بروبرتي فايندر '+esc(d.updated));
  agentsBar();fillSelects();apply();route();
 }).catch(()=>{$('#plist').innerHTML=`<p class="pnone">${both('Listings could not load. Please refresh.','تعذر تحميل العقارات. حدّث الصفحة.')}</p>`});

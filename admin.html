@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Featured listings manager</title>
+<style>
+body{font-family:Montserrat,system-ui,sans-serif;margin:0;background:#f4f5fa;color:#141b3a}
+header{background:#1b2a6e;color:#fff;padding:18px 24px}header h1{margin:0;font-size:20px}header p{margin:6px 0 0;opacity:.8;font-size:14px}
+main{max-width:1000px;margin:0 auto;padding:20px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;position:sticky;top:0;background:#f4f5fa;padding:10px 0;z-index:2}
+input[type=search],select{padding:10px 12px;border:1px solid #cfd3e4;border-radius:10px;font:inherit;flex:1;min-width:180px}
+button{padding:10px 16px;border:0;border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+.save{background:#c2ab7e;color:#fff}.clear{background:#e3e6f2}
+.sel{background:#fff;border:2px solid #c2ab7e;border-radius:14px;padding:12px 14px;margin:10px 0}.sel b{color:#a88a4f}
+.sel ol{margin:8px 0 0;padding-left:22px}.sel li{margin:4px 0}.sel li button{padding:2px 8px;margin-left:8px;background:#fde8ea;color:#ce1126;font-size:12px}
+.row{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #e3e6f2;border-radius:12px;padding:10px 12px;margin:6px 0}
+.row.on{border-color:#c2ab7e;background:#fffaf0}.row input{width:22px;height:22px;accent-color:#a88a4f}
+.row .t{flex:1;min-width:0}.row .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row small{color:#5a6285}
+.row a{color:#1b2a6e;font-size:13px}
+.steps{background:#fff;border-radius:14px;padding:14px 18px;margin:14px 0;border:1px solid #e3e6f2;display:none}.steps.show{display:block}
+.steps code{background:#f0f1f6;padding:2px 6px;border-radius:6px}
+</style></head><body>
+<header><h1>★ Featured listings manager</h1><p>Tick the listings to show at the top of kr-sp.com. Order = the order you tick them.</p></header>
+<main>
+<div class="bar"><input type="search" id="q" placeholder="Search by area, title, ref or agent"><select id="cat"><option value="">All types</option><option value="2">Rent</option><option value="1">Buy</option><option value="3">Commercial rent</option><option value="4">Commercial buy</option></select>
+<button class="save" id="save">Save featured list</button></div>
+<div class="steps" id="steps"><b>Last step (30 seconds):</b><ol>
+<li>The list is copied. A GitHub tab has opened on <code>data/featured.json</code>.</li>
+<li>Click inside the text box, press <b>Ctrl+A</b>, then <b>Ctrl+V</b> to paste.</li>
+<li>Click the green <b>Commit changes…</b> button, then <b>Commit changes</b> again.</li>
+<li>The website updates within 1–2 minutes.</li></ol>
+<p>If the copy didn't work, copy this: <code id="json"></code></p></div>
+<div class="sel" id="sel"></div>
+<div id="list"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);let ROWS=[],AG={},SEL=[];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=x=>'BHD '+Number(x.pr).toLocaleString()+(x.c==2||x.c==3?' / '+(x.per==='yearly'?'year':'month'):'');
+function drawSel(){$('#sel').innerHTML=SEL.length?`<b>${SEL.length} featured</b><ol>${SEL.map(id=>{const x=ROWS.find(r=>r.id===id);return `<li>${x?esc(x.ti)+' · '+esc(x.ln)+' · '+fmt(x):'Listing '+esc(id)+' (no longer on Property Finder)'}<button data-rm="${esc(id)}">Remove</button></li>`}).join('')}</ol>`:'<b>No featured listings yet.</b> Tick some below.'}
+function draw(){const q=$('#q').value.trim().toLowerCase(),c=$('#cat').value;
+ const v=ROWS.filter(x=>(!c||String(x.c)===c)&&(!q||(x.ti+' '+x.ln+' '+x.id+' '+(AG[x.ag]?.n||'')).toLowerCase().includes(q))).slice(0,150);
+ $('#list').innerHTML=v.map(x=>`<label class="row${SEL.includes(x.id)?' on':''}"><input type="checkbox" data-id="${esc(x.id)}"${SEL.includes(x.id)?' checked':''}><span class="t"><b>${esc(x.ti)}</b><small>${esc(x.t)} · ${esc(x.ln)} · ${fmt(x)} · ${esc(AG[x.ag]?.n||'')} · ref ${esc(x.id)}</small></span><a href="./#p-${esc(x.id)}" target="_blank" rel="noopener">View</a></label>`).join('')||'<p>No matches.</p>';drawSel()}
+$('#list').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;SEL=e.target.checked?[...SEL.filter(i=>i!==id),id]:SEL.filter(i=>i!==id);draw()});
+$('#sel').addEventListener('click',e=>{const id=e.target.dataset.rm;if(id){SEL=SEL.filter(i=>i!==id);draw()}});
+$('#q').addEventListener('input',draw);$('#cat').addEventListener('change',draw);
+$('#save').addEventListener('click',async()=>{const j=JSON.stringify({ids:SEL},null,1);$('#json').textContent=j;
+ try{await navigator.clipboard.writeText(j)}catch(e){}
+ window.open('https://github.com/kr-sp/website/edit/main/data/featured.json','_blank','noopener');$('#steps').classList.add('show');scrollTo(0,0)});
+Promise.all([fetch('data/listings.json').then(r=>r.json()),fetch('data/featured.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>({ids:[]}))]).then(([d,f])=>{
+ AG=d.agents;ROWS=d.rows.map(r=>({id:String(r[0]),c:r[1],t:r[2],pr:r[3],per:r[4],ti:r[5],ln:r[6],ag:String(r[16])}));SEL=(f.ids||[]).map(String);draw()});
+</script></body></html>
