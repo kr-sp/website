@@ -22,7 +22,7 @@ const ic={tt:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d
  copy:'<svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>'
 };
 let DB={rows:[],agents:{},amen:[]},ALL=[],view=[],shown=0;
-const st={cat:'2',q:'',area:'',type:'',beds:'',max:'',sort:'new',agent:'',fav:false};
+const st={cat:'2',q:'',area:'',type:'',beds:'',max:'',furn:'',sort:'new',agent:'',fav:false};
 let FAV=[];try{FAV=JSON.parse(localStorage.getItem('kfav')||'[]')}catch(e){}
 const saveFav=()=>{try{localStorage.setItem('kfav',JSON.stringify(FAV))}catch(e){}};
 const isNew=x=>DB&&DB.updated&&x.dt&&(Date.parse(DB.updated)-Date.parse(x.dt))<=5*864e5;
@@ -74,7 +74,7 @@ function apply(){const fa=$('#fagent');if(fa)fa.value=st.agent||'';
  if(/^\d{5,}$/.test(q)){view=ALL.filter(x=>x.id.includes(q))}else
  view=st.fav?ALL.filter(x=>FAV.includes(x.id)):ALL.filter(x=>String(x.c)===st.cat&&(!st.agent||x.ag===st.agent)&&(!st.area||x.ln===st.area)&&(!st.type||x.t===st.type)
   &&(!st.beds||(st.beds==='studio'?x.b==='studio':st.beds==='4'?(parseInt(x.b)>=4):x.b===st.beds))
-  &&(!st.max||x.pr<=+st.max)&&(!q||(x.ti+' '+x.lf+' '+x.t+' '+x.id).toLowerCase().includes(q)));
+  &&(!st.max||x.pr<=+st.max)&&(!st.furn||x.f===st.furn)&&(!q||(x.ti+' '+x.lf+' '+x.t+' '+x.id).toLowerCase().includes(q)));
  const s={new:(a,b)=>b.dt.localeCompare(a.dt),lo:(a,b)=>a.pr-b.pr,hi:(a,b)=>b.pr-a.pr,vid:(a,b)=>(!!b.v-!!a.v)||b.dt.localeCompare(a.dt)}[st.sort];
  view.sort(s);shown=0;$('#plist').innerHTML='';more();
  favBar();areaChips();
@@ -105,7 +105,8 @@ function fillSelects(){
  $('#fsort').innerHTML=[['new',T('Newest','الأحدث')],['lo',T('Price: low to high','السعر: من الأقل')],['hi',T('Price: high to low','السعر: من الأعلى')],['vid',T('With video first','الفيديو أولاً')]].map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
  const ags=Object.keys(DB.agents).filter(id=>inCat.some(x=>x.ag===id)||id===st.agent);
  $('#fagent').innerHTML=`<option value="">${T('All agents','كل الوسطاء')}</option>`+ags.map(id=>`<option value="${id}">${esc(DB.agents[id].n)} (${inCat.filter(x=>x.ag===id).length})</option>`).join('');$('#fagent').value=st.agent||'';
- $('#fbeds').value=st.beds;$('#fsort').value=st.sort;$('#fq').placeholder=T('Search: Seef, sea view, ref…','ابحث: السيف، إطلالة بحرية، رقم…');
+ $('#ffurn').innerHTML=[['',T('Furnished or not','مفروش أو غير مفروش')],['YES',T('Furnished','مفروش')],['PARTLY',T('Semi-furnished','شبه مفروش')],['NO',T('Unfurnished','غير مفروش')]].map(([v,l])=>`<option value="${v}">${l}</option>`).join('');$('#ffurn').value=st.furn;
+ $('#fbeds').value=st.beds;$('#fsort').value=st.sort;$('#fq').placeholder=T('Search: Seef, sea view, or ref no.','ابحث: السيف، إطلالة بحرية، أو الرقم المرجعي');
  $('#farea').value=st.area;$('#ftype').value=st.type;$('#fmax').value=st.max;
  document.querySelectorAll('#pcat button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===st.cat));
  document.querySelectorAll('#pcat button').forEach(b=>{const n=ALL.filter(x=>String(x.c)===b.dataset.c).length;b.querySelector('i').textContent=n;b.hidden=!n});
@@ -205,11 +206,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cs]');if(!
  const im=w.querySelector('.pimg img');im.dataset.pk=i?`g:${id}:${i}`:`t:${id}`;hyd(im);
  w.querySelectorAll('.cdots i').forEach((d,k)=>d.classList.toggle('on',k===i))},true);
 $('#fagent').addEventListener('change',e=>{st.agent=e.target.value;apply()});
-[['#farea','area'],['#ftype','type'],['#fbeds','beds'],['#fmax','max'],['#fsort','sort']].forEach(([s,k])=>$(s).addEventListener('change',e=>{st[k]=e.target.value;apply()}));
+[['#farea','area'],['#ftype','type'],['#fbeds','beds'],['#fmax','max'],['#ffurn','furn'],['#fsort','sort']].forEach(([s,k])=>$(s).addEventListener('change',e=>{st[k]=e.target.value;apply()}));
 let qt;$('#fq').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=e.target.value;apply()},180)});
 $('#pmore').addEventListener('click',more);
 $('#lang').addEventListener('click',()=>setTimeout(fillSelects,0));
-$('#freset').addEventListener('click',()=>{Object.assign(st,{q:'',area:'',type:'',beds:'',max:'',sort:'new',agent:''});$('#fq').value='';$('#fbeds').value='';$('#fsort').value='new';fillSelects();apply()});
+$('#freset').addEventListener('click',()=>{Object.assign(st,{q:'',area:'',type:'',beds:'',max:'',furn:'',sort:'new',agent:''});$('#fq').value='';$('#fbeds').value='';$('#fsort').value='new';fillSelects();apply()});
 
 /* routing: #p-<id> opens a property, #agent-<id> filters by agent */
 function route(){
@@ -229,4 +230,23 @@ Promise.all([fetch('data/listings.json').then(r=>r.json()),fetch('data/packs.jso
 }).catch(()=>{$('#plist').innerHTML=`<p class="pnone">${both('Listings could not load. Please refresh.','تعذر تحميل العقارات. حدّث الصفحة.')}</p>`});
 
 addEventListener('claude:export',e=>e.detail.setRows('#plist',view.map(x=>({Ref:x.id,Title:x.ti,Type:x.t,Area:x.lf,Price:'BHD '+fmt(x.pr)+(x.per==='monthly'?'/month':''),Beds:x.b,Baths:x.ba,'Size m²':x.sz,Agent:agentOf(x).n,Link:shareUrl(x)}))));
+
+// Area-only map: one circle per area, never the building.
+const AREA_LL={"Al Juffair":[26.214,50.604],"Seef":[26.235,50.545],"The Lagoon":[26.290,50.660],"Amwaj Avenue":[26.293,50.657],"Amwaj Marina":[26.288,50.664],"Amwaj Islands":[26.290,50.660],"Amwaj Homes":[26.295,50.663],"Amwaj Beachfront":[26.297,50.660],"Al Marsa Floating City":[26.286,50.668],"Bahrain Bay":[26.244,50.585],"Reef Island":[26.244,50.565],"Hidd":[26.245,50.650],"Marassi Al Bahrain":[26.267,50.643],"Marassi Residences":[26.267,50.643],"Adliya":[26.211,50.590],"Water Garden City":[26.228,50.595],"Sanabis":[26.224,50.544],"Busaiteen":[26.265,50.610],"Breeze of Dilmunia":[26.258,50.625],"Essence of Dilmunia":[26.258,50.625],"Canal View":[26.256,50.627],"The Treasure":[26.260,50.623],"Mahooz":[26.212,50.580],"Manama Sea Front":[26.235,50.572],"Al Naseem":[26.205,50.560],"Arad":[26.250,50.630],"Karbabad":[26.230,50.530],"Muharraq":[26.257,50.611],"Riffa Al Sharqi":[26.120,50.565]};
+let MAP=null,MLAYER=null;
+function mapOK(){return /kr-sp\.com$|localhost$/.test(location.hostname)}
+function loadLeaflet(){return new Promise(res=>{if(window.L)return res();const c=document.createElement('link');c.rel='stylesheet';c.href='/vendor/leaflet/leaflet.css';document.head.appendChild(c);const j=document.createElement('script');j.src='/vendor/leaflet/leaflet.js';j.onload=res;document.head.appendChild(j)})}
+async function drawMap(){const box=$('#pmap');if(box.hidden)return;
+ if(!mapOK()){box.innerHTML=`<p class="pmapmsg">${T('The map opens on kr-sp.com.','الخريطة متاحة على kr-sp.com.')}</p>`;return}
+ await loadLeaflet();
+ if(!MAP){MAP=L.map(box,{scrollWheelZoom:false}).setView([26.24,50.6],11);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:14,attribution:'&copy; OpenStreetMap'}).addTo(MAP)}
+ MAP.setMaxZoom(14);if(MLAYER)MLAYER.remove();MLAYER=L.layerGroup().addTo(MAP);
+ const by={};view.forEach(x=>{(by[x.ln]=by[x.ln]||[]).push(x)});
+ Object.entries(by).forEach(([a,xs])=>{const ll=AREA_LL[a];if(!ll)return;const lo=Math.min(...xs.map(x=>x.pr));
+  L.circle(ll,{radius:500+Math.sqrt(xs.length)*180,color:'#1f2a5c',fillColor:'#c2ab7e',fillOpacity:.55,weight:2}).addTo(MLAYER)
+   .bindTooltip(`<b>${esc(a)}</b><br>${xs.length} ${T('listings','عقار')} · ${T('from','من')} BHD ${fmt(lo)}`,{direction:'top'})
+   .on('click',()=>{st.area=a;$('#pmap').hidden=true;$('#pmapbtn').classList.remove('on');fillSelects();apply();$('#listings').scrollIntoView()})});
+ setTimeout(()=>MAP.invalidateSize(),50)}
+$('#pmapbtn').addEventListener('click',()=>{const b=$('#pmap');b.hidden=!b.hidden;$('#pmapbtn').classList.toggle('on',!b.hidden);document.querySelector('.pmapnote').hidden=b.hidden;drawMap()});
+
 }

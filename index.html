@@ -246,6 +246,7 @@ header.open nav a{padding:12px 6px;font-size:17px;border-bottom:1px solid var(--
 .pagent{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500}
 .pagent img{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:50% 20%}
 .pacts{display:flex;gap:6px}
+#pmap{height:420px;border-radius:14px;margin:12px 0 18px;overflow:hidden;border:1px solid var(--line);z-index:0;position:relative}#pmapbtn{margin:0 0 6px}#pmapbtn.on{background:var(--navy);color:#fff}.pmapmsg{padding:20px;text-align:center}
 .pprice{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.pref{font:600 12px Montserrat,sans-serif;color:var(--soft);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 7px;white-space:nowrap}
 .icb{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--navy);cursor:pointer;text-decoration:none;font:700 13px Montserrat,sans-serif}
 .icb.wa{background:#25d366;border-color:#25d366;color:#fff}
@@ -475,6 +476,7 @@ nav[aria-label="Main"] a.on{opacity:1;text-decoration:underline;text-underline-o
    <select id="ftype" aria-label="Type"></select>
    <select id="fbeds" aria-label="Bedrooms"><option value="">Any beds / أي غرف</option><option value="studio">Studio / استوديو</option><option value="1">1 bed</option><option value="2">2 beds</option><option value="3">3 beds</option><option value="4">4+ beds</option></select>
    <select id="fmax" aria-label="Max price"></select>
+   <select id="ffurn" aria-label="Furnished"></select>
    <select id="fagent" aria-label="Agent"></select>
    <select id="fsort" aria-label="Sort"><option value="new">Newest / الأحدث</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="vid">With video first</option></select>
    <button type="button" class="btn o" id="freset"><span lang="en">Clear</span><span lang="ar">مسح</span></button>
@@ -483,6 +485,9 @@ nav[aria-label="Main"] a.on{opacity:1;text-decoration:underline;text-underline-o
   <div class="pareas" id="pareas"></div>
   <div class="pfavbar" id="pfavbar" hidden></div>
   <p class="pcount" id="pcount"></p>
+  <button type="button" class="btn o" id="pmapbtn"><span lang="en">🗺 Map by area</span><span lang="ar">🗺 الخريطة حسب المنطقة</span></button>
+  <div id="pmap" hidden></div>
+  <p class="pmapnote" hidden><span lang="en">The map shows areas only. Ask the agent for the exact location.</span><span lang="ar">الخريطة تعرض المناطق فقط. اسأل الوسيط عن الموقع الدقيق.</span></p>
   <div class="pgrid" id="plist"></div>
   <p style="text-align:center;margin-top:28px"><button type="button" class="btn" id="pmore" hidden><span lang="en">Show more</span><span lang="ar">عرض المزيد</span></button></p>
  </div>
