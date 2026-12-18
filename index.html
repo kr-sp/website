@@ -109,7 +109,7 @@ main.in{animation:pgin .38s ease-out}
 .dark-plate{background:#fff;border-radius:8px;padding:3px}
 #lang{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--navy);font:600 15px Amiri,Montserrat,sans-serif;cursor:pointer}
 #menu{display:none;background:none;border:1px solid var(--line);border-radius:999px;width:42px;height:42px;font-size:20px;line-height:1;cursor:pointer;color:inherit;margin-inline-start:8px}
-@media(max-width:820px){header nav{display:none}#menu{display:block}
+@media(max-width:1180px){header nav{display:none}#menu{display:block}
 header.open nav{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:#fff;padding:8px 16px 16px;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.08);z-index:50}
 header.open nav a{padding:12px 6px;font-size:17px;border-bottom:1px solid var(--line)}header{position:sticky}}
 
@@ -487,6 +487,8 @@ svg.lk,svg.lk path{fill:none!important;stroke:currentColor!important;stroke-widt
 .agroup div{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;display:flex;flex-direction:column;gap:3px}
 .agroup b{color:var(--navy);font-size:15px}.agroup small{color:#5b5b66;font-size:12.5px}
 @media(max-width:700px){.agroup{grid-template-columns:1fr}}
+header nav{scrollbar-width:none}header nav::-webkit-scrollbar{display:none}
+@media(max-width:1320px){header nav a{padding:10px 8px;font-size:14.5px}}
 </style>
 </head>
 <body>
