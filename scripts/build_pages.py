@@ -48,6 +48,8 @@ AR_AREA = {
     "Amwaj Beachfront": "واجهة أمواج البحرية", "Diyar Al Muharraq": "ديار المحرق", "Dilmunia Island": "جزيرة ديلمونيا",
     "Manama": "المنامة", "Riffa": "الرفاع",
 }
+AR_AREA.update({"Capital Governorate": "محافظة العاصمة", "Muharraq Governorate": "محافظة المحرق", "Northern Governorate": "المحافظة الشمالية", "Southern Governorate": "المحافظة الجنوبية"})
+
 AR_TYPE = {"Apartment": "شقة", "Villa": "فيلا", "Whole Building": "مبنى كامل", "Office Space": "مكتب", "Duplex": "دوبلكس"}
 AR_TYPE_PL = {"Apartment": "شقق", "Villa": "فلل", "Whole Building": "مبانٍ", "Office Space": "مكاتب", "Duplex": "دوبلكس"}
 FURN = {"YES": ("Furnished", "مفروشة"), "PARTLY": ("Semi-furnished", "شبه مفروشة"), "NO": ("Unfurnished", "غير مفروشة")}
@@ -272,7 +274,7 @@ def build_listing(x):
     furn = FURN.get(x.f, ("", ""))
     if AR():
         facts = [("السعر", x.price_ar), ("النوع", AR_TYPE.get(x.t, x.t)), ("غرف النوم", "استوديو" if x.b == "studio" else x.b), ("الحمامات", x.ba),
-                 ("المساحة", f"{x.sz} م²" if x.sz else ""), ("الأثاث", furn[1]), ("الموقع", f"{x.ar_area} ({x.lf})"),
+                 ("المساحة", f"{x.sz} م²" if x.sz else ""), ("الأثاث", furn[1]), ("الموقع", "، ".join(AR_AREA.get(q.strip(), q.strip()) for q in x.lf.split(","))),
                  ("الفواتير", "شاملة" if x.u == "inclusive" else ""), ("الرقم المرجعي", x.id), ("تاريخ الإعلان", x.dt)]
     else:
         facts = [("Price", x.price_en), ("Type", x.type_en), ("Bedrooms", "Studio" if x.b == "studio" else x.b), ("Bathrooms", x.ba),
@@ -439,6 +441,9 @@ def build_market():
 
 AGENT_SLUG = {"5177": "hind", "5183": "mohamad", "5189": "maher", "7724": "milkah", "7301": "osama", "6179": "obaida"}
 AGENT_ORDER = ["5177", "5183", "5189", "7724", "7301", "6179"]
+# Agent profile licence shown on agent card/page (listings keep the company licence)
+PROFILE_LIC = {"5183": "PM202508/1158"}
+
 def build_agent(aid):
     a = AG[aid]; sl = AGENT_SLUG[aid]; path = f"/agents/{sl}/"
     xs = sorted([x for x in ALL if x.ag == aid], key=lambda x: (x.id in FEAT, x.dt), reverse=True)
@@ -450,7 +455,7 @@ def build_agent(aid):
     if a.get("areas"): facts.append((t("Areas", "المناطق"), a["areas"]))
     if a.get("lang"): facts.append((t("Languages", "اللغات"), t("English", "الإنجليزية")))
     if yrs > 0: facts.append((t("In real estate since", "في العقارات منذ"), a["exp"]))
-    facts.append((t("RERA licence", "ترخيص التنظيم العقاري"), a.get("lic", "B201804/0115")))
+    facts.append((t("RERA licence", "ترخيص التنظيم العقاري"), PROFILE_LIC.get(aid) or a.get("lic", "B201804/0115")))
     msg = quote(t(f"Hello {first}, I found you on kr-sp.com. I am looking for a property.", f"مرحباً {first}، وجدتك على موقع kr-sp.com. أبحث عن عقار."))
     btns = [f'<a class="btn wa" href="https://wa.me/{a.get("wa") or WA}?text={msg}" rel="noopener">{t("WhatsApp " + first, "واتساب " + first)}</a>',
             f'<a class="btn o" href="tel:+{a.get("wa") or WA}" dir="ltr">{t("Call", "اتصال")}</a>']

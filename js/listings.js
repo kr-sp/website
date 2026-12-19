@@ -43,6 +43,7 @@ function hyd(el){const k=el.dataset.pk;el.removeAttribute('data-pk');if(!PK)retu
   c.toBlob(bl=>{PKU[k]=URL.createObjectURL(bl);el.src=PKU[k]},'image/jpeg',0.9)}).catch(()=>{el.style.visibility='hidden'})}
 const hydAll=r=>(r||document).querySelectorAll('img[data-pk]').forEach(hyd);
 new MutationObserver(()=>hydAll()).observe(document.documentElement,{childList:true,subtree:true});
+const PLIC={'5183':'PM202508/1158'};
 const isRent=x=>x.c==2||x.c==3;
 const inC=(x,c)=>c==='op'?(!isRent(x)&&isOffplan(x)):String(x.c)===c;
 const priceHTML=x=>{const p='BHD '+fmt(x.pr),pa=fmt(x.pr)+' د.ب';const per=x.per==='monthly'?['/month','شهرياً']:x.per==='yearly'?['/year','سنوياً']:['',''];return both(`${p} <small>${per[0]}</small>`,`${pa} <small>${per[1]}</small>`)};
@@ -119,7 +120,7 @@ function fillSelects(){
 }
 function agentsBar(){
  const ids=Object.keys(DB.agents).filter(id=>ALL.some(x=>x.ag===id));
- if($('#agrid'))$('#agrid').innerHTML=ids.map(id=>{const a=DB.agents[id];const n=ALL.filter(x=>x.ag===id).length;const msg=encodeURIComponent(`Hello, I would like to speak with ${a.n} from Khawla Real Estate.`);return `<div class="acard"><img src="${esc(a.img)}" alt=""><b>${esc(a.n)}</b>${a.ti?`<small class="ati">${both(a.ti,a.tia||a.ti)}</small>`:''}<small>${n} ${both('listings','عقار')}${a.exp?' · '+both('Since '+a.exp,'منذ '+a.exp):''}</small>${a.areas?`<small class="aar">${esc(a.areas)}</small>`:''}${a.lic?`<small>${both('RERA licence','ترخيص ريرا')} <span dir="ltr">${esc(a.lic)}</span></small>`:''}<div class="ab"><a class="btn" href="#agent-${id}">${both('View listings','عرض العقارات')}</a><a class="btn wa" href="https://wa.me/${a.wa||WA}?text=${msg}" target="_blank" rel="noopener">${ic.wa}${both('WhatsApp','واتساب')}</a>${a.ig?`<a class="icb" href="${igUrl(a.ig)}" target="_blank" rel="noopener" title="@${esc(a.ig)}" aria-label="Instagram">${ic.ig}</a>`:''}${a.tt?`<a class="icb" href="${ttUrl(a.tt)}" target="_blank" rel="noopener" title="@${esc(a.tt)}" aria-label="TikTok">${ic.tt}</a>`:''}</div></div>`}).join('');
+ if($('#agrid'))$('#agrid').innerHTML=ids.map(id=>{const a=DB.agents[id];const n=ALL.filter(x=>x.ag===id).length;const msg=encodeURIComponent(`Hello, I would like to speak with ${a.n} from Khawla Real Estate.`);return `<div class="acard"><img src="${esc(a.img)}" alt=""><b>${esc(a.n)}</b>${a.ti?`<small class="ati">${both(a.ti,a.tia||a.ti)}</small>`:''}<small>${n} ${both('listings','عقار')}${a.exp?' · '+both('Since '+a.exp,'منذ '+a.exp):''}</small>${a.areas?`<small class="aar">${esc(a.areas)}</small>`:''}${a.lic?`<small>${both('RERA licence','ترخيص ريرا')} <span dir="ltr">${esc(PLIC[id]||a.lic)}</span></small>`:''}<div class="ab"><a class="btn" href="#agent-${id}">${both('View listings','عرض العقارات')}</a><a class="btn wa" href="https://wa.me/${a.wa||WA}?text=${msg}" target="_blank" rel="noopener">${ic.wa}${both('WhatsApp','واتساب')}</a>${a.ig?`<a class="icb" href="${igUrl(a.ig)}" target="_blank" rel="noopener" title="@${esc(a.ig)}" aria-label="Instagram">${ic.ig}</a>`:''}${a.tt?`<a class="icb" href="${ttUrl(a.tt)}" target="_blank" rel="noopener" title="@${esc(a.tt)}" aria-label="TikTok">${ic.tt}</a>`:''}</div></div>`}).join('');
 }
 
 /* detail */
@@ -143,7 +144,7 @@ function openP(id){
   ${x.v?(EMB?`<div class="dvid"><iframe src="https://www.youtube-nocookie.com/embed/${esc(x.v)}?rel=0&modestbranding=1&playsinline=1" title="Video tour" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:`<a class="dvid out" href="https://youtu.be/${esc(x.v)}" target="_blank" rel="noopener">${ic.play}${both('Play the video tour','شغّل جولة الفيديو')}</a>`):''}
   <div class="dgrid">
    <div>
-    <p class="dcat">${both(...CAT[x.c])} · ${esc(x.t)} · Ref ${esc(x.id)}</p>
+    <p class="dcat">${both(...CAT[x.c])} · ${both(esc(x.t),esc(TYPE_AR[x.t]||x.t))} · ${both('Ref','رقم')} <span dir="ltr">${esc(x.id)}</span></p>
     <h2 id="pdtitle">${both(esc(x.ti),esc(arTitle(x)))}</h2>
     <p class="dloc">${LFB(x.lf)}</p>
     <div class="pprice big">${priceHTML(x)}</div>
