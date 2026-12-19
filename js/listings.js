@@ -153,7 +153,7 @@ function openP(id){
      <a class="btn wa" id="bkgo" href="#" data-ag="${esc(awa(x))}" data-ref="${esc(x.id)}">${ic.wa}${both('Request this viewing on WhatsApp','اطلب المعاينة عبر واتساب')}</a></div>
     ${!isRent(x)&&x.pr>0?`<div class="mort"><h3>${both('Mortgage estimate','تقدير التمويل العقاري')}</h3>
      <div class="brow"><label>${both('Down payment %','الدفعة الأولى %')}<input type="number" id="mdp" value="20" min="0" max="90"></label><label>${both('Years','السنوات')}<input type="number" id="myr" value="25" min="1" max="30"></label><label>${both('Interest %','الفائدة %')}<input type="number" id="mrt" value="5.5" step="0.1" min="0" max="15"></label></div>
-     <p class="mout" id="mout" data-pr="${x.pr}"></p><small class="mnote">${both('A rough guide only. Your bank sets the final rate and terms.','تقدير تقريبي فقط، والبنك يحدد النسبة والشروط النهائية.')}</small></div>`:''}
+     <p class="mout" id="mout" data-pr="${x.pr}"></p><p class="mdeed">${both('Note: you can apply for a mortgage only when the property\'s title deed is available.','ملاحظة: لا يمكن التقدّم بطلب تمويل عقاري إلا عند توفر سند ملكية العقار.')}</p><small class="mnote">${both('A rough guide only. Your bank sets the final rate and terms.','تقدير تقريبي فقط، والبنك يحدد النسبة والشروط النهائية.')}</small></div>`:''}
     ${am.length?`<h3>${both('Amenities','المرافق')}</h3><div class="specs">${am.map(m=>`<span>${esc(m)}</span>`).join('')}</div>`:''}
    </div>
    <aside class="dagent">

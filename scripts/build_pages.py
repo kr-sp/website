@@ -182,7 +182,7 @@ def page(path, title, desc, body, *, h1=None, ld=None, og_img="/img/bahrain_bay.
 <meta property="og:image" content="{SITE}{og_img}"><meta property="og:url" content="{canon}"><meta property="og:locale" content="{"ar_BH" if AR() else "en_BH"}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/logo.png"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Montserrat:wght@400;500;600&family=Amiri:wght@400;700&display=swap">
-<link rel="stylesheet" href="{CSS}?v=20261219c"><script src="/assets/pages.js?v=20261219c" defer></script><script src="/assets/track.js" defer></script>{lds}</head>
+<link rel="stylesheet" href="{CSS}?v=20261219d"><script src="/assets/pages.js?v=20261219d" defer></script><script src="/assets/track.js" defer></script>{lds}</head>
 <body><header class="top"><span class="logos"><a href="/#listings" title="Khawla Real Estate"><img src="/img/logo.png" alt="Khawla Real Estate" height="44"></a><a href="/#sahala" title="Sahala Properties – Property Management"><img src="/img/sahala_logo.jpg" alt="Sahala Properties" height="44"></a></span>
 <nav><a href="{P('/rent/')}">{t("Rent", "إيجار")}</a><a href="{P('/buy/')}">{t("Buy", "شراء")}</a><a href="{P('/commercial/')}">{t("Commercial", "تجاري")}</a><a href="{P('/areas/')}">{t("Areas", "المناطق")}</a><a href="/#sahala">{t("Property Management", "إدارة العقارات")}</a><a href="/#interior">{t("Interior Design", "التصميم الداخلي")}</a><a href="/#contact">{t("Contact", "تواصل")}</a>{sw}</nav></header>
 <main class="wrap">{bc}{f'<h1>{e(h1)}</h1>' if h1 else ''}{body}{first_look()}</main>
@@ -260,7 +260,7 @@ def mortgage(x):
             f'<div class="mrow"><label>{t("Down payment %", "الدفعة الأولى %")}<input type="number" name="dp" value="20" min="0" max="90"></label>'
             f'<label>{t("Years", "السنوات")}<input type="number" name="yr" value="25" min="1" max="30"></label>'
             f'<label>{t("Interest %", "الفائدة %")}<input type="number" name="rt" value="5.5" step="0.1" min="0" max="15"></label></div>'
-            f'<p class="mout"></p><p class="small">{t("A rough guide only. Your bank sets the final rate and terms.", "تقدير تقريبي فقط، والبنك يحدد النسبة والشروط النهائية.")}</p></section>')
+            f'<p class="mout"></p><p class="mdeed">{t("Note: you can apply for a mortgage only when the property\'s title deed is available.", "ملاحظة: لا يمكن التقدّم بطلب تمويل عقاري إلا عند توفر سند ملكية العقار.")}</p><p class="small">{t("A rough guide only. Your bank sets the final rate and terms.", "تقدير تقريبي فقط، والبنك يحدد النسبة والشروط النهائية.")}</p></section>')
 
 # ---------- listing pages ----------
 def build_listing(x):
