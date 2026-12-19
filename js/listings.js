@@ -32,6 +32,7 @@ const saveFav=()=>{try{localStorage.setItem('kfav',JSON.stringify(FAV))}catch(e)
 const isNew=x=>DB&&DB.updated&&x.dt&&(Date.parse(DB.updated)-Date.parse(x.dt))<=5*864e5;
 const HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.8 1.2 5.3 3 1.5-1.8 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>';
 let FEAT=[];const isFeat=x=>FEAT.includes(String(x.id));
+const isOffplan=x=>/off.?plan|payment plan|\d+\s*(?:yrs?|years?)\s*payment|handover|under construction/i.test(x.ti||'');
 const toObj=r=>({id:r[0],c:r[1],t:r[2],pr:r[3],per:r[4],ti:r[5],ln:r[6],lf:r[7],b:r[8],ba:r[9],sz:r[10],f:r[11],u:r[12],fo:r[13],nimg:(r[14]||[]).length,ic:r[15],ag:String(r[16]),v:r[17],dt:r[18],am:r[19]||[]});
 const img=(x,i)=>'';
 let PK=null;const PKF={},PKU={};
@@ -151,7 +152,7 @@ function openP(id){
      <div class="brow"><label>${both('Day','اليوم')}<input type="date" id="bkd" min="${new Date().toLocaleDateString('en-CA')}"></label>
      <label>${both('Time','الوقت')}<select id="bkt">${['10:00 AM','12:00 PM','2:00 PM','4:00 PM','6:00 PM','8:00 PM'].map(t=>`<option>${t}</option>`).join('')}</select></label></div>
      <a class="btn wa" id="bkgo" href="#" data-ag="${esc(awa(x))}" data-ref="${esc(x.id)}">${ic.wa}${both('Request this viewing on WhatsApp','اطلب المعاينة عبر واتساب')}</a></div>
-    ${!isRent(x)&&x.pr>0?`<div class="mort"><h3>${both('Mortgage estimate','تقدير التمويل العقاري')}</h3>
+    ${!isRent(x)&&x.pr>0&&!isOffplan(x)?`<div class="mort"><h3>${both('Mortgage estimate','تقدير التمويل العقاري')}</h3>
      <div class="brow"><label>${both('Down payment %','الدفعة الأولى %')}<input type="number" id="mdp" value="20" min="0" max="90"></label><label>${both('Years','السنوات')}<input type="number" id="myr" value="25" min="1" max="30"></label><label>${both('Interest %','الفائدة %')}<input type="number" id="mrt" value="5.5" step="0.1" min="0" max="15"></label></div>
      <p class="mout" id="mout" data-pr="${x.pr}"></p><p class="mdeed">${both('Note: you can apply for a mortgage only when the property\'s title deed is available.','ملاحظة: لا يمكن التقدّم بطلب تمويل عقاري إلا عند توفر سند ملكية العقار.')}</p><small class="mnote">${both('A rough guide only. Your bank sets the final rate and terms.','تقدير تقريبي فقط، والبنك يحدد النسبة والشروط النهائية.')}</small></div>`:''}
     ${am.length?`<h3>${both('Amenities','المرافق')}</h3><div class="specs">${am.map(m=>`<span>${esc(m)}</span>`).join('')}</div>`:''}

@@ -254,8 +254,11 @@ def area_map(x):
     src = f"https://www.openstreetmap.org/export/embed.html?bbox={lo-d}%2C{la-d*0.7}%2C{lo+d}%2C{la+d*0.7}&amp;layer=mapnik"
     return (f'<h2>{t("Area", "المنطقة")}: {e(area_t(x.ln))}</h2><div class="amap"><iframe src="{src}" loading="lazy" title="{t("Map of " + x.ln, "خريطة " + AR_AREA.get(x.ln, x.ln))}"></iframe></div>'
             f'<p class="small">{t("The map shows the area only, not the exact building. Your agent shares the exact location when you book a viewing.", "الخريطة تبيّن المنطقة فقط وليس المبنى بالتحديد. يرسل لك الوسيط الموقع الدقيق عند حجز المعاينة.")}</p>')
+OFFPLAN = re.compile(r"off.?plan|payment plan|\d+\s*(?:yrs?|years?)\s*payment|handover|under construction", re.I)
+def is_offplan(x): return bool(OFFPLAN.search(x.ti or ""))
 def mortgage(x):
-    if x.rent or x.pr <= 0: return ""
+    # Standing rule (Mohamad, 19 Dec): no mortgage estimate on off-plan, no title deed yet.
+    if x.rent or x.pr <= 0 or is_offplan(x): return ""
     return (f'<section class="mort" data-pr="{int(x.pr)}" data-lang="{LANG}"><h2>{t("Mortgage estimate", "تقدير التمويل العقاري")}</h2>'
             f'<div class="mrow"><label>{t("Down payment %", "الدفعة الأولى %")}<input type="number" name="dp" value="20" min="0" max="90"></label>'
             f'<label>{t("Years", "السنوات")}<input type="number" name="yr" value="25" min="1" max="30"></label>'
