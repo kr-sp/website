@@ -336,7 +336,7 @@ textarea{min-height:96px;resize:vertical}
 .sa-head img{width:clamp(110px,14vw,160px);background:#fff;border-radius:6px;padding:8px}
 .sa-sub{margin-top:clamp(36px,5vw,64px)}
 .sa-contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin-top:36px;padding-top:28px;border-top:1px solid #4d463e}
-.sa-contact div{display:grid;gap:4px;align-content:start}
+.sa-contact div{display:grid;gap:4px;align-content:start;justify-items:start}.sa-contact div>*{justify-self:start;text-align:start}[dir=rtl] .sa-contact [dir=ltr]{text-align:right}
 .sa-contact b span{color:inherit!important;font-size:inherit!important}.sa-contact b{color:var(--gold);font-weight:600;font-size:14px}
 .sa-contact img{width:110px;border-radius:8px;background:#fff;padding:6px}
 .sa-contact a,.sa-contact span{color:#f3efe7;text-decoration:none;font-size:16px}
@@ -518,6 +518,7 @@ header nav{scrollbar-width:none}header nav::-webkit-scrollbar{display:none}
 #interior .igg .igi:nth-child(3n+1) .igbox:hover .igw{left:0}#interior .igg .igi:nth-child(3n) .igbox:hover .igw{left:-50%}}
 @media(hover:none){#interior .igg .igw iframe{pointer-events:none}
 #interior .igg .igi.big .igw{position:fixed;left:4vw;top:50%;width:92vw;aspect-ratio:var(--r);max-height:86vh;z-index:60;box-shadow:0 0 0 100vmax rgba(20,18,16,.6)}}
+.sa-contact .grev{white-space:normal;max-width:100%}
 </style>
 </head>
 <body>
@@ -763,7 +764,7 @@ header nav{scrollbar-width:none}header nav::-webkit-scrollbar{display:none}
    <div><b><span lang="en">Office</span><span lang="ar">المكتب</span></b><a href="tel:+97313300603" dir="ltr">+973 1330 0603</a></div>
    <div><b><span lang="en">Email</span><span lang="ar">البريد الإلكتروني</span></b><a href="mailto:info@kr-sp.com">info@kr-sp.com</a></div>
    <div><b>Instagram</b><a href="https://www.instagram.com/sahala.properties/" dir="ltr">@sahala.properties</a></div>
-   <div><b><span lang="en">Office</span><span lang="ar">العنوان</span></b><a href="https://share.google/VI4ZS7LJcAa7OVO7i" target="_blank" rel="noopener"><span lang="en">Office 55, Building 104, Road 383, Manama Center, Manama</span><span lang="ar">مكتب ٥٥، مبنى ١٠٤، طريق ٣٨٣، مجمع المنامة سنتر، المنامة</span></a></div>
+   <div><b><span lang="en">Address</span><span lang="ar">العنوان</span></b><a href="https://share.google/VI4ZS7LJcAa7OVO7i" target="_blank" rel="noopener"><span lang="en">Office 55, Building 104, Road 383, Manama Center, Manama</span><span lang="ar">مكتب ٥٥، مبنى ١٠٤، طريق ٣٨٣، مجمع المنامة سنتر، المنامة</span></a></div>
    <div><a class="grev" href="https://share.google/VI4ZS7LJcAa7OVO7i" target="_blank" rel="noopener">★ 5.0 <span lang="en">Sahala on Google · Review us</span><span lang="ar">سهالة على جوجل · قيّمنا</span></a></div>
    <div><b><span lang="en">Licensed by RERA</span><span lang="ar">مرخصة من مؤسسة التنظيم العقاري</span></b><img src="img/sahala_rera_qr.jpg" alt="Sahala Properties RERA licence QR code"><span style="font-size:14px"><span lang="en">Scan to verify our licence.</span><span lang="ar">امسح الرمز للتحقق من الترخيص.</span></span></div>
   </div>
