@@ -92,3 +92,6 @@ html[dir=rtl] .top nav{-webkit-mask-image:linear-gradient(270deg,#000 88%,transp
 .foot .fcopy{text-align:center;font-size:12px;color:#8e94b3;margin-top:16px}
 @media(max-width:700px){.foot .fgrid{grid-template-columns:1fr}.foot .fb{width:100%;max-width:340px;justify-content:center}.foot .fnav{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;text-align:center}.foot .fnav a{border:0;padding:8px 6px;background:rgba(255,255,255,.06);border-radius:8px}}
 .foot .fcopy span{white-space:nowrap;unicode-bidi:isolate}@media(max-width:420px){.foot .fb{font-size:13px;padding:9px 14px}}
+.foot .fbtn{align-items:center}.foot .fb{background:#2c3f9e;border-color:#2c3f9e}.foot .fb:hover{background:#3a4fb8}
+.foot .fwa{display:inline-flex;width:44px;height:44px;border-radius:50%;background:var(--wa);color:#fff;align-items:center;justify-content:center;flex:none}.foot .fwa svg{width:24px;height:24px}
+@media(max-width:700px){.foot .fbtn{display:grid;grid-template-columns:auto 1fr;gap:10px;max-width:360px;margin:0 auto}.foot .fwa{grid-row:span 2;width:56px;height:56px}.foot .fwa svg{width:30px;height:30px}.foot .fb{width:auto;max-width:none}}
