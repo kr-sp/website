@@ -6,6 +6,7 @@ Creates (all regenerated from scratch on every run, so sold/removed listings dis
   rent/, buy/, commercial/          hub pages
   rent/<area>/, buy/<area>/         one page per area
   rent/<area>/<n>-bedroom/          rent pages per area and bedroom count (3+ listings)
+  sell/, faq/                       owner page and FAQ (FAQPage schema)
   areas/index.html                  index of every area
   photos/<id>-<k>.jpg               up to 6 photos per listing, cropped from pk/ sheets
   sitemap.xml, llms.txt
@@ -187,7 +188,7 @@ def page(path, title, desc, body, *, h1=None, ld=None, og_img="/img/bahrain_bay.
 <link rel="stylesheet" href="{CSS}?v=20261219j"><script src="/assets/pages.js?v=20261219j" defer></script><script src="/assets/track.js" defer></script>{lds}</head>
 <body><header class="top"><div class="hw"><span class="logos"><a href="/#listings" title="Khawla Real Estate"><img class="lk" src="/img/logo.png" alt="Khawla Real Estate" height="50"></a><a href="/#sahala" title="Sahala Properties – Property Management"><img class="ls" src="/img/sahala_logo.jpg" alt="Sahala Properties" height="56"></a></span><nav aria-label="Main"><a class="home" href="{"/?lang=ar" if AR() else "/"}" title="{t("Home","الرئيسية")}" aria-label="{t("Home","الرئيسية")}"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M3 11 12 3l9 8M6 9.5V20h12V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="/#listings"{on("l")}>{t("Listings", "العقارات")}</a><a href="/#agents"{on("a")}>{t("Agents", "الوسطاء")}</a><a href="/#sahala">{t("Property Management", "إدارة العقارات")}</a><a href="/#interior">{t("Interior Design", "التصميم الداخلي")}</a><a href="{P('/market/')}"{on("m")}>{t("Market Report", "تقرير السوق")}</a><a href="/#about">{t("About Us", "من نحن")}</a><a href="/#contact">{t("Contact", "تواصل معنا")}</a></nav>{sw}</div></header>
 <main class="wrap">{bc}{f'<h1>{e(h1)}</h1>' if h1 else ''}{body}{first_look()}</main>
-<footer class="foot"><div class="wrap"><div class="fgrid"><div class="fco"><div class="fh"><img src="/img/logo.png" alt="" width="56" height="40"><div><b>{t("Khawla Real Estate", "خولة للعقارات")}</b><small>{t("Leasing and sales brokerage since 1991", "وساطة عقارية للتأجير والبيع منذ 1991")}</small></div></div><p class="lic">{t("CR No.", "سجل تجاري رقم")} <span dir="ltr">25342-1</span> · {t("RERA Licence", "ترخيص RERA")} <span dir="ltr">B201804/0115</span></p><p class="soc"><a href="https://www.instagram.com/khawlarealestate/" aria-label="Instagram"><svg viewBox="0 0 24 24" class="ln"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@khawla.real.estate" aria-label="TikTok"><svg viewBox="0 0 24 24" class="ff"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .8.1V9.2a6.3 6.3 0 1 0 5.4 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8a4.7 4.7 0 0 1-4.7-4.8z"/></svg></a><a href="mailto:info@kr-sp.com" aria-label="Email"><svg viewBox="0 0 24 24" class="ln"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></p></div><div class="fco"><div class="fh"><img src="/img/sahala_logo.jpg" alt="" width="40" height="40"><div><b>{t("Sahala Properties and Trading", "سهالة للعقارات والتجارة")}</b><small>{t("Property management for owners", "إدارة العقارات للملاك")}</small></div></div><p class="lic">{t("CR No.", "سجل تجاري رقم")} <span dir="ltr">140450-1</span> · {t("RERA Licence", "ترخيص RERA")} <span dir="ltr">PM202508/1158</span></p><p class="soc"><a href="https://www.instagram.com/sahala.properties/" aria-label="Instagram"><svg viewBox="0 0 24 24" class="ln"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor"/></svg></a><a href="mailto:info@kr-sp.com" aria-label="Email"><svg viewBox="0 0 24 24" class="ln"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a><a href="https://share.google/VI4ZS7LJcAa7OVO7i" target="_blank" rel="noopener" aria-label="Map"><svg viewBox="0 0 24 24" class="ln"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></a></p></div></div><nav class="fnav"><a href="{P('/market/')}">{t("Market report", "تقرير السوق")}</a><a href="{P('/rent/')}">{t("Flats for rent", "شقق للإيجار")}</a><a href="{P('/buy/')}">{t("Property for sale", "عقارات للبيع")}</a><a href="{P('/commercial/')}">{t("Commercial", "تجاري")}</a><a href="{P('/areas/')}">{t("Area guides", "أدلة المناطق")}</a></nav><div class="fbtn"><a class="fwa" href="https://wa.me/{WA}" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" class="ff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a><a class="fb" href="tel:+97336634994"><svg viewBox="0 0 24 24" class="ln"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>{t("Mobile", "الجوال")} <span dir="ltr">+973 3663 4994</span></span></a><a class="fb" href="tel:+97313300603"><svg viewBox="0 0 24 24" class="ln"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>{t("Office", "المكتب")} <span dir="ltr">+973 1330 0603</span></span></a></div><p class="fcopy">© 2026 {t("Khawla Real Estate · Sahala Properties and Trading", "خولة للعقارات · سهالة للعقارات والتجارة")} · {t("Listings updated", "آخر تحديث للعقارات")} <span dir="ltr">{e(UPDATED)}</span></p></div></footer></body></html>"""
+<footer class="foot"><div class="wrap"><div class="fgrid"><div class="fco"><div class="fh"><img src="/img/logo.png" alt="" width="56" height="40"><div><b>{t("Khawla Real Estate", "خولة للعقارات")}</b><small>{t("Leasing and sales brokerage since 1991", "وساطة عقارية للتأجير والبيع منذ 1991")}</small></div></div><p class="lic">{t("CR No.", "سجل تجاري رقم")} <span dir="ltr">25342-1</span> · {t("RERA Licence", "ترخيص RERA")} <span dir="ltr">B201804/0115</span></p><p class="soc"><a href="https://www.instagram.com/khawlarealestate/" aria-label="Instagram"><svg viewBox="0 0 24 24" class="ln"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@khawla.real.estate" aria-label="TikTok"><svg viewBox="0 0 24 24" class="ff"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .8.1V9.2a6.3 6.3 0 1 0 5.4 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8a4.7 4.7 0 0 1-4.7-4.8z"/></svg></a><a href="mailto:info@kr-sp.com" aria-label="Email"><svg viewBox="0 0 24 24" class="ln"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></p></div><div class="fco"><div class="fh"><img src="/img/sahala_logo.jpg" alt="" width="40" height="40"><div><b>{t("Sahala Properties and Trading", "سهالة للعقارات والتجارة")}</b><small>{t("Property management for owners", "إدارة العقارات للملاك")}</small></div></div><p class="lic">{t("CR No.", "سجل تجاري رقم")} <span dir="ltr">140450-1</span> · {t("RERA Licence", "ترخيص RERA")} <span dir="ltr">PM202508/1158</span></p><p class="soc"><a href="https://www.instagram.com/sahala.properties/" aria-label="Instagram"><svg viewBox="0 0 24 24" class="ln"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor"/></svg></a><a href="mailto:info@kr-sp.com" aria-label="Email"><svg viewBox="0 0 24 24" class="ln"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a><a href="https://share.google/VI4ZS7LJcAa7OVO7i" target="_blank" rel="noopener" aria-label="Map"><svg viewBox="0 0 24 24" class="ln"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></a></p></div></div><nav class="fnav"><a href="{P('/market/')}">{t("Market report", "تقرير السوق")}</a><a href="{P('/rent/')}">{t("Flats for rent", "شقق للإيجار")}</a><a href="{P('/buy/')}">{t("Property for sale", "عقارات للبيع")}</a><a href="{P('/commercial/')}">{t("Commercial", "تجاري")}</a><a href="{P('/areas/')}">{t("Area guides", "أدلة المناطق")}</a><a href="{P('/sell/')}">{t("Sell or rent out your property", "بيع أو تأجير عقارك")}</a><a href="{P('/faq/')}">{t("FAQ", "أسئلة شائعة")}</a></nav><div class="fbtn"><a class="fwa" href="https://wa.me/{WA}" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" class="ff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a><a class="fb" href="tel:+97336634994"><svg viewBox="0 0 24 24" class="ln"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>{t("Mobile", "الجوال")} <span dir="ltr">+973 3663 4994</span></span></a><a class="fb" href="tel:+97313300603"><svg viewBox="0 0 24 24" class="ln"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>{t("Office", "المكتب")} <span dir="ltr">+973 1330 0603</span></span></a></div><p class="fcopy">© 2026 {t("Khawla Real Estate · Sahala Properties and Trading", "خولة للعقارات · سهالة للعقارات والتجارة")} · {t("Listings updated", "آخر تحديث للعقارات")} <span dir="ltr">{e(UPDATED)}</span></p></div></footer></body></html>"""
     if AR(): doc = doc.replace('href="/#', 'href="/?lang=ar#').replace('<a href="/">', '<a href="/?lang=ar">')
     out = me.strip("/")
     if out: os.makedirs(out, exist_ok=True)
@@ -495,6 +496,67 @@ def build_areas_index(groups):
     return page("/areas/", t("Bahrain Areas: Flats for Rent and Sale by Area | Khawla", "المناطق في البحرين: شقق للإيجار والبيع حسب المنطقة | خولة"),
                 t("Browse flats and villas for rent and sale in Juffair, Seef, Amwaj, Reef Island, Bahrain Bay and more.", "تصفح الشقق والفلل للإيجار والبيع في الجفير والسيف وأمواج وجزيرة الريف وخليج البحرين وغيرها."), body,
                 h1=t("Property in Bahrain by Area", "العقارات في البحرين حسب المنطقة"), crumbs=[(t("Home", "الرئيسية"), "/"), (t("Areas", "المناطق"), "/areas/")])
+# ---------- owner page (sell / let) and FAQ: pages for "sell my property" and question-style searches ----------
+def build_sell():
+    h1 = t("Sell or Rent Out Your Property in Bahrain", "بيع أو تأجير عقارك في البحرين")
+    msg = quote(t("Hello, I would like to sell / rent out my property. Area: , Type: , Bedrooms: ", "مرحباً، أرغب في بيع / تأجير عقاري. المنطقة: ، النوع: ، عدد الغرف: "))
+    steps = [
+        (t("Free valuation", "تقييم مجاني"), t("Send us the area, type and size on WhatsApp. We compare it with what similar homes rent and sell for today (see our live market report) and tell you a realistic price.", "أرسل لنا المنطقة والنوع والمساحة عبر واتساب، ونقارن عقارك بأسعار العقارات المشابهة اليوم (راجع تقرير السوق) ونعطيك سعراً واقعياً.")),
+        (t("Photos, video and listing", "صور وفيديو وإعلان"), t("Our team photographs and films the property and lists it on Property Finder, on kr-sp.com and on our Instagram and TikTok.", "يصوّر فريقنا العقار بالصور والفيديو وننشره على بروبرتي فايندر وعلى kr-sp.com وعلى إنستغرام وتيك توك.")),
+        (t("Viewings and offers", "المعاينات والعروض"), t("A RERA-licensed agent handles enquiries, shows the property and brings you the offers.", "يتولى وسيط مرخص من RERA الاستفسارات والمعاينات ويعرض عليك العروض.")),
+        (t("Contract and handover", "العقد والتسليم"), t("We prepare the lease or sale paperwork and the related government transactions.", "نجهّز عقد الإيجار أو البيع والمعاملات الحكومية المتعلقة به.")),
+    ]
+    li = "".join(f"<li><b>{s}</b><br>{d}</li>" for s, d in steps)
+    body = f"""<p class="lead">{t("Khawla Real Estate has helped owners in Bahrain sell and let property since 1991. Tell us about your flat, villa, office or building and get a free valuation.", "تساعد خولة للعقارات الملاك في البحرين على بيع وتأجير عقاراتهم منذ 1991. أخبرنا عن شقتك أو فيلتك أو مكتبك أو مبناك واحصل على تقييم مجاني.")}</p>
+<p><a class="btn wa" href="https://wa.me/{WA}?text={msg}">{t("Get a free valuation on WhatsApp", "اطلب تقييماً مجانياً عبر واتساب")}</a> <a class="btn o" href="tel:+97336634994">{t("Call", "اتصل")} <span dir="ltr">+973 3663 4994</span></a></p>
+<h2>{t("How it works", "كيف نعمل")}</h2><ol>{li}</ol>
+<h2>{t("Want someone to run it for you?", "تريد من يدير عقارك نيابة عنك؟")}</h2>
+<p>{t("Our sister company Sahala Properties manages more than 100 properties: finding tenants, collecting rent, paying bills, arranging maintenance and sending you a monthly statement.", "شركتنا الشقيقة سهالة للعقارات تدير أكثر من 100 عقار: إيجاد المستأجرين وتحصيل الإيجار ودفع الفواتير وترتيب الصيانة وإرسال كشف شهري لك.")} <a href="/#sahala">{t("About Sahala property management", "عن إدارة العقارات من سهالة")}</a></p>
+<h2>{t("Areas we cover", "المناطق التي نغطيها")}</h2><p>{" · ".join(e(area_t(a)) for a in TOP_AREAS)}. <a href="{P('/market/')}">{t("See current rents and prices", "شاهد الإيجارات والأسعار الحالية")}</a></p>"""
+    ld = [{"@context": "https://schema.org", "@type": "Service", "name": h1, "serviceType": t("Real estate brokerage", "وساطة عقارية"),
+           "areaServed": {"@type": "Country", "name": "Bahrain"},
+           "provider": {"@type": "RealEstateAgent", "name": "Khawla Real Estate", "url": SITE + "/", "telephone": "+97336634994"}}]
+    return page("/sell/", t("Sell or Rent Out Your Property in Bahrain | Free Valuation | Khawla", "بيع أو تأجير عقارك في البحرين | تقييم مجاني | خولة"),
+                t("Selling or letting a flat, villa or office in Bahrain? Get a free valuation from RERA-licensed agents at Khawla Real Estate, in business since 1991.", "تريد بيع أو تأجير شقة أو فيلا أو مكتب في البحرين؟ احصل على تقييم مجاني من وسطاء خولة للعقارات المرخصين منذ 1991."),
+                body, h1=h1, ld=ld, crumbs=[(t("Home", "الرئيسية"), "/"), (t("Sell or rent out", "بيع أو تأجير عقارك"), "/sell/")])
+
+def build_faq(groups):
+    med = lambda v: sorted(v)[len(v) // 2]
+    jr = defaultdict(list)
+    for x in ALL:
+        if x.per == "monthly" and x.ln == "Al Juffair" and not x.commercial: jr[x.b].append(x.pr)
+    lab = lambda b: t("studio" if b == "studio" else b + "-bedroom", {"studio": "استوديو", "1": "غرفة واحدة", "2": "غرفتان"}.get(b, b + " غرف"))
+    jtxt = t(", ", "، ").join(f"{lab(b)} {t('about BHD', 'حوالي')} {money(med(v))}{t('', ' د.ب')}" for b, v in sorted(jr.items(), key=lambda q: str(q[0])) if b and len(v) >= 3)
+    nr = sum(1 for x in ALL if x.rent and not x.commercial); ns = sum(1 for x in ALL if not x.rent and not x.commercial)
+    top = [a for a, _ in Counter(x.ln for x in ALL if x.rent and not x.commercial).most_common(6)]
+    qa = [
+        (t("Where can I find flats for rent in Bahrain?", "أين أجد شققاً للإيجار في البحرين؟"),
+         t(f"Khawla Real Estate has {nr} homes for rent on kr-sp.com today, updated daily, mostly in {', '.join(top)}. Every listing has photos, the price and a direct WhatsApp line to a licensed agent.",
+           f"لدى خولة للعقارات {nr} عقاراً للإيجار على kr-sp.com اليوم، تُحدَّث يومياً، وأغلبها في {'، '.join(area_t(a) for a in top)}. كل إعلان فيه صور والسعر وتواصل مباشر عبر واتساب مع وسيط مرخص."), P("/rent/")),
+        (t("Where can I buy property in Bahrain?", "أين أشتري عقاراً في البحرين؟"),
+         t(f"We have {ns} apartments, villas and plots for sale across Bahrain, including off-plan projects. Message us on WhatsApp to arrange viewings.",
+           f"لدينا {ns} شقة وفيلا وأرضاً للبيع في البحرين، منها مشاريع على الخارطة. راسلنا عبر واتساب لترتيب المعاينة."), P("/buy/")),
+        (t("How much is rent in Juffair?", "كم الإيجار في الجفير؟"),
+         t(f"Asking rents in Al Juffair right now: {jtxt} a month. Our market report shows typical rents for every area.", f"الإيجارات المطلوبة في الجفير حالياً شهرياً: {jtxt}. يعرض تقرير السوق الإيجارات المعتادة لكل منطقة."), P("/market/")),
+        (t("Can foreigners buy property in Bahrain?", "هل يستطيع الأجانب شراء عقار في البحرين؟"),
+         t("Yes. Foreigners can buy freehold property in Bahrain's designated freehold areas, such as Juffair, Seef, Amwaj Islands, Reef Island, Bahrain Bay and Diyar Al Muharraq.", "نعم. يستطيع الأجانب شراء عقار بنظام التملك الحر في المناطق المخصصة لذلك في البحرين، مثل الجفير والسيف وجزر أمواج وجزيرة الريف وخليج البحرين وديار المحرق."), P("/buy/")),
+        (t("Does buying property in Bahrain give Golden Residency?", "هل يمنح شراء عقار في البحرين الإقامة الذهبية؟"),
+         t(f"Bahrain's Golden Residency through property needs a property worth at least BD {money(GOLDEN)}, and other conditions apply. Approval is by the Bahrain government.", f"تتطلب الإقامة الذهبية في البحرين عن طريق العقار عقاراً لا تقل قيمته عن {money(GOLDEN)} د.ب، مع شروط أخرى. الموافقة من الجهات الرسمية في البحرين."), None),
+        (t("How do I sell or rent out my property in Bahrain?", "كيف أبيع أو أؤجر عقاري في البحرين؟"),
+         t("Send Khawla Real Estate the area, type and size on WhatsApp for a free valuation. We photograph, list and show the property, and prepare the contract.", "أرسل لخولة للعقارات المنطقة والنوع والمساحة عبر واتساب لتقييم مجاني. نحن نصوّر العقار وننشره ونعرضه ونجهّز العقد."), P("/sell/")),
+        (t("Who can manage my rental property in Bahrain?", "من يدير عقاري المؤجر في البحرين؟"),
+         t("Sahala Properties & Trading (RERA PM202508/1158) manages more than 100 properties for owners: tenants, rent collection, bills, maintenance and monthly statements.", "سهالة للعقارات والتجارة (ترخيص RERA PM202508/1158) تدير أكثر من 100 عقار للملاك: المستأجرون وتحصيل الإيجار والفواتير والصيانة والكشوف الشهرية."), "/#sahala"),
+        (t("Is Khawla Real Estate licensed?", "هل خولة للعقارات مرخصة؟"),
+         t("Yes. Khawla Real Estate is licensed by Bahrain's Real Estate Regulatory Authority (RERA), licence B201804/0115, CR 25342-1, and has worked in Bahrain real estate since 1991.", "نعم. خولة للعقارات مرخصة من مؤسسة التنظيم العقاري في البحرين (RERA) برقم B201804/0115 وسجل تجاري 25342-1، وتعمل في العقارات بالبحرين منذ 1991."), P("/agents/")),
+    ]
+    body = '<p class="lead">' + t("Quick answers for people looking to rent, buy, sell or let property in Bahrain.", "إجابات سريعة لمن يبحث عن استئجار أو شراء أو بيع أو تأجير عقار في البحرين.") + "</p>" + "".join(
+        f'<h2>{e(q)}</h2><p>{e(a)}' + (f' <a href="{u}">{t("More", "المزيد")}</a>' if u else "") + "</p>" for q, a, u in qa)
+    ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a, _ in qa]}]
+    h1 = t("Bahrain Property: Questions and Answers", "العقارات في البحرين: أسئلة وأجوبة")
+    return page("/faq/", t("Renting, Buying & Selling Property in Bahrain: FAQ | Khawla", "استئجار وشراء وبيع العقارات في البحرين: أسئلة شائعة | خولة"),
+                t("Where to find flats for rent in Bahrain, Juffair rents, can foreigners buy, Golden Residency, and how to sell or let your property.", "أين تجد شققاً للإيجار في البحرين، إيجارات الجفير، تملك الأجانب، الإقامة الذهبية، وكيف تبيع أو تؤجر عقارك."),
+                body, h1=h1, ld=ld, crumbs=[(t("Home", "الرئيسية"), "/"), (t("FAQ", "أسئلة شائعة"), "/faq/")])
+
 # ---------- llms.txt ----------
 def build_llms(groups):
     rc = Counter(x.ln for x in ALL if x.rent and not x.commercial)
@@ -520,6 +582,9 @@ def build_llms(groups):
 - For sale: {SITE}/buy/
 - Commercial: {SITE}/commercial/
 - All areas: {SITE}/areas/
+- Sell or rent out your property (free valuation): {SITE}/sell/
+- Questions and answers: {SITE}/faq/
+- Market report (rents and prices by area): {SITE}/market/
 - Areas with the most rentals: {', '.join(f'{a} ({n})' for a, n in rc.most_common(8))}
 {('- Typical monthly rents in Juffair right now: ' + jtxt) if jtxt else ''}
 
@@ -546,7 +611,7 @@ def build_sitemap(urls):
 
 def main():
     global LANG
-    for d in ("property", "rent", "buy", "commercial", "areas", "market", "agents", "ar"):
+    for d in ("property", "rent", "buy", "commercial", "areas", "market", "agents", "sell", "faq", "ar"):
         shutil.rmtree(d, ignore_errors=True)
     build_photos()
     urls = [("/", "1.0")]
@@ -572,6 +637,8 @@ def main():
         urls.append((build_areas_index(groups), "0.8"))
         urls.append((build_market(), "0.8"))
         urls.append((build_agents_index(), "0.7"))
+        urls.append((build_sell(), "0.9"))
+        urls.append((build_faq(groups), "0.8"))
         for k in AGENT_ORDER: urls.append((build_agent(k), "0.7"))
     LANG = "en"
     build_sitemap(urls)
