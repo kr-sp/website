@@ -44,6 +44,7 @@ function hyd(el){const k=el.dataset.pk;el.removeAttribute('data-pk');if(!PK)retu
 const hydAll=r=>(r||document).querySelectorAll('img[data-pk]').forEach(hyd);
 new MutationObserver(()=>hydAll()).observe(document.documentElement,{childList:true,subtree:true});
 const isRent=x=>x.c==2||x.c==3;
+const inC=(x,c)=>c==='op'?(!isRent(x)&&isOffplan(x)):String(x.c)===c;
 const priceHTML=x=>{const p='BHD '+fmt(x.pr),pa=fmt(x.pr)+' د.ب';const per=x.per==='monthly'?['/month','شهرياً']:x.per==='yearly'?['/year','سنوياً']:['',''];return both(`${p} <small>${per[0]}</small>`,`${pa} <small>${per[1]}</small>`)};
 const bedsTxt=x=>x.b==='studio'?both('Studio','استوديو'):both(esc(x.b)+' bed',esc(x.b)+' غرف');
 const pfUrl=x=>`https://www.propertyfinder.bh/to/${x.id}/en`;
@@ -77,7 +78,7 @@ function card(x){
 function apply(){const fa=$('#fagent');if(fa)fa.value=st.agent||'';
  const q=st.q.toLowerCase().trim();
  if(/^\d{5,}$/.test(q)){view=ALL.filter(x=>x.id.includes(q))}else
- view=st.fav?ALL.filter(x=>FAV.includes(x.id)):ALL.filter(x=>String(x.c)===st.cat&&(!st.agent||x.ag===st.agent)&&(!st.area||x.ln===st.area)&&(!st.type||x.t===st.type)
+ view=st.fav?ALL.filter(x=>FAV.includes(x.id)):ALL.filter(x=>inC(x,st.cat)&&(!st.agent||x.ag===st.agent)&&(!st.area||x.ln===st.area)&&(!st.type||x.t===st.type)
   &&(!st.beds||(st.beds==='studio'?x.b==='studio':st.beds==='4'?(parseInt(x.b)>=4):x.b===st.beds))
   &&(!st.max||x.pr<=+st.max)&&(!st.furn||x.f===st.furn)&&(!q||(x.ti+' '+x.lf+' '+x.t+' '+x.id+' '+(AREA_AR[x.ln]||'')+' '+arTitle(x)).toLowerCase().includes(q)));
  const s={new:(a,b)=>b.dt.localeCompare(a.dt),lo:(a,b)=>a.pr-b.pr,hi:(a,b)=>b.pr-a.pr,vid:(a,b)=>(!!b.v-!!a.v)||b.dt.localeCompare(a.dt)}[st.sort];
@@ -93,18 +94,18 @@ function favBar(){const b=$('#pfavbar');if(!b)return;const n=FAV.length;b.hidden
  const msg=encodeURIComponent('Hello Khawla Real Estate, these are the properties I like:\n'+items.map(x=>`• ${x.ti} – ${x.ln}, BHD ${fmt(x.pr)}${x.per==='monthly'?'/month':''} (Ref ${x.id}) ${shareUrl(x)}`).join('\n'));
  b.innerHTML=`<span class="fh">${HEART}</span><b>${both('My shortlist','قائمتي')} (${n})</b>${st.fav?`<button type="button" class="btn o" data-favview="0">${both('Back to all listings','العودة لكل العقارات')}</button>`:`<button type="button" class="btn o" data-favview="1"${n?'':' disabled'}>${both('Show my shortlist','عرض قائمتي')}</button>`}${n?`<a class="btn wa" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">${ic.wa}${both('Send to us on WhatsApp','أرسلها لنا عبر واتساب')}</a><button type="button" class="btn o" data-favclear>${both('Clear','مسح')}</button>`:''}`}
 function areaChips(){const c=$('#pareas');if(!c)return;if(st.fav){c.innerHTML='';return}
- const m={};ALL.filter(x=>String(x.c)===st.cat).forEach(x=>m[x.ln]=(m[x.ln]||0)+1);
+ const m={};ALL.filter(x=>inC(x,st.cat)).forEach(x=>m[x.ln]=(m[x.ln]||0)+1);
  const top=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,8);
  c.innerHTML=top.length>1?`<span>${both('Popular areas:','مناطق رائجة:')}</span>`+top.map(([k,n])=>`<button type="button" data-area="${esc(k)}" aria-pressed="${st.area===k}">${AB(k)} <i>${n}</i></button>`).join(''):''}
 function more(){const n=view.slice(shown,shown+12);shown+=n.length;$('#plist').insertAdjacentHTML('beforeend',n.map(card).join(''));$('#pmore').hidden=shown>=view.length;
  if(!view.length)$('#plist').innerHTML=`<p class="pnone">${both('No properties match. Try fewer filters.','لا توجد نتائج. جرّب تقليل الفلاتر.')}</p>`;}
 
 function fillSelects(){
- const inCat=ALL.filter(x=>String(x.c)===st.cat);
+ const inCat=ALL.filter(x=>inC(x,st.cat));
  const cnt=k=>{const m={};inCat.forEach(x=>m[x[k]]=(m[x[k]]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1])};
  $('#farea').innerHTML=`<option value="">${T('All areas','كل المناطق')}</option>`+cnt('ln').map(([k,n])=>`<option value="${esc(k)}">${esc(AA(k))} (${n})</option>`).join('');
  $('#ftype').innerHTML=`<option value="">${T('All types','كل الأنواع')}</option>`+cnt('t').map(([k,n])=>`<option value="${esc(k)}">${esc(T(k,TYPE_AR[k]||k))} (${n})</option>`).join('');
- const steps=isRent({c:+st.cat})?[200,300,400,500,700,1000,1500,2500]:[40000,60000,80000,100000,150000,250000,500000];
+ const steps=(st.cat!=='op'&&isRent({c:+st.cat}))?[200,300,400,500,700,1000,1500,2500]:[40000,60000,80000,100000,150000,250000,500000];
  $('#fmax').innerHTML=`<option value="">${T('Any price','أي سعر')}</option>`+steps.map(v=>`<option value="${v}">${T('Up to BHD ','حتى ')}${fmt(v)}${T('',' د.ب')}</option>`).join('');
  $('#fbeds').innerHTML=[['',T('Any beds','أي عدد غرف')],['studio',T('Studio','استوديو')],['1',T('1 bed','غرفة')],['2',T('2 beds','غرفتان')],['3',T('3 beds','3 غرف')],['4',T('4+ beds','4 غرف أو أكثر')]].map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
  $('#fsort').innerHTML=[['new',T('Newest','الأحدث')],['lo',T('Price: low to high','السعر: من الأقل')],['hi',T('Price: high to low','السعر: من الأعلى')],['vid',T('With video first','الفيديو أولاً')]].map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
@@ -114,7 +115,7 @@ function fillSelects(){
  $('#fbeds').value=st.beds;$('#fsort').value=st.sort;$('#fq').placeholder=T('Search: Seef, sea view, or ref no.','ابحث: السيف، إطلالة بحرية، أو الرقم المرجعي');
  $('#farea').value=st.area;$('#ftype').value=st.type;$('#fmax').value=st.max;
  document.querySelectorAll('#pcat button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===st.cat));
- document.querySelectorAll('#pcat button').forEach(b=>{const n=ALL.filter(x=>String(x.c)===b.dataset.c).length;b.querySelector('i').textContent=n;b.hidden=!n});
+ document.querySelectorAll('#pcat button').forEach(b=>{const n=ALL.filter(x=>inC(x,b.dataset.c)).length;b.querySelector('i').textContent=n;b.hidden=!n});
 }
 function agentsBar(){
  const ids=Object.keys(DB.agents).filter(id=>ALL.some(x=>x.ag===id));
@@ -222,7 +223,7 @@ $('#freset').addEventListener('click',()=>{Object.assign(st,{q:'',area:'',type:'
 /* routing: #p-<id> opens a property, #agent-<id> filters by agent */
 function route(){
  const h=location.hash.slice(1);
- if(/^p-\d+$/.test(h)){const x=ALL.find(y=>y.id===h.slice(2));if(x){if(String(x.c)!==st.cat){st.cat=String(x.c);fillSelects();apply()}openP(x.id)}return}
+ if(/^p-\d+$/.test(h)){const x=ALL.find(y=>y.id===h.slice(2));if(x){if(!inC(x,st.cat)){st.cat=String(x.c);fillSelects();apply()}openP(x.id)}return}
  if(dlg.open)dlg.close();
  const m=h.match(/^agent-(\d+)$/);
  if(m&&DB.agents[m[1]]){st.agent=m[1];const cats=[...new Set(ALL.filter(x=>x.ag===m[1]).map(x=>String(x.c)))];if(!cats.includes(st.cat))st.cat=cats.includes('2')?'2':cats[0];fillSelects();apply();$('#listings').scrollIntoView()}

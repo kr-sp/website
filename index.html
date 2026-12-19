@@ -501,16 +501,16 @@ svg.lk,svg.lk path{fill:none!important;stroke:currentColor!important;stroke-widt
 @media(max-width:700px){.agroup{grid-template-columns:1fr}}
 header nav{scrollbar-width:none}header nav::-webkit-scrollbar{display:none}
 @media(max-width:1320px){header nav a{padding:10px 8px;font-size:14.5px}}
-.faq a.src{display:block;margin-top:6px;font-size:12.5px;color:#5b5b66}
+.faq a.src{display:block;margin-top:6px;font-size:12.5px;color:var(--soft)}
 .faqg{margin:26px 0 8px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 .faqchk{margin-top:22px;font-size:13px;color:#77778a}
 .grev{display:inline-block;background:transparent!important;color:#e7cf94!important;padding:7px 14px;border-radius:999px;font-weight:600;font-size:13.5px;text-decoration:none;border:1px solid #c9a24a;white-space:nowrap}.grev span{color:inherit!important}
-.hvis{display:grid;grid-template-columns:170px minmax(0,1fr);gap:34px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px 38px;margin-bottom:46px;box-shadow:0 10px 30px rgba(27,42,110,.07)}
+.hvis{display:grid;grid-template-columns:170px minmax(0,1fr);gap:34px;align-items:center;background:#fff;color:#1b2a6e;border:1px solid var(--line);border-radius:18px;padding:34px 38px;margin-bottom:46px;box-shadow:0 10px 30px rgba(27,42,110,.07)}
 .hmono{width:170px;height:170px;border-radius:50%;background:var(--navy);overflow:hidden;display:grid;place-items:center;box-shadow:inset 0 0 0 6px #fff,0 0 0 2px #c9a24a}
 .hmono img{width:100%;height:100%;object-fit:cover;border-radius:50%}.hmono span{font-family:"EB Garamond",Georgia,serif;font-size:58px;letter-spacing:.06em;color:#e7cf94}
 .hkick{display:block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#a8842f;font-weight:600}
 .hvis h2{margin:6px 0 0}.hrule{width:70px;border:0;border-top:2px solid #c9a24a;margin:14px 0 16px}
-.hvis p{line-height:1.8;color:#3c3f52;margin:0}
+.hvis p{line-height:1.8;color:#1b2a6e;margin:0}.hvis h2{color:#1b2a6e}
 .agh{font-size:26px;margin-bottom:18px}
 @media(max-width:760px){.hvis{grid-template-columns:1fr;padding:24px 20px;text-align:center}.hmono{width:120px;height:120px;margin:0 auto}.hmono img{width:100%;height:100%;object-fit:cover;border-radius:50%}.hmono span{font-size:42px}.hrule{margin:12px auto 14px}}
 .astats b span{font-size:inherit;color:inherit;font-family:inherit}
@@ -533,7 +533,7 @@ html[dir=rtl] :is(.astats,.sa-stats,.trust,.agroup,.cr) [dir=ltr]{text-align:rig
 body:not([data-solo]) main>section:not(.doors):not(#listings):not(#first-look){display:none}
 body[data-solo="about"] #how{display:block}
 .hmore summary{cursor:pointer;color:#1c2a6b;font-weight:600;list-style:none;display:inline-block;margin-top:2px}.hmore summary::-webkit-details-marker{display:none}.hmore summary:after{content:" ›"}.hmore[open] summary{display:none}
-.sa-oneline{font-size:16px;line-height:1.6;padding:16px 20px;border:1px solid #e3e3ea;border-radius:12px;background:#fff}.sa-oneline a{font-weight:600;white-space:nowrap}
+.sa-oneline{font-size:16px;line-height:1.6;padding:16px 20px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#1b2a6e}.sa-oneline a{color:#1b2a6e}.sa-oneline a{font-weight:600;white-space:nowrap}
 #first-look select,#first-look input{color:#1c1c28!important;-webkit-text-fill-color:#1c1c28}#first-look input::placeholder{color:#8a8a99;-webkit-text-fill-color:#8a8a99}
 
 .fbrowse{grid-column:1/-1;justify-content:center;gap:8px 0;padding:22px 0 8px}.fbrowse a{padding:0 16px;border-inline-start:1px solid #2c3666}.fbrowse a:first-child{border-inline-start:0}
@@ -551,7 +551,7 @@ body:not([data-solo]) .sb2{display:none}.sbc{display:none}body[data-solo="contac
 header nav a.navhome{display:inline-flex;align-items:center;justify-content:center;min-width:40px}
 header nav a.navhome svg{width:19px;height:19px;margin:0!important}
 header nav a.navhome span{display:none!important}
-header nav a.on{color:var(--navy);background:var(--panel)}
+header nav a.on{color:var(--ink);background:var(--panel)}
 /* Phone and tablet: tidy top bar + swipeable section chips */
 @media(max-width:1180px){
  #menu{display:none!important}
@@ -563,9 +563,9 @@ header nav a.on{color:var(--navy);background:var(--panel)}
   order:9;flex:1 0 100%;gap:6px;margin:0 -14px;padding:4px 14px 10px;overflow-x:auto;scroll-snap-type:x proximity;
   -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
  html[dir=rtl] header nav{-webkit-mask-image:linear-gradient(270deg,#000 88%,transparent);mask-image:linear-gradient(270deg,#000 88%,transparent)}
- header nav a,header.open nav a{flex:none;scroll-snap-align:start;padding:7px 14px;font-size:14px;border:1.5px solid var(--line);border-bottom:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);white-space:nowrap}
+ header nav a,header.open nav a{flex:none;scroll-snap-align:start;padding:7px 14px;font-size:14px;border:1.5px solid var(--line);border-bottom:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font-weight:600;white-space:nowrap}
  header nav a.navhome{padding:7px 11px;min-width:0}
- header nav a.on,header.open nav a.on{background:var(--navy);border-color:var(--navy);color:#fff;text-decoration:none}
+ header nav a.on,header.open nav a.on{background:var(--navyf);border-color:var(--navyf);color:#fff;text-decoration:none}
 }
 
 .fpills{align-items:center}.fp.blue{background:#2c3f9e;border-color:#2c3f9e}.fp.blue:hover{background:#3a4fb8}.fp.blue small{color:#d3daff}
@@ -634,6 +634,7 @@ header nav a.on{color:var(--navy);background:var(--panel)}
    <button type="button" data-c="1"><span lang="en">Buy</span><span lang="ar">للبيع</span> <i></i></button>
    <button type="button" data-c="3"><span lang="en">Commercial rent</span><span lang="ar">تجاري للإيجار</span> <i></i></button>
    <button type="button" data-c="4"><span lang="en">Commercial sale</span><span lang="ar">تجاري للبيع</span> <i></i></button>
+   <button type="button" data-c="op"><span lang="en">Off plan</span><span lang="ar">على الخارطة</span> <i></i></button>
   </div>
   <div class="pfil">
    <input id="fq" type="search" placeholder="Search: Seef, sea view, or ref no. 59822956" aria-label="Search listings">
@@ -974,7 +975,7 @@ document.getElementById('f').addEventListener('submit',e=>{
 });
 }
 </script>
-<script src="js/listings.js?v=20261219e"></script>
+<script src="js/listings.js?v=20261219g"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>{const f=document.getElementById('saest');if(f)f.addEventListener('submit',e=>{e.preventDefault();const g=i=>document.getElementById(i).value;
 const m=`Hello Sahala, I would like a free rent estimate for my property.\nArea/building: ${g('se-area')}\nBedrooms: ${g('se-beds')}\nFurnishing: ${g('se-furn')}${g('se-size')?`\nSize: ${g('se-size')} m²`:''}`;
