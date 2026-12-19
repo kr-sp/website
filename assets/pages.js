@@ -25,3 +25,10 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
   try{await navigator.clipboard.writeText(b.dataset.copy);const o=b.textContent;b.textContent=ar?'تم النسخ ✓':'Copied ✓';setTimeout(()=>b.textContent=o,1800)}catch(_){prompt(ar?'انسخ الرابط':'Copy this link',b.dataset.copy)}}));
 document.querySelectorAll('[data-native]').forEach(b=>{if(!navigator.share)return;b.hidden=false;
   b.addEventListener('click',()=>navigator.share({title:b.dataset.title,url:b.dataset.native}).catch(()=>{}))});
+
+// Mortgage estimate on sale listings.
+document.querySelectorAll('.mort[data-pr]').forEach(m=>{const pr=+m.dataset.pr,ar=m.dataset.lang==='ar',out=m.querySelector('.mout');
+  const calc=()=>{const v=n=>+m.querySelector(`[name=${n}]`).value||0;const L=pr*(1-v('dp')/100),n=v('yr')*12,r=v('rt')/1200;
+    const pm=r?L*r/(1-Math.pow(1+r,-n)):L/n;const f=x=>Math.round(x).toLocaleString('en-US');
+    out.innerHTML=ar?`القسط الشهري التقريبي <b>${f(pm)} د.ب</b> على قرض ${f(L)} د.ب`:`About <b>BHD ${f(pm)} a month</b> on a BHD ${f(L)} loan`};
+  m.addEventListener('input',calc);calc()});

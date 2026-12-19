@@ -182,13 +182,13 @@ def page(path, title, desc, body, *, h1=None, ld=None, og_img="/img/bahrain_bay.
 <meta property="og:image" content="{SITE}{og_img}"><meta property="og:url" content="{canon}"><meta property="og:locale" content="{"ar_BH" if AR() else "en_BH"}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/logo.png"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Montserrat:wght@400;500;600&family=Amiri:wght@400;700&display=swap">
-<link rel="stylesheet" href="{CSS}?v=20261219b"><script src="/assets/pages.js" defer></script><script src="/assets/track.js" defer></script>{lds}</head>
+<link rel="stylesheet" href="{CSS}?v=20261219c"><script src="/assets/pages.js?v=20261219c" defer></script><script src="/assets/track.js" defer></script>{lds}</head>
 <body><header class="top"><span class="logos"><a href="/#listings" title="Khawla Real Estate"><img src="/img/logo.png" alt="Khawla Real Estate" height="44"></a><a href="/#sahala" title="Sahala Properties – Property Management"><img src="/img/sahala_logo.jpg" alt="Sahala Properties" height="44"></a></span>
 <nav><a href="{P('/rent/')}">{t("Rent", "إيجار")}</a><a href="{P('/buy/')}">{t("Buy", "شراء")}</a><a href="{P('/commercial/')}">{t("Commercial", "تجاري")}</a><a href="{P('/areas/')}">{t("Areas", "المناطق")}</a><a href="/#sahala">{t("Property Management", "إدارة العقارات")}</a><a href="/#interior">{t("Interior Design", "التصميم الداخلي")}</a><a href="/#contact">{t("Contact", "تواصل")}</a>{sw}</nav></header>
 <main class="wrap">{bc}{f'<h1>{e(h1)}</h1>' if h1 else ''}{body}{first_look()}</main>
 <footer class="foot"><div class="wrap"><p><b>{t("Khawla Real Estate", "خولة للعقارات")}</b> · {t("RERA licence", "ترخيص مؤسسة التنظيم العقاري")} B201804/0115 · {t("since 1991", "منذ 1991")} · <b>{t("Sahala Properties &amp; Trading", "سهالة للعقارات والتجارة")}</b> · RERA PM202508/1158</p>
 <p><a href="https://wa.me/{WA}" dir="ltr">WhatsApp +973 3663 4994</a> · <a href="tel:+97313300603" dir="ltr">+973 1330 0603</a> · <a href="mailto:info@kr-sp.com">info@kr-sp.com</a> · <a href="https://www.instagram.com/khawlarealestate/">Instagram</a> · <a href="https://www.tiktok.com/@khawla.real.estate">TikTok</a></p>
-<p class="small">{t("Listings updated", "آخر تحديث للعقارات")} {e(UPDATED)}. <a href="/">{t("Back to the full search", "العودة إلى البحث الكامل")}</a></p></div></footer></body></html>"""
+<p><a href="{P('/market/')}">{t("Market report", "تقرير السوق")}</a> · <a href="{P('/areas/')}">{t("Area guides", "أدلة المناطق")}</a></p><p class="small">{t("Listings updated", "آخر تحديث للعقارات")} {e(UPDATED)}. <a href="/">{t("Back to the full search", "العودة إلى البحث الكامل")}</a></p></div></footer></body></html>"""
     out = me.strip("/")
     if out: os.makedirs(out, exist_ok=True)
     open(os.path.join(out, "index.html") if out else "index.html", "w").write(doc)
@@ -246,6 +246,22 @@ def guide_html(area, ln=None):
     paras = g.get("ar" if AR() else "en") or g.get("en")
     return f'<section class="guide"><h2>{t("Living in " + name, "السكن في " + AR_AREA.get(name, name))}</h2>' + "".join(f"<p>{e(p)}</p>" for p in paras) + "</section>"
 
+AREA_LL = json.loads('''{"Al Juffair":[26.214,50.604],"Seef":[26.235,50.545],"The Lagoon":[26.290,50.660],"Amwaj Avenue":[26.293,50.657],"Amwaj Marina":[26.288,50.664],"Amwaj Islands":[26.290,50.660],"Amwaj Homes":[26.295,50.663],"Amwaj Beachfront":[26.297,50.660],"Al Marsa Floating City":[26.286,50.668],"Bahrain Bay":[26.244,50.585],"Reef Island":[26.244,50.565],"Hidd":[26.245,50.650],"Marassi Al Bahrain":[26.267,50.643],"Marassi Residences":[26.267,50.643],"Adliya":[26.211,50.590],"Water Garden City":[26.228,50.595],"Sanabis":[26.224,50.544],"Busaiteen":[26.265,50.610],"Breeze of Dilmunia":[26.258,50.625],"Essence of Dilmunia":[26.258,50.625],"Canal View":[26.256,50.627],"The Treasure":[26.260,50.623],"Mahooz":[26.212,50.580],"Manama Sea Front":[26.235,50.572],"Al Naseem":[26.205,50.560],"Arad":[26.250,50.630],"Karbabad":[26.230,50.530],"Muharraq":[26.257,50.611],"Riffa Al Sharqi":[26.120,50.565]}''')
+def area_map(x):
+    ll = AREA_LL.get(x.ln) or AREA_LL.get(x.district or "")
+    if not ll: return ""
+    la, lo = ll; d = 0.012
+    src = f"https://www.openstreetmap.org/export/embed.html?bbox={lo-d}%2C{la-d*0.7}%2C{lo+d}%2C{la+d*0.7}&amp;layer=mapnik"
+    return (f'<h2>{t("Area", "المنطقة")}: {e(area_t(x.ln))}</h2><div class="amap"><iframe src="{src}" loading="lazy" title="{t("Map of " + x.ln, "خريطة " + AR_AREA.get(x.ln, x.ln))}"></iframe></div>'
+            f'<p class="small">{t("The map shows the area only, not the exact building. Your agent shares the exact location when you book a viewing.", "الخريطة تبيّن المنطقة فقط وليس المبنى بالتحديد. يرسل لك الوسيط الموقع الدقيق عند حجز المعاينة.")}</p>')
+def mortgage(x):
+    if x.rent or x.pr <= 0: return ""
+    return (f'<section class="mort" data-pr="{int(x.pr)}" data-lang="{LANG}"><h2>{t("Mortgage estimate", "تقدير التمويل العقاري")}</h2>'
+            f'<div class="mrow"><label>{t("Down payment %", "الدفعة الأولى %")}<input type="number" name="dp" value="20" min="0" max="90"></label>'
+            f'<label>{t("Years", "السنوات")}<input type="number" name="yr" value="25" min="1" max="30"></label>'
+            f'<label>{t("Interest %", "الفائدة %")}<input type="number" name="rt" value="5.5" step="0.1" min="0" max="15"></label></div>'
+            f'<p class="mout"></p><p class="small">{t("A rough guide only. Your bank sets the final rate and terms.", "تقدير تقريبي فقط، والبنك يحدد النسبة والشروط النهائية.")}</p></section>')
+
 # ---------- listing pages ----------
 def build_listing(x):
     a = AG.get(x.ag, {})
@@ -300,7 +316,7 @@ def build_listing(x):
 {'<p class="feat-note">★ ' + t("Featured property", "عقار مميز") + '</p>' if x.id in FEAT else ''}
 <div class="gal sl big">{photos}</div>{vframe}
 <div class="two"><div><p class="refno">{t("Ref", "الرقم المرجعي")} <b dir="ltr">{x.id}</b> · <span dir="ltr">{PRICE(x)}</span></p><p class="lead" dir="auto">{e(x.ti)}</p><p>{e(intro_ar if AR() else intro_en)}</p>{golden}
-<table class="facts">{rows}</table>{amen}</div>{agent}</div>
+<table class="facts">{rows}</table>{amen}{mortgage(x)}{area_map(x)}</div>{agent}</div>
 <h2>{t("Similar properties", "عقارات مشابهة")}</h2>{grid(similar)}
 <p><a href="{P(dp + slug(x.ln) + '/')}">{t(("See all rentals" if x.rent else "See all properties for sale") + " in " + x.ln, ("كل العقارات للإيجار" if x.rent else "كل العقارات للبيع") + " في " + x.ar_area)} →</a></p>"""
     return page(x.url, title, desc, body, h1=H1(x), ld=[offer_ld(x)], og_img=x.photo(0) if x.nphotos else "/img/bahrain_bay.jpg", crumbs=crumbs)
@@ -390,6 +406,33 @@ def build_hub(deal, xs, groups):
     desc = t(f"{h1en}: {len(xs)} live listings with photos and prices in {', '.join(list(groups)[:6])}.", f"{h1ar}: {len(xs)} عقاراً بالصور والأسعار في {'، '.join(AR_AREA.get(a, a) for a in list(groups)[:6])}.")
     return page(f"/{deal}/", title, desc, body, h1=h1, crumbs=[(t("Home", "الرئيسية"), "/"), (h1, f"/{deal}/")])
 
+def build_market():
+    def med(v): v = sorted(v); return v[len(v)//2]
+    rent = defaultdict(lambda: defaultdict(list)); sale = defaultdict(list)
+    for x in ALL:
+        if x.commercial: continue
+        if x.rent and x.per == "monthly" and x.b in ("studio", "1", "2", "3", "4"): rent[x.ln][x.b].append(x.pr)
+        elif not x.rent and x.sz and x.t == "Apartment" and x.pr > 0: sale[x.ln].append(x.pr / x.sz)
+    beds = ["studio", "1", "2", "3", "4"]
+    def lab(b): return t("Studio" if b == "studio" else b + " bed", "استوديو" if b == "studio" else b + " غرف")
+    areas = sorted([a for a in rent if sum(len(v) for v in rent[a].values()) >= 4], key=lambda a: -sum(len(v) for v in rent[a].values()))
+    rows = "".join(f'<tr><th><a href="{P("/rent/" + slug(a) + "/")}">{e(area_t(a))}</a></th>' + "".join(
+        f'<td>{money(med(rent[a][b])) if len(rent[a][b]) >= 2 else "–"}</td>' for b in beds) + "</tr>" for a in areas)
+    sareas = sorted([a for a in sale if len(sale[a]) >= 3], key=lambda a: -med(sale[a]))
+    srows = "".join(f'<tr><th><a href="{P("/buy/" + slug(a) + "/")}">{e(area_t(a))}</a></th><td>{money(med(sale[a]))}</td><td>{len(sale[a])}</td></tr>' for a in sareas)
+    h1 = t("Bahrain Property Market Report", "تقرير سوق العقارات في البحرين")
+    body = f"""<p class="lead">{t("What homes rent and sell for right now, from Khawla's live listings. Updated every day.", "أسعار الإيجار والبيع الحالية من عقارات خولة المعروضة، تُحدَّث يومياً.")}</p>
+<h2>{t("Typical monthly rent by area (BHD)", "الإيجار الشهري المعتاد حسب المنطقة (د.ب)")}</h2>
+<div class="tw"><table class="avg mkt"><tr><th>{t("Area", "المنطقة")}</th>{"".join(f"<th>{lab(b)}</th>" for b in beds)}</tr>{rows}</table></div>
+<p class="small">{t("Median asking rent of our live listings; – means too few listings to show.", "الوسيط لأسعار الإيجار المطلوبة في عقاراتنا الحالية؛ (–) تعني أن العدد قليل.")}</p>
+{f'<h2>{t("Apartments for sale: typical price per m² (BHD)", "الشقق للبيع: السعر المعتاد للمتر المربع (د.ب)")}</h2><div class="tw"><table class="avg mkt"><tr><th>{t("Area", "المنطقة")}</th><th>{t("BHD per m²", "د.ب للمتر²")}</th><th>{t("Listings", "العقارات")}</th></tr>{srows}</table></div>' if srows else ""}
+<h2>{t("Market Minute videos", "فيديوهات دقيقة السوق")}</h2><p>{t("Short videos from Mohamad Jamal on what is moving in Bahrain property are coming soon. Follow", "قريباً: فيديوهات قصيرة من محمد جمال عن حركة سوق العقارات في البحرين. تابع")} <a href="https://www.instagram.com/sahala.properties/">@sahala.properties</a>.</p>
+<p class="small">{t("Asking prices, not sale prices. Source: Khawla Real Estate listings on", "أسعار معروضة وليست أسعار بيع نهائية. المصدر: عقارات خولة بتاريخ")} {e(UPDATED)}.</p>
+<p><a class="btn wa" href="https://wa.me/{WA}?text={quote(t("Hello, I would like a valuation for my property.", "مرحباً، أرغب في تقييم عقاري."))}">{t("Get a free valuation on WhatsApp", "اطلب تقييماً مجانياً عبر واتساب")}</a></p>"""
+    return page("/market/", t("Bahrain Property Market Report: Rents & Prices by Area | Khawla", "تقرير سوق العقارات في البحرين: الإيجارات والأسعار حسب المنطقة | خولة"),
+                t("Typical monthly rents by bedroom and apartment prices per m² across Juffair, Seef, Amwaj, Bahrain Bay, Marassi and more, updated daily.", "الإيجارات الشهرية المعتادة حسب عدد الغرف وأسعار الشقق للمتر المربع في الجفير والسيف وأمواج وخليج البحرين ومراسي وغيرها، تُحدَّث يومياً."),
+                body, h1=h1, crumbs=[(t("Home", "الرئيسية"), "/"), (h1, "/market/")])
+
 def build_areas_index(groups):
     rows = []
     for a in sorted({a for g in groups.values() for a in g}, key=lambda a: -sum(len(g.get(a, [])) for g in groups.values())):
@@ -451,7 +494,7 @@ def build_sitemap(urls):
 
 def main():
     global LANG
-    for d in ("property", "rent", "buy", "commercial", "areas", "ar"):
+    for d in ("property", "rent", "buy", "commercial", "areas", "market", "ar"):
         shutil.rmtree(d, ignore_errors=True)
     build_photos()
     urls = [("/", "1.0")]
@@ -475,6 +518,7 @@ def main():
                         if n >= 3:
                             urls.append((build_area(deal, area, [y for y in ys if y.b == b], sub=b), "0.7"))
         urls.append((build_areas_index(groups), "0.8"))
+        urls.append((build_market(), "0.8"))
     LANG = "en"
     build_sitemap(urls)
     json.dump({x.id: x.url for x in ALL}, open("data/urls.json", "w"), separators=(",", ":"))

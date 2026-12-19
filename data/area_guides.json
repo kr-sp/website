@@ -1,37 +1,123 @@
 {
  "Al Juffair": {
-  "en": ["Juffair is a busy residential district on Manama's east side, known for high-rise apartment towers, hotels, restaurants and cafés. It is the most popular area in Bahrain for expatriates and for US Navy families, as it sits right next to Naval Support Activity Bahrain (NSA).", "Most homes here are furnished apartments in towers with a pool, gym and parking, and many rents include electricity and water. Supermarkets, Oasis Mall Juffair and the Al Fateh Grand Mosque are close by, and the Seef and Bahrain Bay districts are a short drive away.", "Juffair suits people who want to walk to shops and restaurants, Navy and embassy staff, and anyone who wants a furnished flat ready to move into."],
-  "ar": ["الجفير منطقة سكنية حيوية في شرق المنامة، تشتهر بالأبراج السكنية والفنادق والمطاعم والمقاهي. وهي من أكثر المناطق طلباً بين المقيمين الأجانب وعائلات البحرية الأمريكية لقربها من قاعدة الدعم البحري.", "معظم العقارات شقق مفروشة في أبراج بها مسبح ونادٍ رياضي ومواقف، وكثير من الإيجارات تشمل الكهرباء والماء. تقع بالقرب منها محلات السوبرماركت وأوسيس مول الجفير وجامع الفاتح، والسيف وخليج البحرين على بعد مسافة قصيرة بالسيارة."]
+  "en": [
+   "Juffair is a busy residential district on Manama's east side, known for high-rise apartment towers, hotels, restaurants and cafés. It is the most popular area in Bahrain for expatriates and for US Navy families, as it sits right next to Naval Support Activity Bahrain (NSA).",
+   "Most homes here are furnished apartments in towers with a pool, gym and parking, and many rents include electricity and water. Supermarkets, Oasis Mall Juffair and the Al Fateh Grand Mosque are close by, and the Seef and Bahrain Bay districts are a short drive away.",
+   "Juffair suits people who want to walk to shops and restaurants, Navy and embassy staff, and anyone who wants a furnished flat ready to move into."
+  ],
+  "ar": [
+   "الجفير منطقة سكنية حيوية في شرق المنامة، تشتهر بالأبراج السكنية والفنادق والمطاعم والمقاهي. وهي من أكثر المناطق طلباً بين المقيمين الأجانب وعائلات البحرية الأمريكية لقربها من قاعدة الدعم البحري.",
+   "معظم العقارات شقق مفروشة في أبراج بها مسبح ونادٍ رياضي ومواقف، وكثير من الإيجارات تشمل الكهرباء والماء. تقع بالقرب منها محلات السوبرماركت وأوسيس مول الجفير وجامع الفاتح، والسيف وخليج البحرين على بعد مسافة قصيرة بالسيارة."
+  ]
  },
  "Seef": {
-  "en": ["Seef is Bahrain's main shopping and business district on the north coast of Manama, home to Seef Mall, City Centre Bahrain and many offices, hotels and restaurants.", "Homes are mostly modern apartment towers, many with sea views and full building facilities. It is well connected by the main highways to Manama, Bahrain Bay and the King Fahd Causeway road.", "Seef suits professionals who work in the area, families who want malls and cinemas on the doorstep, and buyers looking for freehold apartments."],
-  "ar": ["السيف هي منطقة التسوق والأعمال الرئيسية على الساحل الشمالي للمنامة، وفيها السيف مول وسيتي سنتر البحرين والعديد من المكاتب والفنادق والمطاعم.", "معظم العقارات شقق حديثة في أبراج، كثير منها بإطلالات بحرية ومرافق متكاملة، وترتبط المنطقة بالطرق السريعة الرئيسية إلى المنامة وخليج البحرين."]
+  "en": [
+   "Seef is Bahrain's main shopping and business district on the north coast of Manama, home to Seef Mall, City Centre Bahrain and many offices, hotels and restaurants.",
+   "Homes are mostly modern apartment towers, many with sea views and full building facilities. It is well connected by the main highways to Manama, Bahrain Bay and the King Fahd Causeway road.",
+   "Seef suits professionals who work in the area, families who want malls and cinemas on the doorstep, and buyers looking for freehold apartments."
+  ],
+  "ar": [
+   "السيف هي منطقة التسوق والأعمال الرئيسية على الساحل الشمالي للمنامة، وفيها السيف مول وسيتي سنتر البحرين والعديد من المكاتب والفنادق والمطاعم.",
+   "معظم العقارات شقق حديثة في أبراج، كثير منها بإطلالات بحرية ومرافق متكاملة، وترتبط المنطقة بالطرق السريعة الرئيسية إلى المنامة وخليج البحرين."
+  ]
  },
  "Amwaj Islands": {
-  "en": ["Amwaj Islands is a group of man-made islands off the north-east tip of Muharraq, built as a freehold community where foreigners can own property. It is known for its waterfront living, beaches, marina and The Lagoon, a pedestrian area of cafés and restaurants around the water.", "Homes range from apartments in Amwaj Avenue, Amwaj Marina and The Lagoon to villas and townhouses. Bahrain International Airport is close by.", "Amwaj suits families and couples who want a quieter, resort-style island life, and buyers looking for freehold property by the sea."],
-  "ar": ["جزر أمواج مجموعة من الجزر الاصطناعية شمال شرق المحرق، وهي مجتمع تملك حر يمكن للأجانب التملك فيه. تشتهر بالحياة على الواجهة البحرية والشواطئ والمارينا واللاجون، وهي منطقة مشاة بالمقاهي والمطاعم حول الماء.", "تتنوع العقارات بين شقق في أمواج أفينيو ومارينا أمواج واللاجون وبين الفلل والتاون هاوس، ومطار البحرين الدولي قريب منها."]
+  "en": [
+   "Amwaj Islands is a group of man-made islands off the north-east tip of Muharraq, built as a freehold community where foreigners can own property. It is known for its waterfront living, beaches, marina and The Lagoon, a pedestrian area of cafés and restaurants around the water.",
+   "Homes range from apartments in Amwaj Avenue, Amwaj Marina and The Lagoon to villas and townhouses. Bahrain International Airport is close by.",
+   "Amwaj suits families and couples who want a quieter, resort-style island life, and buyers looking for freehold property by the sea."
+  ],
+  "ar": [
+   "جزر أمواج مجموعة من الجزر الاصطناعية شمال شرق المحرق، وهي مجتمع تملك حر يمكن للأجانب التملك فيه. تشتهر بالحياة على الواجهة البحرية والشواطئ والمارينا واللاجون، وهي منطقة مشاة بالمقاهي والمطاعم حول الماء.",
+   "تتنوع العقارات بين شقق في أمواج أفينيو ومارينا أمواج واللاجون وبين الفلل والتاون هاوس، ومطار البحرين الدولي قريب منها."
+  ]
  },
- "The Lagoon": {"same_as": "Amwaj Islands"},
- "Amwaj Avenue": {"same_as": "Amwaj Islands"},
- "Amwaj Marina": {"same_as": "Amwaj Islands"},
+ "The Lagoon": {
+  "same_as": "Amwaj Islands"
+ },
+ "Amwaj Avenue": {
+  "same_as": "Amwaj Islands"
+ },
+ "Amwaj Marina": {
+  "same_as": "Amwaj Islands"
+ },
  "Reef Island": {
-  "en": ["Reef Island is a small private island just off Manama's northern shore, connected by a bridge close to Bahrain Financial Harbour and Bahrain Bay. It is a freehold development of apartment buildings, villas and a marina.", "Residents get a quiet, gated island with beaches, pools and sea views, while being only minutes from Manama's business district, Seef and the city's restaurants.", "Reef Island suits professionals and families who want sea-view living close to the city, and buyers looking for freehold apartments."],
-  "ar": ["جزيرة الريف جزيرة خاصة صغيرة قبالة الساحل الشمالي للمنامة، يربطها جسر بالقرب من مرفأ البحرين المالي وخليج البحرين، وهي مشروع تملك حر يضم شققاً وفللاً ومارينا.", "يتمتع السكان بجزيرة هادئة مسوّرة بها شواطئ ومسابح وإطلالات بحرية، على بعد دقائق من منطقة الأعمال في المنامة والسيف."]
+  "en": [
+   "Reef Island is a small private island just off Manama's northern shore, connected by a bridge close to Bahrain Financial Harbour and Bahrain Bay. It is a freehold development of apartment buildings, villas and a marina.",
+   "Residents get a quiet, gated island with beaches, pools and sea views, while being only minutes from Manama's business district, Seef and the city's restaurants.",
+   "Reef Island suits professionals and families who want sea-view living close to the city, and buyers looking for freehold apartments."
+  ],
+  "ar": [
+   "جزيرة الريف جزيرة خاصة صغيرة قبالة الساحل الشمالي للمنامة، يربطها جسر بالقرب من مرفأ البحرين المالي وخليج البحرين، وهي مشروع تملك حر يضم شققاً وفللاً ومارينا.",
+   "يتمتع السكان بجزيرة هادئة مسوّرة بها شواطئ ومسابح وإطلالات بحرية، على بعد دقائق من منطقة الأعمال في المنامة والسيف."
+  ]
  },
  "Bahrain Bay": {
-  "en": ["Bahrain Bay is a waterfront district on reclaimed land at the north of Manama, next to the Four Seasons hotel, Bahrain Financial Harbour and the Bahrain World Trade Center.", "Homes are high-end apartments in new towers with sea and city views, close to Manama's business district, Seef and the Avenues mall.", "Bahrain Bay suits professionals and buyers looking for premium, modern apartments in the centre of the city."],
-  "ar": ["خليج البحرين منطقة على الواجهة البحرية شمال المنامة، بجوار فندق فورسيزونز ومرفأ البحرين المالي ومركز البحرين التجاري العالمي.", "العقارات فيها شقق فاخرة في أبراج حديثة بإطلالات على البحر والمدينة، قريبة من منطقة الأعمال في المنامة والسيف ومجمع الأفنيوز."]
+  "en": [
+   "Bahrain Bay is a waterfront district on reclaimed land at the north of Manama, next to the Four Seasons hotel, Bahrain Financial Harbour and the Bahrain World Trade Center.",
+   "Homes are high-end apartments in new towers with sea and city views, close to Manama's business district, Seef and the Avenues mall.",
+   "Bahrain Bay suits professionals and buyers looking for premium, modern apartments in the centre of the city."
+  ],
+  "ar": [
+   "خليج البحرين منطقة على الواجهة البحرية شمال المنامة، بجوار فندق فورسيزونز ومرفأ البحرين المالي ومركز البحرين التجاري العالمي.",
+   "العقارات فيها شقق فاخرة في أبراج حديثة بإطلالات على البحر والمدينة، قريبة من منطقة الأعمال في المنامة والسيف ومجمع الأفنيوز."
+  ]
  },
  "Marassi Al Bahrain": {
-  "en": ["Marassi Al Bahrain is a beachfront development in Diyar Al Muharraq on the north-east of the island, with apartments, a long private beach, hotels and the Marassi Galleria mall.", "It is one of Bahrain's newest freehold communities, popular for resort-style living by the sea, with Bahrain International Airport a short drive away.", "Marassi suits families and buyers who want a new home with a beach, and investors looking for freehold property."],
-  "ar": ["مراسي البحرين مشروع على الواجهة البحرية في ديار المحرق شمال شرق الجزيرة، يضم شققاً وشاطئاً خاصاً طويلاً وفنادق ومجمع مراسي جاليريا.", "وهو من أحدث مجتمعات التملك الحر في البحرين، ومطار البحرين الدولي على بعد مسافة قصيرة بالسيارة."]
+  "en": [
+   "Marassi Al Bahrain is a beachfront development in Diyar Al Muharraq on the north-east of the island, with apartments, a long private beach, hotels and the Marassi Galleria mall.",
+   "It is one of Bahrain's newest freehold communities, popular for resort-style living by the sea, with Bahrain International Airport a short drive away.",
+   "Marassi suits families and buyers who want a new home with a beach, and investors looking for freehold property."
+  ],
+  "ar": [
+   "مراسي البحرين مشروع على الواجهة البحرية في ديار المحرق شمال شرق الجزيرة، يضم شققاً وشاطئاً خاصاً طويلاً وفنادق ومجمع مراسي جاليريا.",
+   "وهو من أحدث مجتمعات التملك الحر في البحرين، ومطار البحرين الدولي على بعد مسافة قصيرة بالسيارة."
+  ]
  },
  "Hidd": {
-  "en": ["Hidd is a coastal town on the south-east of Muharraq, near Khalifa Bin Salman Port and the industrial area, with a mix of local neighbourhoods and newer apartment buildings by the sea.", "Rents are usually lower than in Juffair or Seef, and the area is quieter, with quick road links to Muharraq, Amwaj and Manama.", "Hidd suits families and workers who want more space for the money, especially those working at the port or in the industrial zone."],
-  "ar": ["الحد مدينة ساحلية في جنوب شرق المحرق، قريبة من ميناء خليفة بن سلمان والمنطقة الصناعية، وتجمع بين الأحياء المحلية والمباني السكنية الحديثة على البحر.", "الإيجارات فيها عادة أقل من الجفير والسيف، والمنطقة أهدأ مع طرق سريعة إلى المحرق وأمواج والمنامة."]
+  "en": [
+   "Hidd is a coastal town on the south-east of Muharraq, near Khalifa Bin Salman Port and the industrial area, with a mix of local neighbourhoods and newer apartment buildings by the sea.",
+   "Rents are usually lower than in Juffair or Seef, and the area is quieter, with quick road links to Muharraq, Amwaj and Manama.",
+   "Hidd suits families and workers who want more space for the money, especially those working at the port or in the industrial zone."
+  ],
+  "ar": [
+   "الحد مدينة ساحلية في جنوب شرق المحرق، قريبة من ميناء خليفة بن سلمان والمنطقة الصناعية، وتجمع بين الأحياء المحلية والمباني السكنية الحديثة على البحر.",
+   "الإيجارات فيها عادة أقل من الجفير والسيف، والمنطقة أهدأ مع طرق سريعة إلى المحرق وأمواج والمنامة."
+  ]
  },
  "Adliya": {
-  "en": ["Adliya is a central Manama neighbourhood known for its restaurants, cafés and art galleries, especially around Block 338, one of Bahrain's best-known dining streets.", "Homes are mostly low-rise apartment buildings and some villas on quieter streets, close to the city centre, Juffair and Seef.", "Adliya suits people who want a central, walkable neighbourhood with character and plenty of places to eat out."],
-  "ar": ["العدلية حي في وسط المنامة يشتهر بالمطاعم والمقاهي والمعارض الفنية، خاصة حول مجمع 338 من أشهر شوارع المطاعم في البحرين.", "العقارات معظمها مبانٍ سكنية منخفضة وبعض الفلل في شوارع أهدأ، قريبة من وسط المدينة والجفير والسيف."]
+  "en": [
+   "Adliya is a central Manama neighbourhood known for its restaurants, cafés and art galleries, especially around Block 338, one of Bahrain's best-known dining streets.",
+   "Homes are mostly low-rise apartment buildings and some villas on quieter streets, close to the city centre, Juffair and Seef.",
+   "Adliya suits people who want a central, walkable neighbourhood with character and plenty of places to eat out."
+  ],
+  "ar": [
+   "العدلية حي في وسط المنامة يشتهر بالمطاعم والمقاهي والمعارض الفنية، خاصة حول مجمع 338 من أشهر شوارع المطاعم في البحرين.",
+   "العقارات معظمها مبانٍ سكنية منخفضة وبعض الفلل في شوارع أهدأ، قريبة من وسط المدينة والجفير والسيف."
+  ]
+ },
+ "Breeze of Dilmunia": {
+  "same_as": "Dilmunia Island"
+ },
+ "Essence of Dilmunia": {
+  "same_as": "Dilmunia Island"
+ },
+ "Canal View": {
+  "same_as": "Dilmunia Island"
+ },
+ "The Treasure": {
+  "same_as": "Dilmunia Island"
+ },
+ "Dilmunia Island": {
+  "en": [
+   "Dilmunia is a new island development off Muharraq with modern apartment towers such as Breeze of Dilmunia, Essence of Dilmunia, Canal View and The Treasure. It is a freehold area, so foreigners can buy here.",
+   "Residents like the waterfront promenade, the Dilmunia Mall, parks and cycle paths, and the quick drive to Bahrain International Airport, Busaiteen and Manama over the bridges.",
+   "It suits young families and professionals who want a newer flat with a pool and gym at prices below Juffair or Bahrain Bay."
+  ],
+  "ar": [
+   "ديلمونيا جزيرة حديثة قرب المحرق تضم أبراجاً سكنية حديثة مثل بريز أوف ديلمونيا وإسنس أوف ديلمونيا وكانال فيو وذا تريجر، وهي منطقة تملك حر يمكن للأجانب الشراء فيها.",
+   "يحب السكان الممشى البحري وديلمونيا مول والحدائق ومسارات الدراجات، والوصول السريع إلى مطار البحرين الدولي والبسيتين والمنامة عبر الجسور.",
+   "تناسب العائلات الشابة والموظفين الباحثين عن شقة حديثة مع مسبح ونادٍ رياضي بأسعار أقل من الجفير وخليج البحرين."
+  ]
  }
 }
