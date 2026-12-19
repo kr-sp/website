@@ -178,7 +178,7 @@ def page(path, title, desc, body, *, h1=None, ld=None, og_img="/img/bahrain_bay.
     sw = f'<a class="lang" href="{path if AR() else "/ar" + path}" hreflang="{"en" if AR() else "ar"}">{"English" if AR() else "العربية"}</a>'
     home = "/"
     doc = f"""<!DOCTYPE html>
-<html lang="{LANG}" dir="{"rtl" if AR() else "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{LANG}" dir="{"rtl" if AR() else "ltr"}"{' style="color-scheme:light"' if sec == "m" else ""}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canon}">{hl}
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{SITE}{og_img}"><meta property="og:url" content="{canon}"><meta property="og:locale" content="{"ar_BH" if AR() else "en_BH"}"><meta name="twitter:card" content="summary_large_image">
