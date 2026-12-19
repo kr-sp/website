@@ -171,7 +171,7 @@ def page(path, title, desc, body, *, h1=None, ld=None, og_img="/img/bahrain_bay.
             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + P(u)} for i, (n, u) in enumerate(crumbs)]}, ensure_ascii=False) + "</script>"
     bc = ""
     if crumbs:
-        bc = '<nav class="bc" aria-label="Breadcrumb">' + " › ".join(f'<a href="{P(u) if u != "/" else ("/ar/" if AR() else "/")}">{e(n)}</a>' for n, u in crumbs[:-1]) + f" › <span>{e(crumbs[-1][0])}</span></nav>"
+        bc = '<nav class="bc" aria-label="Breadcrumb">' + " › ".join(f'<a href="{P(u) if u != "/" else ("/?lang=ar" if AR() else "/")}">{e(n)}</a>' for n, u in crumbs[:-1]) + f" › <span>{e(crumbs[-1][0])}</span></nav>"
     hl = f'<link rel="alternate" hreflang="en" href="{SITE}{path}"><link rel="alternate" hreflang="ar" href="{SITE}/ar{path}"><link rel="alternate" hreflang="x-default" href="{SITE}{path}">' if alt else ""
     sw = f'<a class="lang" href="{path if AR() else "/ar" + path}" hreflang="{"en" if AR() else "ar"}">{"English" if AR() else "العربية"}</a>'
     home = "/"
@@ -182,13 +182,14 @@ def page(path, title, desc, body, *, h1=None, ld=None, og_img="/img/bahrain_bay.
 <meta property="og:image" content="{SITE}{og_img}"><meta property="og:url" content="{canon}"><meta property="og:locale" content="{"ar_BH" if AR() else "en_BH"}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/logo.png"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Montserrat:wght@400;500;600&family=Amiri:wght@400;700&display=swap">
-<link rel="stylesheet" href="{CSS}?v=20261219d"><script src="/assets/pages.js?v=20261219d" defer></script><script src="/assets/track.js" defer></script>{lds}</head>
+<link rel="stylesheet" href="{CSS}?v=20261219e"><script src="/assets/pages.js?v=20261219e" defer></script><script src="/assets/track.js" defer></script>{lds}</head>
 <body><header class="top"><span class="logos"><a href="/#listings" title="Khawla Real Estate"><img src="/img/logo.png" alt="Khawla Real Estate" height="44"></a><a href="/#sahala" title="Sahala Properties – Property Management"><img src="/img/sahala_logo.jpg" alt="Sahala Properties" height="44"></a></span>
 <nav><a href="{P('/rent/')}">{t("Rent", "إيجار")}</a><a href="{P('/buy/')}">{t("Buy", "شراء")}</a><a href="{P('/commercial/')}">{t("Commercial", "تجاري")}</a><a href="{P('/areas/')}">{t("Areas", "المناطق")}</a><a href="/#sahala">{t("Property Management", "إدارة العقارات")}</a><a href="/#interior">{t("Interior Design", "التصميم الداخلي")}</a><a href="/#contact">{t("Contact", "تواصل")}</a>{sw}</nav></header>
 <main class="wrap">{bc}{f'<h1>{e(h1)}</h1>' if h1 else ''}{body}{first_look()}</main>
 <footer class="foot"><div class="wrap"><p><b>{t("Khawla Real Estate", "خولة للعقارات")}</b> · {t("RERA licence", "ترخيص مؤسسة التنظيم العقاري")} B201804/0115 · {t("since 1991", "منذ 1991")} · <b>{t("Sahala Properties &amp; Trading", "سهالة للعقارات والتجارة")}</b> · RERA PM202508/1158</p>
 <p><a href="https://wa.me/{WA}" dir="ltr">WhatsApp +973 3663 4994</a> · <a href="tel:+97313300603" dir="ltr">+973 1330 0603</a> · <a href="mailto:info@kr-sp.com">info@kr-sp.com</a> · <a href="https://www.instagram.com/khawlarealestate/">Instagram</a> · <a href="https://www.tiktok.com/@khawla.real.estate">TikTok</a></p>
 <p><a href="{P('/market/')}">{t("Market report", "تقرير السوق")}</a> · <a href="{P('/areas/')}">{t("Area guides", "أدلة المناطق")}</a></p><p class="small">{t("Listings updated", "آخر تحديث للعقارات")} {e(UPDATED)}. <a href="/">{t("Back to the full search", "العودة إلى البحث الكامل")}</a></p></div></footer></body></html>"""
+    if AR(): doc = doc.replace('href="/#', 'href="/?lang=ar#').replace('<a href="/">', '<a href="/?lang=ar">')
     out = me.strip("/")
     if out: os.makedirs(out, exist_ok=True)
     open(os.path.join(out, "index.html") if out else "index.html", "w").write(doc)
@@ -436,6 +437,55 @@ def build_market():
                 t("Typical monthly rents by bedroom and apartment prices per m² across Juffair, Seef, Amwaj, Bahrain Bay, Marassi and more, updated daily.", "الإيجارات الشهرية المعتادة حسب عدد الغرف وأسعار الشقق للمتر المربع في الجفير والسيف وأمواج وخليج البحرين ومراسي وغيرها، تُحدَّث يومياً."),
                 body, h1=h1, crumbs=[(t("Home", "الرئيسية"), "/"), (h1, "/market/")])
 
+AGENT_SLUG = {"5177": "hind", "5183": "mohamad", "5189": "maher", "7724": "milkah", "7301": "osama", "6179": "obaida"}
+AGENT_ORDER = ["5177", "5183", "5189", "7724", "7301", "6179"]
+def build_agent(aid):
+    a = AG[aid]; sl = AGENT_SLUG[aid]; path = f"/agents/{sl}/"
+    xs = sorted([x for x in ALL if x.ag == aid], key=lambda x: (x.id in FEAT, x.dt), reverse=True)
+    rent = [x for x in xs if x.rent]; sale = [x for x in xs if not x.rent]
+    first = a["n"].split(" ")[0] if aid != "6179" else "Obaida"
+    title_ = t(a.get("ti", ""), a.get("tia", a.get("ti", "")))
+    yrs = int(UPDATED[:4]) - int(a.get("exp") or UPDATED[:4])
+    facts = []
+    if a.get("areas"): facts.append((t("Areas", "المناطق"), a["areas"]))
+    if a.get("lang"): facts.append((t("Languages", "اللغات"), t("English", "الإنجليزية")))
+    if yrs > 0: facts.append((t("In real estate since", "في العقارات منذ"), a["exp"]))
+    facts.append((t("RERA licence", "ترخيص التنظيم العقاري"), a.get("lic", "B201804/0115")))
+    msg = quote(t(f"Hello {first}, I found you on kr-sp.com. I am looking for a property.", f"مرحباً {first}، وجدتك على موقع kr-sp.com. أبحث عن عقار."))
+    btns = [f'<a class="btn wa" href="https://wa.me/{a.get("wa") or WA}?text={msg}" rel="noopener">{t("WhatsApp " + first, "واتساب " + first)}</a>',
+            f'<a class="btn o" href="tel:+{a.get("wa") or WA}" dir="ltr">{t("Call", "اتصال")}</a>']
+    if a.get("em"): btns.append(f'<a class="btn o" href="mailto:{e(a["em"])}">{e(a["em"])}</a>')
+    soc = []
+    if a.get("ig"): soc.append(f'<a href="https://www.instagram.com/{e(a["ig"])}/" rel="noopener">Instagram @{e(a["ig"])}</a>')
+    if a.get("tt"): soc.append(f'<a href="https://www.tiktok.com/@{e(a["tt"])}" rel="noopener">TikTok @{e(a["tt"])}</a>')
+    img = "/" + a.get("img", "img/logo.png")
+    intro = t(f"{a['n']} is {'the ' if aid in ('5177', '5183') else 'a '}{a.get('ti', 'agent').lower() if aid not in ('5177', '5183') else a.get('ti')} at Khawla Real Estate, a RERA-licensed brokerage in Bahrain since 1991. Message {first} directly on WhatsApp to view any of the homes below or to ask about something not listed yet.",
+              f"{a['n']}، {title_} في خولة للعقارات، الوسيط المرخص من مؤسسة التنظيم العقاري في البحرين منذ 1991. راسل {first} مباشرة عبر واتساب لمعاينة أي عقار أدناه أو للسؤال عن عقار غير معروض بعد.")
+    if aid == "5177":
+        intro = t("Since 1991, Hind Alkawari has been a pioneer in Bahrain real estate, one of the first women to build a name in this field. Her vision is simple: trust first, honest advice, and service that treats every client like family. Today she leads a team of licensed agents who carry her standard in every viewing, negotiation and deal.",
+                  "منذ عام 1991، تُعد هند الكواري من رواد العقار في البحرين، ومن أوائل النساء اللواتي صنعن اسماً في هذا المجال. رؤيتها بسيطة: الثقة أولاً، والنصيحة الصادقة، وخدمة تعامل كل عميل كفرد من العائلة. وتقود اليوم فريقاً من الوسطاء المرخصين الذين يحملون معاييرها في كل معاينة وتفاوض وصفقة.")
+    team = "".join(f'<a class="tm" href="{P("/agents/" + AGENT_SLUG[k] + "/")}"><img src="/{e(AG[k]["img"])}" alt="" width="56" height="56" loading="lazy"><span>{e(AG[k]["n"])}<small>{e(t(AG[k].get("ti", ""), AG[k].get("tia", "")))}</small></span></a>' for k in AGENT_ORDER if k != aid)
+    lists = ""
+    if rent: lists += f'<h2>{t(f"{first}\'s homes for rent ({len(rent)})", f"عقارات للإيجار لدى {first} ({len(rent)})")}</h2>' + grid(rent)
+    if sale: lists += f'<h2>{t(f"{first}\'s properties for sale ({len(sale)})", f"عقارات للبيع لدى {first} ({len(sale)})")}</h2>' + grid(sale)
+    if not xs: lists = f'<p><a class="btn o" href="{P("/rent/")}">{t("See all our rentals", "كل عقارات الإيجار")}</a> <a class="btn o" href="{P("/buy/")}">{t("See all properties for sale", "كل العقارات للبيع")}</a></p>'
+    body = f"""<section class="aghero"><img src="{img}" alt="{e(a['n'])}" width="160" height="160"><div><p class="ati">{e(title_)} · {t("Khawla Real Estate", "خولة للعقارات")}</p>
+<p>{e(intro)}</p><table class="facts">{"".join(f"<tr><th>{k}</th><td>{e(v)}</td></tr>" for k, v in facts)}</table>
+<p class="abtns">{"".join(btns)}</p><p class="soc">{" · ".join(soc)}</p></div></section>{lists}
+<h2>{t("Meet the rest of the team", "تعرّف على بقية الفريق")}</h2><div class="team">{team}</div>"""
+    ld = [{"@context": "https://schema.org", "@type": "RealEstateAgent", "name": a["n"], "jobTitle": a.get("ti"), "image": SITE + img, "url": SITE + P(path),
+           "telephone": "+" + (a.get("wa") or WA), "email": a.get("em"), "worksFor": {"@type": "RealEstateAgent", "name": "Khawla Real Estate", "url": SITE + "/"},
+           "sameAs": [u for u in ([f"https://www.instagram.com/{a['ig']}/"] if a.get("ig") else []) + ([f"https://www.tiktok.com/@{a['tt']}"] if a.get("tt") else [])]}]
+    return page(path, t(f"{a['n']}, {a.get('ti', '')} | Khawla Real Estate Bahrain", f"{a['n']}، {title_} | خولة للعقارات"),
+                t(f"{a['n']}, {a.get('ti', '')} at Khawla Real Estate Bahrain. {len(xs)} live listings. WhatsApp {first} directly.", f"{a['n']}، {title_} في خولة للعقارات. {len(xs)} عقاراً متاحاً. راسل {first} مباشرة عبر واتساب."),
+                body, h1=a["n"], ld=ld, og_img=img.split("?")[0], crumbs=[(t("Home", "الرئيسية"), "/"), (t("Our agents", "وسطاؤنا"), "/agents/"), (a["n"], path)])
+
+def build_agents_index():
+    cards = "".join(f'<a class="tm big" href="{P("/agents/" + AGENT_SLUG[k] + "/")}"><img src="/{e(AG[k]["img"])}" alt="" width="96" height="96" loading="lazy"><span>{e(AG[k]["n"])}<small>{e(t(AG[k].get("ti", ""), AG[k].get("tia", "")))} · {sum(1 for x in ALL if x.ag == k)} {t("listings", "عقار")}</small></span></a>' for k in AGENT_ORDER)
+    h1 = t("Our agents", "وسطاؤنا")
+    return page("/agents/", t("Our Agents | Khawla Real Estate Bahrain", "وسطاؤنا | خولة للعقارات"), t("Meet Khawla Real Estate's RERA-licensed agents and message them directly on WhatsApp.", "تعرّف على وسطاء خولة للعقارات المرخصين وراسلهم مباشرة عبر واتساب."),
+                f'<p class="lead">{t("Pick an agent to see their homes and message them directly.", "اختر وسيطاً لرؤية عقاراته ومراسلته مباشرة.")}</p><div class="team">{cards}</div>', h1=h1, crumbs=[(t("Home", "الرئيسية"), "/"), (h1, "/agents/")])
+
 def build_areas_index(groups):
     rows = []
     for a in sorted({a for g in groups.values() for a in g}, key=lambda a: -sum(len(g.get(a, [])) for g in groups.values())):
@@ -497,7 +547,7 @@ def build_sitemap(urls):
 
 def main():
     global LANG
-    for d in ("property", "rent", "buy", "commercial", "areas", "market", "ar"):
+    for d in ("property", "rent", "buy", "commercial", "areas", "market", "agents", "ar"):
         shutil.rmtree(d, ignore_errors=True)
     build_photos()
     urls = [("/", "1.0")]
@@ -522,6 +572,8 @@ def main():
                             urls.append((build_area(deal, area, [y for y in ys if y.b == b], sub=b), "0.7"))
         urls.append((build_areas_index(groups), "0.8"))
         urls.append((build_market(), "0.8"))
+        urls.append((build_agents_index(), "0.7"))
+        for k in AGENT_ORDER: urls.append((build_agent(k), "0.7"))
     LANG = "en"
     build_sitemap(urls)
     json.dump({x.id: x.url for x in ALL}, open("data/urls.json", "w"), separators=(",", ":"))

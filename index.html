@@ -922,7 +922,7 @@ const WA='97336634994';
 const both=(e,a)=>`<span lang="en">${e}</span><span lang="ar">${a}</span>`;
 const root=document.documentElement;
 const setLang=l=>{root.lang=l;root.dir=l==='ar'?'rtl':'ltr';try{localStorage.setItem('kr-lang',l)}catch(_){}};
-try{const s=localStorage.getItem('kr-lang');if(s)setLang(s)}catch(_){}
+const qL=new URLSearchParams(location.search).get('lang');if(qL==='ar'||qL==='en')setLang(qL);else try{const s=localStorage.getItem('kr-lang');if(s)setLang(s)}catch(_){}
 document.getElementById('lang').addEventListener('click',()=>setLang(root.lang==='ar'?'en':'ar'));
 
 const mainEl=document.querySelector('main');
