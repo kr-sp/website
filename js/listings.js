@@ -8,6 +8,9 @@ const both=(e,a)=>`<span lang="en">${e}</span><span lang="ar">${a}</span>`;
 const T=(e,a)=>document.documentElement.lang==='ar'?a:e;
 const fmt=n=>Number(n||0).toLocaleString('en-US');
 const CAT={1:['Buy','للبيع'],2:['Rent','للإيجار'],3:['Commercial rent','تجاري للإيجار'],4:['Commercial sale','تجاري للبيع']};
+const AREA_AR={"Al Juffair": "الجفير", "Seef": "السيف", "The Lagoon": "اللاجون", "Bahrain Bay": "خليج البحرين", "Amwaj Avenue": "أمواج أفينيو", "Reef Island": "جزيرة الريف", "Hidd": "الحد", "Marassi Al Bahrain": "مراسي البحرين", "Amwaj Marina": "مارينا أمواج", "Adliya": "العدلية", "Water Garden City": "ووتر جاردن سيتي", "Sanabis": "السنابس", "Busaiteen": "البسيتين", "Breeze of Dilmunia": "بريز ديلمونيا", "Essence of Dilmunia": "إسنس ديلمونيا", "Mahooz": "الماحوز", "Manama Sea Front": "واجهة المنامة البحرية", "Al Naseem": "النسيم", "Arad": "عراد", "Canal View": "كانال فيو", "Amwaj Islands": "جزر أمواج", "Marassi Residences": "مراسي ريزيدنسز", "Karbabad": "كرباباد", "Muharraq": "المحرق", "Riffa Al Sharqi": "الرفاع الشرقي", "The Treasure": "ذا تريجر", "Amwaj Homes": "أمواج هومز", "Al Marsa Floating City": "المرسى المدينة العائمة", "Amwaj Beachfront": "واجهة أمواج البحرية", "Diyar Al Muharraq": "ديار المحرق", "Dilmunia Island": "جزيرة ديلمونيا", "Manama": "المنامة", "Riffa": "الرفاع", "Capital Governorate": "محافظة العاصمة", "Muharraq Governorate": "محافظة المحرق", "Southern Governorate": "المحافظة الجنوبية", "Northern Governorate": "المحافظة الشمالية"};
+const AA=k=>T(k,AREA_AR[k]||k);const AB=k=>both(esc(k),esc(AREA_AR[k]||k));const LFB=s=>both(esc(s),esc((s||'').split(',').map(p=>AREA_AR[p.trim()]||p.trim()).join('، ')));
+const arTitle=x=>{const st=x.b==='studio';const t=st?'استوديو':(TYPE_AR[x.t]||x.t);const bd=x.b&&!st?(x.b==='1'?' غرفة نوم واحدة':' '+x.b+' غرف نوم'):'';return t+bd+' '+(isRent(x)?'للإيجار':'للبيع')+' في '+(AREA_AR[x.ln]||x.ln)};
 const TYPE_AR={Apartment:'شقة',Villa:'فيلا',Duplex:'دوبلكس','Whole Building':'مبنى كامل','Office Space':'مكتب',Penthouse:'بنتهاوس',Townhouse:'تاون هاوس'};
 const FURN={YES:['Furnished','مفروش'],PARTLY:['Semi-furnished','شبه مفروش'],NO:['Unfurnished','غير مفروش']};
 const IGSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>';
@@ -59,9 +62,9 @@ function card(x){
    <span class="pbs">${isFeat(x)?`<span class="pbadge feat">★ ${both('Featured','مميز')}</span>`:''}${isNew(x)?`<span class="pbadge new">${both('New','جديد')}</span>`:''}${x.v?`<span class="pbadge vid" title="Video tour" aria-label="Video tour">${ic.play}</span>`:''}</span><span class="pbadge cnt">${esc(x.ic||x.nimg)} ${both('photos','صور')}</span></a>
    ${cn(x)>1?`<button type="button" class="cnav cp" data-cs="-1" aria-label="Previous photo">‹</button><button type="button" class="cnav cn" data-cs="1" aria-label="Next photo">›</button><span class="cdots">${Array.from({length:cn(x)},(_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</span>`:''}</div>
   <div class="pbody">
-   <div class="pprice">${priceHTML(x)}<span class="pref" title="Reference number">Ref ${esc(x.id)}</span></div>
-   <a class="ptitle" href="#p-${esc(x.id)}">${esc(x.ti)}</a>
-   <div class="ploc">${esc(x.t)} · ${esc(x.lf)}</div>
+   <div class="pprice">${priceHTML(x)}<span class="pref" title="Reference number">${both("Ref","رقم")} <span dir="ltr">${esc(x.id)}</span></span></div>
+   <a class="ptitle" href="#p-${esc(x.id)}">${both(esc(x.ti),esc(arTitle(x)))}</a>
+   <div class="ploc">${both(esc(x.t),esc(TYPE_AR[x.t]||x.t))} · ${LFB(x.lf)}</div>
    <div class="pfacts"><span>${ic.bed}${bedsTxt(x)}</span><span>${ic.bath}${esc(x.ba)}</span><span>${ic.area}${esc(x.sz)} m²</span></div>
    <div class="pfoot">
     <span class="pagent">${a.img?`<img src="${esc(a.img)}" alt="">`:''}<span class="pan" title="${esc(a.n)}">${esc((a.n||"").split(" ")[0])}</span></span>
@@ -75,7 +78,7 @@ function apply(){const fa=$('#fagent');if(fa)fa.value=st.agent||'';
  if(/^\d{5,}$/.test(q)){view=ALL.filter(x=>x.id.includes(q))}else
  view=st.fav?ALL.filter(x=>FAV.includes(x.id)):ALL.filter(x=>String(x.c)===st.cat&&(!st.agent||x.ag===st.agent)&&(!st.area||x.ln===st.area)&&(!st.type||x.t===st.type)
   &&(!st.beds||(st.beds==='studio'?x.b==='studio':st.beds==='4'?(parseInt(x.b)>=4):x.b===st.beds))
-  &&(!st.max||x.pr<=+st.max)&&(!st.furn||x.f===st.furn)&&(!q||(x.ti+' '+x.lf+' '+x.t+' '+x.id).toLowerCase().includes(q)));
+  &&(!st.max||x.pr<=+st.max)&&(!st.furn||x.f===st.furn)&&(!q||(x.ti+' '+x.lf+' '+x.t+' '+x.id+' '+(AREA_AR[x.ln]||'')+' '+arTitle(x)).toLowerCase().includes(q)));
  const s={new:(a,b)=>b.dt.localeCompare(a.dt),lo:(a,b)=>a.pr-b.pr,hi:(a,b)=>b.pr-a.pr,vid:(a,b)=>(!!b.v-!!a.v)||b.dt.localeCompare(a.dt)}[st.sort];
  view.sort(s);shown=0;$('#plist').innerHTML='';more();
  favBar();areaChips();
@@ -91,14 +94,14 @@ function favBar(){const b=$('#pfavbar');if(!b)return;const n=FAV.length;b.hidden
 function areaChips(){const c=$('#pareas');if(!c)return;if(st.fav){c.innerHTML='';return}
  const m={};ALL.filter(x=>String(x.c)===st.cat).forEach(x=>m[x.ln]=(m[x.ln]||0)+1);
  const top=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,8);
- c.innerHTML=top.length>1?`<span>${both('Popular areas:','مناطق رائجة:')}</span>`+top.map(([k,n])=>`<button type="button" data-area="${esc(k)}" aria-pressed="${st.area===k}">${esc(k)} <i>${n}</i></button>`).join(''):''}
+ c.innerHTML=top.length>1?`<span>${both('Popular areas:','مناطق رائجة:')}</span>`+top.map(([k,n])=>`<button type="button" data-area="${esc(k)}" aria-pressed="${st.area===k}">${AB(k)} <i>${n}</i></button>`).join(''):''}
 function more(){const n=view.slice(shown,shown+12);shown+=n.length;$('#plist').insertAdjacentHTML('beforeend',n.map(card).join(''));$('#pmore').hidden=shown>=view.length;
  if(!view.length)$('#plist').innerHTML=`<p class="pnone">${both('No properties match. Try fewer filters.','لا توجد نتائج. جرّب تقليل الفلاتر.')}</p>`;}
 
 function fillSelects(){
  const inCat=ALL.filter(x=>String(x.c)===st.cat);
  const cnt=k=>{const m={};inCat.forEach(x=>m[x[k]]=(m[x[k]]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1])};
- $('#farea').innerHTML=`<option value="">${T('All areas','كل المناطق')}</option>`+cnt('ln').map(([k,n])=>`<option value="${esc(k)}">${esc(k)} (${n})</option>`).join('');
+ $('#farea').innerHTML=`<option value="">${T('All areas','كل المناطق')}</option>`+cnt('ln').map(([k,n])=>`<option value="${esc(k)}">${esc(AA(k))} (${n})</option>`).join('');
  $('#ftype').innerHTML=`<option value="">${T('All types','كل الأنواع')}</option>`+cnt('t').map(([k,n])=>`<option value="${esc(k)}">${esc(T(k,TYPE_AR[k]||k))} (${n})</option>`).join('');
  const steps=isRent({c:+st.cat})?[200,300,400,500,700,1000,1500,2500]:[40000,60000,80000,100000,150000,250000,500000];
  $('#fmax').innerHTML=`<option value="">${T('Any price','أي سعر')}</option>`+steps.map(v=>`<option value="${v}">${T('Up to BHD ','حتى ')}${fmt(v)}${T('',' د.ب')}</option>`).join('');
@@ -139,8 +142,8 @@ function openP(id){
   <div class="dgrid">
    <div>
     <p class="dcat">${both(...CAT[x.c])} · ${esc(x.t)} · Ref ${esc(x.id)}</p>
-    <h2 id="pdtitle">${esc(x.ti)}</h2>
-    <p class="dloc">${esc(x.lf)}</p>
+    <h2 id="pdtitle">${both(esc(x.ti),esc(arTitle(x)))}</h2>
+    <p class="dloc">${LFB(x.lf)}</p>
     <div class="pprice big">${priceHTML(x)}</div>
     <div class="pfacts big"><span>${ic.bed}${bedsTxt(x)}</span><span>${ic.bath}${esc(x.ba)} ${both('bath','حمام')}</span><span>${ic.area}${esc(x.sz)} m²</span>${f?`<span>${both(...f)}</span>`:''}${x.u==='inclusive'?`<span>${both('Bills included','شامل الفواتير')}</span>`:''}</div>
     <button type="button" class="btn o dfav pfav${FAV.includes(x.id)?' on':''}" data-fav="${esc(x.id)}">${HEART}${both('Save to my shortlist','أضف إلى قائمتي')}</button>
@@ -247,7 +250,7 @@ async function drawMap(){const box=$('#pmap');if(box.hidden)return;
  const by={};view.forEach(x=>{(by[x.ln]=by[x.ln]||[]).push(x)});
  Object.entries(by).forEach(([a,xs])=>{const ll=AREA_LL[a];if(!ll)return;const lo=Math.min(...xs.map(x=>x.pr));
   L.circle(ll,{radius:500+Math.sqrt(xs.length)*180,color:'#1f2a5c',fillColor:'#c2ab7e',fillOpacity:.55,weight:2}).addTo(MLAYER)
-   .bindTooltip(`<b>${esc(a)}</b><br>${xs.length} ${T('listings','عقار')} · ${T('from','من')} BHD ${fmt(lo)}`,{direction:'top'})
+   .bindTooltip(`<b>${esc(AA(a))}</b><br>${xs.length} ${T('listings','عقار')} · ${T('from','من')} BHD ${fmt(lo)}`,{direction:'top'})
    .on('click',()=>{st.area=a;$('#pmap').hidden=true;$('#pmapbtn').classList.remove('on');fillSelects();apply();$('#listings').scrollIntoView()})});
  setTimeout(()=>MAP.invalidateSize(),50)}
 $('#pmapbtn').addEventListener('click',()=>{const b=$('#pmap');b.hidden=!b.hidden;$('#pmapbtn').classList.toggle('on',!b.hidden);document.querySelector('.pmapnote').hidden=b.hidden;drawMap()});
