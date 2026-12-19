@@ -571,6 +571,7 @@ header nav a.on{color:var(--ink);background:var(--panel)}
 .fpills{align-items:center}.fp.blue{background:#2c3f9e;border-color:#2c3f9e}.fp.blue:hover{background:#3a4fb8}.fp.blue small{color:#d3daff}
 .fwa{display:inline-flex;flex:none;width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;align-items:center;justify-content:center}.fwa:hover{background:#1fbd5a}.fwa svg{width:28px;height:28px;fill:currentColor}
 @media(max-width:700px){.fpills{display:grid;grid-template-columns:auto 1fr;gap:10px;max-width:360px;margin:0 auto}.fwa{grid-row:span 2;width:60px;height:60px}.fwa svg{width:32px;height:32px}.fp.blue{max-width:none}}
+@media(min-width:900px){.agrid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:980px;margin-inline:auto}}
 </style>
 </head>
 <body>
@@ -976,7 +977,7 @@ document.getElementById('f').addEventListener('submit',e=>{
 });
 }
 </script>
-<script src="js/listings.js?v=20261219h"></script>
+<script src="js/listings.js?v=20261219i"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>{const f=document.getElementById('saest');if(f)f.addEventListener('submit',e=>{e.preventDefault();const g=i=>document.getElementById(i).value;
 const m=`Hello Sahala, I would like a free rent estimate for my property.\nArea/building: ${g('se-area')}\nBedrooms: ${g('se-beds')}\nFurnishing: ${g('se-furn')}${g('se-size')?`\nSize: ${g('se-size')} m²`:''}`;
