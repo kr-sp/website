@@ -545,6 +545,28 @@ body[data-solo="about"] #how{display:block}
 .fp.wa{background:#25d366;border-color:#25d366;color:#fff}.fp.wa small{color:#eafff1}.fp.wa:hover{background:#1fbd5a}
 @media(max-width:600px){.fp{width:100%;max-width:300px;justify-content:center}.fbrowse a{padding:4px 10px;border:0}}
 .fp.wa{padding:6px 18px 6px 8px;gap:8px}.fpi{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.2);color:#fff}.fpi:hover{background:rgba(255,255,255,.32)}.fpi svg{width:20px;height:20px}.fpn{display:grid;text-align:start;line-height:1.2;color:#fff;text-decoration:none;margin-inline-start:4px}
+body:not([data-solo]) .sb2{display:none}.sbc{display:none}body[data-solo="contact"] .sbc{display:inline-block}
+
+/* Home icon only on laptop */
+header nav a.navhome{display:inline-flex;align-items:center;justify-content:center;min-width:40px}
+header nav a.navhome svg{width:19px;height:19px;margin:0!important}
+header nav a.navhome span{display:none!important}
+header nav a.on{color:var(--navy);background:var(--panel)}
+/* Phone and tablet: tidy top bar + swipeable section chips */
+@media(max-width:1180px){
+ #menu{display:none!important}
+ header .wrap{flex-wrap:wrap;row-gap:8px;padding:8px 14px 0}
+ .brands{gap:10px}
+ .brand img.logo-l{height:40px}.brand .sa-mark{height:44px}
+ #lang{margin-inline-start:auto;min-height:38px;padding:0 14px;font-size:14px}
+ header nav,header.open nav{display:flex!important;flex-direction:row;position:static;box-shadow:none;background:none;border:0;
+  order:9;flex:1 0 100%;gap:6px;margin:0 -14px;padding:4px 14px 10px;overflow-x:auto;scroll-snap-type:x proximity;
+  -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+ html[dir=rtl] header nav{-webkit-mask-image:linear-gradient(270deg,#000 88%,transparent);mask-image:linear-gradient(270deg,#000 88%,transparent)}
+ header nav a,header.open nav a{flex:none;scroll-snap-align:start;padding:7px 14px;font-size:14px;border:1.5px solid var(--line);border-bottom:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);white-space:nowrap}
+ header nav a.navhome{padding:7px 11px;min-width:0}
+ header nav a.on,header.open nav a.on{background:var(--navy);border-color:var(--navy);color:#fff;text-decoration:none}
+}
 </style>
 </head>
 <body>
@@ -556,6 +578,7 @@ body[data-solo="about"] #how{display:block}
    <a class="brand flip" href="#sahala" title="Sahala Properties"><img class="sa-mark" src="img/sahala_logo.jpg" alt="Sahala Properties"></a>
   </div>
   <nav aria-label="Main">
+   <a href="#top" class="navhome" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="vertical-align:-2px;margin-inline-end:5px"><path d="M3 11 12 3l9 8M6 9.5V20h12V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Home</span><span lang="ar">الرئيسية</span></a>
    <a href="#listings"><span lang="en">Listings</span><span lang="ar">العقارات</span></a>
    <a href="#agents"><span lang="en">Agents</span><span lang="ar">الوسطاء</span></a>
    <a href="#sahala"><span lang="en">Property Management</span><span lang="ar">إدارة العقارات</span></a>
@@ -595,6 +618,7 @@ body[data-solo="about"] #how{display:block}
 
 <section class="band" id="listings">
  <div class="wrap">
+  <a class="soloback sb2" href="#top"><span lang="en">‹ Back to home</span><span lang="ar">› العودة للرئيسية</span></a>
   <div class="phead">
    <div><h2><span lang="en">Available now</span><span lang="ar">متاح الآن</span></h2>
    <p class="lead"><span lang="en">Every Khawla listing, with photos, video tours and the agent's direct contact.</span><span lang="ar">جميع عقارات خولة، مع الصور وجولات الفيديو والتواصل المباشر مع الوسيط.</span></p></div>
@@ -697,6 +721,7 @@ body[data-solo="about"] #how{display:block}
 
 <section class="band sahala" id="sahala">
  <div class="wrap">
+  <a class="soloback sb2" href="#top"><span lang="en">‹ Back to home</span><span lang="ar">› العودة للرئيسية</span></a>
   <div class="sa-head">
    <img src="img/sahala_logo.jpg" alt="Sahala Properties logo">
    <div>
@@ -804,6 +829,7 @@ body[data-solo="about"] #how{display:block}
 
 <section class="band" id="first-look">
  <div class="wrap fl">
+  <a class="soloback sbc" href="#top"><span lang="en">‹ Back to home</span><span lang="ar">› العودة للرئيسية</span></a>
   <h2><span lang="en">★ First Look: see new flats before anyone else</span><span lang="ar">★ أول نظرة: شاهد العقارات الجديدة قبل الجميع</span></h2>
   <p class="lead"><span lang="en">Tell us what you want. When a matching home comes in, we send it to you on WhatsApp first, before it goes online.</span><span lang="ar">أخبرنا بما تبحث عنه، وعندما يتوفر عقار مناسب نرسله لك عبر واتساب أولاً قبل نشره.</span></p>
   <form class="flf" id="flf">
@@ -953,7 +979,7 @@ function f(){let h=location.hash.slice(1);if(/^(p|agent)-/.test(h))h='listings';
 const was=document.body.dataset.solo;
 if(S.includes(h)){document.body.dataset.solo=h;document.querySelectorAll('main>section').forEach(e=>e.classList.remove('solo-first'));const e=document.getElementById(h);e&&e.classList.add('solo-first');if(!/^#(p|agent)-/.test(location.hash)){scrollTo(0,0);setTimeout(()=>scrollTo(0,0),0)}}
 else{delete document.body.dataset.solo;if(h&&h!=='top'){const e=document.getElementById(h);e&&e.scrollIntoView()}else if(was)scrollTo(0,0)}
-N.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+document.body.dataset.solo))}
+N.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(document.body.dataset.solo||'top')));const o=document.querySelector('nav[aria-label="Main"] a.on');if(o&&innerWidth<=1180){const n=o.parentElement;n.scrollLeft=o.offsetLeft-n.offsetLeft-14}}
 addEventListener('hashchange',f);f()})()</script>
 <script>(function(){const g=document.querySelector('.igg');if(!g)return;const E=/kr-sp\.com$/.test(location.hostname)||/localhost/.test(location.hostname);let done=false;function load(){if(done)return;done=true;g.innerHTML=g.dataset.posts.split(',').map(c=>E?`<div class="igi" style="--r:${({"DRhBv-rDdHx":.8})[c]||1.84}"><div class="igbox"><div class="igw"><iframe loading="lazy" scrolling="no" tabindex="-1" src="https://www.instagram.com/p/${c}/embed" title="Designat Interiors project on Instagram"></iframe><button type="button" class="igx" data-igv="${c}" aria-label="View larger" title="View larger"><svg viewBox=\"0 0 24 24\"><path d=\"M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg></button><button type="button" class="igs" data-ig="${c}" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" class="fill"><path fill="currentColor" d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11A2.99 2.99 0 0 0 21 5a3 3 0 1 0-5.91.7L8.04 9.81A3 3 0 1 0 6 15c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65A2.92 2.92 0 1 0 18 16.08z"/></svg></button></div></div><a class="igvi" href="https://www.instagram.com/p/${c}/" target="_blank" rel="noopener">View on Instagram ›</a></div>`:`<a class="igl" href="https://www.instagram.com/p/${c}/" target="_blank" rel="noopener">View project on Instagram ›</a>`).join('')}const P=g.dataset.posts.split(',');let cur=0;const dl=document.createElement('dialog');dl.className='iglb';dl.innerHTML='<button type="button" class="iglx" aria-label="Close">×</button><button type="button" class="iga p" aria-label="Previous">‹</button><div class="iglw"><iframe scrolling="no" title="Designat Interiors project"></iframe></div><button type="button" class="iga n" aria-label="Next">›</button><div class="iglf"><span class="iglc"></span><a class="igli" target="_blank" rel="noopener">View on Instagram ›</a></div>';document.body.appendChild(dl);function show(i){cur=(i+P.length)%P.length;const c=P[cur];dl.querySelector('iframe').src='https://www.instagram.com/p/'+c+'/embed';dl.querySelector('.igli').href='https://www.instagram.com/p/'+c+'/';dl.querySelector('.iglc').textContent=(cur+1)+' / '+P.length}dl.addEventListener('click',e=>{if(e.target===dl||e.target.closest('.iglx'))dl.close();else if(e.target.closest('.iga.p'))show(cur-1);else if(e.target.closest('.iga.n'))show(cur+1)});dl.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});g.addEventListener('click',e=>{if(matchMedia('(hover:none)').matches&&!e.target.closest('button')){const bx=e.target.closest('.igi');if(bx){const on=!bx.classList.contains('big');g.querySelectorAll('.igi.big').forEach(x=>x.classList.remove('big'));if(on)bx.classList.add('big');return}}});document.addEventListener('click',e=>{if(!e.target.closest('.igg'))g.querySelectorAll('.igi.big').forEach(x=>x.classList.remove('big'))});
 g.addEventListener('click',e=>{const v=e.target.closest('[data-igv]');if(v&&E){e.preventDefault();show(P.indexOf(v.dataset.igv));dl.showModal();return}});
