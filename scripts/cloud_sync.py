@@ -139,7 +139,13 @@ if DRY:
     print(json.dumps({k: (v if not isinstance(v, list) else len(v)) for k, v in report.items()}))
     raise SystemExit(0)
 if not (new or changed or gone):
-    print("no changes"); raise SystemExit(0)
+    if D.get("updated") == TODAY:
+        print("no changes"); raise SystemExit(0)
+    D["updated"] = TODAY  # daily "checked" stamp even when nothing changed
+    json.dump(D, open("data/listings.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    json.dump(LOC, open(LOCF, "w"), ensure_ascii=False, indent=0)
+    open("probe_summary.txt", "w").write("no listing changes, date refreshed")
+    raise SystemExit(0)
 
 # photos for new listings -> new sheets appended to pk/
 from PIL import Image, ImageOps
