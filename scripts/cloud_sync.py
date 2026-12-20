@@ -93,14 +93,21 @@ def row(l, rid, old=None):
     lo = LOC.get(str(l["location"]["id"]), ["Bahrain", "Bahrain"])
     util = "notSelected" if not rent or "utilitiesInclusive" not in p else ("inclusive" if p["utilitiesInclusive"] else "exclusive")
     ims = uuids(l)
+    def rooms(v, beds=False):
+        v = str(v if v is not None else "").strip()
+        if v == "" or (beds and com): return None
+        return "7+" if v.isdigit() and int(v) >= 7 else v
     r = [rid, cat, TYPES.get(l.get("type", ""), l.get("type", "").replace("-", " ").title()), amt, deal,
-         (l.get("title") or {}).get("en", ""), lo[0], lo[1], str(l.get("bedrooms", "")), str(l.get("bathrooms", "")),
+         (l.get("title") or {}).get("en", ""), lo[0], lo[1], rooms(l.get("bedrooms"), True), rooms(l.get("bathrooms")),
          l.get("size") or 0, FURN.get(l.get("furnishingType", ""), ""), util, l["id"], ims[:3], len(ims),
          str((l.get("assignedTo") or {}).get("id", "")), yt((l.get("media", {}).get("videos") or {}).get("default")),
          (l.get("portals", {}).get("propertyfinder", {}).get("publishedAt") or l.get("createdAt", TODAY))[:10],
          [AMEN[a] for a in l.get("amenities", [])]]
     if old:  # keep public id, photos and first-listed date of rows we already have
         r[0], r[13], r[14], r[15], r[18] = old[0], old[13], old[14], old[15], old[18]
+        if r[12] == "notSelected": r[12] = old[12]
+        if old[8] is None: r[8] = None
+        if old[9] is None: r[9] = None
     return r
 
 
