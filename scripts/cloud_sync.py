@@ -108,6 +108,8 @@ def row(l, rid, old=None):
         if r[12] == "notSelected": r[12] = old[12]
         if old[8] is None: r[8] = None
         if old[9] is None: r[9] = None
+        for i in (8, 9):
+            if r[i] == "7+" and str(old[i]).isdigit() and int(old[i]) >= 7: r[i] = old[i]
     return r
 
 
