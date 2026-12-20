@@ -1,0 +1,202 @@
+"""Hourly cloud sync of Khawla's live listings from the Property Finder Enterprise API.
+
+Runs in GitHub Actions (no laptop needed). Reads PF_API_KEY / PF_API_SECRET from the
+environment; never prints them. Updates data/listings.json and data/packs.json, adds
+photo sheets for new listings to pk/, then the workflow runs scripts/build_pages.py.
+
+Existing listings keep their public Property Finder id (matched by image folder,
+row[13]); listings first seen here use the API listing id.
+Set DRY=1 to only write a report to probe/sync_report.json.
+"""
+import os, re, io, json, datetime, urllib.request, urllib.error, concurrent.futures as cf
+
+B = "https://atlas.propertyfinder.com/v1"
+CDN = "https://static.shared.propertyfinder.bh/media/images/listing"
+DRY = os.environ.get("DRY") == "1"
+TODAY = (datetime.datetime.utcnow() + datetime.timedelta(hours=3)).date().isoformat()
+
+
+def call(method, url, headers=None, body=None, tries=3):
+    for i in range(tries):
+        req = urllib.request.Request(url, data=body, method=method, headers=headers or {})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or i == tries - 1:
+                raise SystemExit(f"API {method} {url.split('?')[0]} failed: HTTP {e.code}")
+        except Exception:
+            if i == tries - 1:
+                raise
+
+
+tok = call("POST", B + "/auth/token", {"Content-Type": "application/json"},
+           json.dumps({"apiKey": os.environ["PF_API_KEY"], "apiSecret": os.environ["PF_API_SECRET"]}).encode())["accessToken"]
+H = {"Authorization": "Bearer " + tok, "Accept": "application/json"}
+
+live, page = [], 1
+while True:
+    j = call("GET", f"{B}/listings?page={page}&perPage=100&filter[state]=live", H)
+    live += j["results"]
+    if not j["pagination"].get("nextPage"):
+        break
+    page += 1
+live = [l for l in live if l.get("portals", {}).get("propertyfinder", {}).get("isLive", True)]
+
+LOCF = "data/pf_locations.json"
+LOC = json.load(open(LOCF)) if os.path.exists(LOCF) else {}
+for lid in {str(l["location"]["id"]) for l in live} - set(LOC):
+    d = call("GET", f"{B}/locations?filter[id]={lid}", H)["data"]
+    if d:
+        tree = [n["name"] for n in d[0]["tree"]]
+        LOC[lid] = [tree[-1], ", ".join(reversed(tree))]
+
+D = json.load(open("data/listings.json"))
+PK = json.load(open("data/packs.json"))
+FEAT = set(json.load(open("data/featured.json")).get("ids", []))
+
+slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower().replace("'", "").replace("/", "")).strip("-")
+AMEN = {slug(n): i for i, n in enumerate(D["amen"])}
+TYPES = {slug(t): t for t in {r[2] for r in D["rows"]}}
+FURN = {"furnished": "YES", "semi-furnished": "PARTLY", "unfurnished": "NO"}
+
+
+def yt(u):
+    m = re.search(r"(?:youtu\.be/|v=|shorts/|embed/)([A-Za-z0-9_-]{11})", u or "")
+    return m.group(1) if m else ""
+
+
+def uuids(l):
+    out = []
+    for im in l.get("media", {}).get("images", []):
+        u = (im.get("watermarked") or im.get("original") or {}).get("url", "")
+        m = re.search(r"/listing/[^/]+/([^/?]+)", u)
+        if not m:
+            continue
+        seg = m.group(1)
+        if re.search(r"\.(jpe?g|png|webp)$", seg):
+            seg = re.sub(r"\.(jpe?g|png|webp)$", "", seg)
+        out.append(seg)
+    return out
+
+
+def row(l, rid, old=None):
+    p = l["price"]; per = p.get("type", "")
+    deal = "sell" if per == "sale" else per
+    rent = deal != "sell"
+    com = l.get("category") == "commercial"
+    cat = (4 if rent else 3) if com else (2 if rent else 1)
+    amt = (p.get("amounts") or {}).get(per) or (p.get("amounts") or {}).get("sale") or 0
+    for a in l.get("amenities", []):
+        if a not in AMEN:
+            D["amen"].append(a.replace("-", " ").title()); AMEN[a] = len(D["amen"]) - 1
+    lo = LOC.get(str(l["location"]["id"]), ["Bahrain", "Bahrain"])
+    util = "notSelected" if not rent or "utilitiesInclusive" not in p else ("inclusive" if p["utilitiesInclusive"] else "exclusive")
+    ims = uuids(l)
+    r = [rid, cat, TYPES.get(l.get("type", ""), l.get("type", "").replace("-", " ").title()), amt, deal,
+         (l.get("title") or {}).get("en", ""), lo[0], lo[1], str(l.get("bedrooms", "")), str(l.get("bathrooms", "")),
+         l.get("size") or 0, FURN.get(l.get("furnishingType", ""), ""), util, l["id"], ims[:3], len(ims),
+         str((l.get("assignedTo") or {}).get("id", "")), yt((l.get("media", {}).get("videos") or {}).get("default")),
+         (l.get("portals", {}).get("propertyfinder", {}).get("publishedAt") or l.get("createdAt", TODAY))[:10],
+         [AMEN[a] for a in l.get("amenities", [])]]
+    if old:  # keep public id, photos and first-listed date of rows we already have
+        r[0], r[13], r[14], r[15], r[18] = old[0], old[13], old[14], old[15], old[18]
+    return r
+
+
+byfolder = {r[13]: r for r in D["rows"]}
+livef = {l["id"] for l in live}
+new, changed, rows = [], [], []
+CMP = (1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 16, 17)
+for l in live:
+    old = byfolder.get(l["id"])
+    r = row(l, l["id"], old)
+    if old is None:
+        new.append(r)
+    else:
+        diff = [i for i in CMP if r[i] != old[i]]
+        if diff:
+            changed.append([old[0], {i: [old[i], r[i]] for i in diff}])
+        else:
+            r = old
+    rows.append(r)
+gone = [r for r in D["rows"] if r[13] not in livef]
+kept_feat = [r for r in gone if r[0] in FEAT]
+report = {"live": len(live), "new": [r[0] for r in new], "gone": [r[0] for r in gone],
+          "changed": changed[:40], "changed_count": len(changed)}
+if DRY:
+    os.makedirs("probe", exist_ok=True)
+    json.dump(report, open("probe/sync_report.json", "w"), indent=1, ensure_ascii=False)
+    print(json.dumps({k: (v if not isinstance(v, list) else len(v)) for k, v in report.items()}))
+    raise SystemExit(0)
+if not (new or changed or gone):
+    print("no changes"); raise SystemExit(0)
+
+# photos for new listings -> new sheets appended to pk/
+from PIL import Image, ImageOps
+
+
+def fetch(job):
+    rid, folder, k, u = job
+    url = f"{CDN}/{folder}/{u}/668x452.jpg"
+    for _ in range(3):
+        try:
+            b = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read()
+            im = Image.open(io.BytesIO(b)).convert("RGB"); im.thumbnail((640, 480)); return (rid, k, im)
+        except Exception:
+            pass
+    return (rid, k, None)
+
+
+nums = lambda p: max([int(f[1:-4]) for f in os.listdir("pk") if f.startswith(p) and f.endswith(".jpg")] + [-1]) + 1
+
+
+class Sheet:
+    def __init__(s, pre, cw, ch, cols, rws, q):
+        s.pre, s.cw, s.ch, s.cols, s.rows, s.q = pre, cw, ch, cols, rws, q; s.n = nums(pre); s.k = 0; s.im = None
+    def add(s, im):
+        if s.im is None: s.im = Image.new("RGB", (s.cw * s.cols, s.ch * s.rows), (12, 19, 48))
+        x = (s.k % s.cols) * s.cw; y = (s.k // s.cols) * s.ch; s.im.paste(im, (x, y)); r = [f"{s.pre}{s.n}", x, y, im.width, im.height]
+        s.k += 1
+        if s.k == s.cols * s.rows: s.flush()
+        return r
+    def flush(s):
+        if s.im is None: return
+        used = (s.k + s.cols - 1) // s.cols
+        s.im.crop((0, 0, s.im.width, used * s.ch)).save(f"pk/{s.pre}{s.n}.jpg", quality=s.q, progressive=True)
+        s.n += 1; s.k = 0; s.im = None
+
+
+if new:
+    live_by = {l["id"]: l for l in live}
+    jobs = [(r[0], r[13], k, u) for r in new for k, u in enumerate(uuids(live_by[r[13]]))]
+    with cf.ThreadPoolExecutor(8) as ex:
+        got = list(ex.map(fetch, jobs))
+    T = Sheet("t", 480, 320, 6, 10, 74); G = Sheet("g", 640, 480, 4, 12, 72)
+    for r in new:
+        ims = [im for (rid, k, im) in sorted(got, key=lambda g: g[1]) if rid == r[0] and im is not None]
+        e = {"t": None, "g": []}
+        for k, im in enumerate(ims):
+            e["g"].append(G.add(im))
+            if k == 0: e["t"] = T.add(ImageOps.fit(im, (480, 320)))
+        PK[r[0]] = e
+        r[15] = len(ims) or r[15]
+    T.flush(); G.flush()
+
+for r in gone:
+    if r[0] not in FEAT: PK.pop(r[0], None)
+newids = {r[0] for r in new}
+D["rows"] = sorted(new, key=lambda r: r[18], reverse=True) + [r for r in rows if r[0] not in newids] + kept_feat
+for r in new:
+    a = r[16]
+    if a and a not in D["agents"]:
+        l = next(x for x in live if x["id"] == r[13])
+        D["agents"][a] = {"n": (l.get("assignedTo") or {}).get("name", ""), "sa": False}
+D["updated"] = TODAY
+json.dump(D, open("data/listings.json", "w"), ensure_ascii=False, separators=(",", ":"))
+json.dump(PK, open("data/packs.json", "w"), separators=(",", ":"))
+json.dump(LOC, open(LOCF, "w"), ensure_ascii=False, indent=0)
+with open(os.environ.get("GITHUB_STEP_SUMMARY", "/dev/null"), "a") as f:
+    f.write(f"{len(new)} new, {len(gone) - len(kept_feat)} removed, {len(changed)} changed\n")
+open("probe_summary.txt", "w").write(f"{len(new)} new, {len(gone) - len(kept_feat)} removed, {len(changed)} changed")
+print(open("probe_summary.txt").read())
