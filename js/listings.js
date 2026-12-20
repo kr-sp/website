@@ -88,7 +88,7 @@ function apply(){const fa=$('#fagent');if(fa)fa.value=st.agent||'';
  $('#pcount').innerHTML=both(`${view.length} ${view.length===1?'property':'properties'}`,`${view.length} عقار`);
  const ag=st.agent&&DB.agents[st.agent];
  $('#pagentbar').hidden=!ag;
- if(ag)$('#pagentbar').innerHTML=`<img src="${esc(ag.img)}" alt=""><div><b>${esc(ag.n)}</b><span>${both('Listings by this agent','عقارات هذا الوسيط')}</span></div><button type="button" class="btn o" id="pagentx">${both('Show all agents','كل الوسطاء')}</button><button type="button" class="btn" id="pagentsh">${ic.share}${both('Share my listings','شارك عقاراتي')}</button>`;
+ if(ag)$('#pagentbar').innerHTML=`<img src="${esc(ag.img)}" alt=""><div><b>${esc(ag.n)}</b><span>${both('Listings by this agent','عقارات هذا الوسيط')}</span></div><button type="button" class="btn o" id="pagentx">${both('Show all agents','كل وكلاء خولة')}</button><button type="button" class="btn" id="pagentsh">${ic.share}${both('Share my listings','شارك عقاراتي')}</button>`;
 }
 function favBar(){const b=$('#pfavbar');if(!b)return;const n=FAV.length;b.hidden=!n&&!st.fav;
  const items=ALL.filter(x=>FAV.includes(x.id));
@@ -111,7 +111,7 @@ function fillSelects(){
  $('#fbeds').innerHTML=[['',T('Any beds','أي عدد غرف')],['studio',T('Studio','استوديو')],['1',T('1 bed','غرفة')],['2',T('2 beds','غرفتان')],['3',T('3 beds','3 غرف')],['4',T('4+ beds','4 غرف أو أكثر')]].map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
  $('#fsort').innerHTML=[['new',T('Newest','الأحدث')],['lo',T('Price: low to high','السعر: من الأقل')],['hi',T('Price: high to low','السعر: من الأعلى')],['vid',T('With video first','الفيديو أولاً')]].map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
  const ags=Object.keys(DB.agents).filter(id=>inCat.some(x=>x.ag===id)||id===st.agent);
- $('#fagent').innerHTML=`<option value="">${T('All agents','كل الوسطاء')}</option>`+ags.map(id=>`<option value="${id}">${esc(DB.agents[id].n)} (${inCat.filter(x=>x.ag===id).length})</option>`).join('');$('#fagent').value=st.agent||'';
+ $('#fagent').innerHTML=`<option value="">${T('All agents','كل وكلاء خولة')}</option>`+ags.map(id=>`<option value="${id}">${esc(DB.agents[id].n)} (${inCat.filter(x=>x.ag===id).length})</option>`).join('');$('#fagent').value=st.agent||'';
  $('#ffurn').innerHTML=[['',T('Furnished or not','مفروش أو غير مفروش')],['YES',T('Furnished','مفروش')],['PARTLY',T('Semi-furnished','شبه مفروش')],['NO',T('Unfurnished','غير مفروش')]].map(([v,l])=>`<option value="${v}">${l}</option>`).join('');$('#ffurn').value=st.furn;
  $('#fbeds').value=st.beds;$('#fsort').value=st.sort;$('#fq').placeholder=T('Search: Seef, sea view, or ref no.','ابحث: السيف، إطلالة بحرية، أو الرقم المرجعي');
  $('#farea').value=st.area;$('#ftype').value=st.type;$('#fmax').value=st.max;
