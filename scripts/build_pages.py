@@ -483,13 +483,13 @@ def build_agent(aid):
            "sameAs": [u for u in ([f"https://www.instagram.com/{a['ig']}/"] if a.get("ig") else []) + ([f"https://www.tiktok.com/@{a['tt']}"] if a.get("tt") else [])]}]
     return page(path, t(f"{a['n']}, {a.get('ti', '')} | Khawla Real Estate Bahrain", f"{a['n']}، {title_} | خولة للعقارات"),
                 t(f"{a['n']}, {a.get('ti', '')} at Khawla Real Estate Bahrain. {len(xs)} live listings. WhatsApp {first} directly.", f"{a['n']}، {title_} في خولة للعقارات. {len(xs)} عقاراً متاحاً. راسل {first} مباشرة عبر واتساب."),
-                body, h1=a["n"], ld=ld, og_img=img.split("?")[0], crumbs=[(t("Home", "الرئيسية"), "/"), (t("Our agents", "وسطاؤنا"), "/agents/"), (a["n"], path)])
+                body, h1=a["n"], ld=ld, og_img=img.split("?")[0], crumbs=[(t("Home", "الرئيسية"), "/"), (t("Our agents", "وكلاء خولة"), "/agents/"), (a["n"], path)])
 
 def build_agents_index():
     cards = "".join(f'<a class="tm big" href="{P("/agents/" + AGENT_SLUG[k] + "/")}"><img src="/{e(AG[k]["img"])}" alt="" width="96" height="96" loading="lazy"><span>{e(AG[k]["n"])}<small>{e(t(AG[k].get("ti", ""), AG[k].get("tia", "")))} · {sum(1 for x in ALL if x.ag == k)} {t("listings", "عقار")}</small></span></a>' for k in AGENT_ORDER)
-    h1 = t("Our agents", "وسطاؤنا")
-    return page("/agents/", t("Our Agents | Khawla Real Estate Bahrain", "وسطاؤنا | خولة للعقارات"), t("Meet Khawla Real Estate's RERA-licensed agents and message them directly on WhatsApp.", "تعرّف على وسطاء خولة للعقارات المرخصين وراسلهم مباشرة عبر واتساب."),
-                f'<p class="lead">{t("Pick an agent to see their homes and message them directly.", "اختر وسيطاً لرؤية عقاراته ومراسلته مباشرة.")}</p><p class="agyt"><a href="https://youtube.com/@khawlaRealEstate" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>{t("Watch our agents on YouTube", "شاهد وكلاءنا على يوتيوب")}</a></p><div class="team">{cards}</div>', h1=h1, crumbs=[(t("Home", "الرئيسية"), "/"), (h1, "/agents/")])
+    h1 = t("Our agents", "وكلاء خولة")
+    return page("/agents/", t("Our Agents | Khawla Real Estate Bahrain", "وكلاء خولة | خولة للعقارات"), t("Meet Khawla Real Estate's RERA-licensed agents and message them directly on WhatsApp.", "تعرّف على وسطاء خولة للعقارات المرخصين وراسلهم مباشرة عبر واتساب."),
+                f'<p class="lead">{t("Pick an agent to see their homes and message them directly.", "اختر وسيطاً لرؤية عقاراته ومراسلته مباشرة.")}</p><p class="agyt"><a href="https://youtube.com/@khawlaRealEstate" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>{t("Watch our agents on YouTube", "شاهد وكلاء خولة على يوتيوب")}</a></p><div class="team">{cards}</div>', h1=h1, crumbs=[(t("Home", "الرئيسية"), "/"), (h1, "/agents/")])
 
 def build_areas_index(groups):
     rows = []
