@@ -1,0 +1,18 @@
+name: PF API probe
+on:
+  push:
+    branches: [pf-probe]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/pf_probe.py
+        env:
+          PF_API_KEY: ${{ secrets.PF_API_KEY }}
+          PF_API_SECRET: ${{ secrets.PF_API_SECRET }}
+      - run: |
+          git config user.name "kr-sp bot"; git config user.email "bot@kr-sp.com"
+          git add probe/result.json && git commit -m "probe result" && git push origin HEAD:pf-probe-result --force
