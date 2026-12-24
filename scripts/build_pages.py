@@ -269,6 +269,22 @@ def mortgage(x):
             f'<p class="mout"></p><p class="mdeed">{t("Note: you can apply for a mortgage only when the property\'s title deed is available.", "ملاحظة: لا يمكن التقدّم بطلب تمويل عقاري إلا عند توفر سند ملكية العقار.")}</p><p class="small">{t("A rough guide only. Your bank sets the final rate and terms.", "تقدير تقريبي فقط، والبنك يحدد النسبة والشروط النهائية.")}</p></section>')
 
 # ---------- listing pages ----------
+def listing_title(x, furn):
+    """Unique, stable listing title: built only from the listing's own facts plus its ref,
+    so it never changes when other listings are added or removed."""
+    resi = not x.commercial
+    if AR():
+        kind = "استوديو" if x.b == "studio" else AR_TYPE.get(x.t, x.t)
+        beds = f" {x.beds_ar}" if x.b and x.b != "studio" else ""
+        fr = f" {furn[1]}" if furn[1] and resi else ""
+        size = f" {x.sz} م²" if x.sz else ""
+        return f"{kind}{beds}{fr} {x.deal_ar}، {x.ar_area}{size} · {x.price_ar} · مرجع {x.id}"
+    beds = f"{x.beds_en} " if x.b and x.b != "studio" else ""
+    fr = f"{furn[0]} " if furn[0] and resi else ""
+    size = f" {x.sz} m²" if x.sz else ""
+    price = x.price_en.replace(" / month", "/mo").replace(" / year", "/yr")
+    return f"{beds}{fr}{x.type_en} {x.deal_en}, {x.ln}{size} · {price} · Ref {x.id}"
+
 def build_listing(x):
     a = AG.get(x.ag, {})
     furn = FURN.get(x.f, ("", ""))
@@ -313,10 +329,10 @@ def build_listing(x):
     dp = deal_path(x)
     crumbs = [(t("Home", "الرئيسية"), "/"), (deal_name(x), dp), (area_t(x.ln), f"{dp}{slug(x.ln)}/"), (H1(x), x.url)]
     if AR():
-        title = f"{x.h1_ar.replace('، البحرين', '')} {x.price_ar} | خولة للعقارات"
+        title = listing_title(x, furn)
         desc = f"{x.h1_ar}: {x.price_ar}{'، ' + furn[1] if furn[1] else ''}{'، ' + str(x.sz) + ' م²' if x.sz else ''}. تواصل مع الوسيط مباشرة عبر واتساب. رقم {x.id}."
     else:
-        title = f"{x.h1.replace(', Bahrain', '')} {x.price_en.replace(' / month', '/mo')} | Khawla"
+        title = listing_title(x, furn)
         desc = f"{x.h1}: {x.price_en}{', ' + furn[0].lower() if furn[0] else ''}{', ' + str(x.sz) + ' m²' if x.sz else ''}. {x.ti[:80]}. WhatsApp the agent directly. Ref {x.id}."
     body = f"""<p class="ar h1ar" lang="{"en" if AR() else "ar"}" dir="{"ltr" if AR() else "rtl"}">{e(H1o(x))}</p><p class="pr big">{e(PRICE(x))}</p>
 {'<p class="feat-note">★ ' + t("Featured property", "عقار مميز") + '</p>' if x.id in FEAT else ''}
