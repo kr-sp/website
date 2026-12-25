@@ -7,7 +7,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const both=(e,a)=>`<span lang="en">${e}</span><span lang="ar">${a}</span>`;
 const T=(e,a)=>document.documentElement.lang==='ar'?a:e;
 const fmt=n=>Number(n||0).toLocaleString('en-US');
-const CAT={1:['Buy','للبيع'],2:['Rent','للإيجار'],3:['Commercial rent','تجاري للإيجار'],4:['Commercial sale','تجاري للبيع']};
+const CAT={1:['Buy','للبيع'],2:['Rent','للإيجار'],3:['Commercial sale','تجاري للبيع'],4:['Commercial rent','تجاري للإيجار']};
 const AREA_AR={"Al Juffair": "الجفير", "Seef": "السيف", "The Lagoon": "اللاجون", "Bahrain Bay": "خليج البحرين", "Amwaj Avenue": "أمواج أفينيو", "Reef Island": "جزيرة الريف", "Hidd": "الحد", "Marassi Al Bahrain": "مراسي البحرين", "Amwaj Marina": "مارينا أمواج", "Adliya": "العدلية", "Water Garden City": "ووتر جاردن سيتي", "Sanabis": "السنابس", "Busaiteen": "البسيتين", "Breeze of Dilmunia": "بريز ديلمونيا", "Essence of Dilmunia": "إسنس ديلمونيا", "Mahooz": "الماحوز", "Manama Sea Front": "واجهة المنامة البحرية", "Al Naseem": "النسيم", "Arad": "عراد", "Canal View": "كانال فيو", "Amwaj Islands": "جزر أمواج", "Marassi Residences": "مراسي ريزيدنسز", "Karbabad": "كرباباد", "Muharraq": "المحرق", "Riffa Al Sharqi": "الرفاع الشرقي", "The Treasure": "ذا تريجر", "Amwaj Homes": "أمواج هومز", "Al Marsa Floating City": "المرسى المدينة العائمة", "Amwaj Beachfront": "واجهة أمواج البحرية", "Diyar Al Muharraq": "ديار المحرق", "Dilmunia Island": "جزيرة ديلمونيا", "Manama": "المنامة", "Riffa": "الرفاع", "Capital Governorate": "محافظة العاصمة", "Muharraq Governorate": "محافظة المحرق", "Southern Governorate": "المحافظة الجنوبية", "Northern Governorate": "المحافظة الشمالية"};
 const AA=k=>T(k,AREA_AR[k]||k);const AB=k=>both(esc(k),esc(AREA_AR[k]||k));const LFB=s=>both(esc(s),esc((s||'').split(',').map(p=>AREA_AR[p.trim()]||p.trim()).join('، ')));
 const arTitle=x=>{const st=x.b==='studio';const t=st?'استوديو':(TYPE_AR[x.t]||x.t);const bd=x.b&&!st?(x.b==='1'?' غرفة نوم واحدة':' '+x.b+' غرف نوم'):'';return t+bd+' '+(isRent(x)?'للإيجار':'للبيع')+' في '+(AREA_AR[x.ln]||x.ln)};
@@ -44,7 +44,7 @@ function hyd(el){const k=el.dataset.pk;el.removeAttribute('data-pk');if(!PK)retu
 const hydAll=r=>(r||document).querySelectorAll('img[data-pk]').forEach(hyd);
 new MutationObserver(()=>hydAll()).observe(document.documentElement,{childList:true,subtree:true});
 const PLIC={'5183':'PM202508/1158'};
-const isRent=x=>x.c==2||x.c==3;
+const isRent=x=>x.c==2||x.c==4;
 const inC=(x,c)=>c==='op'?(!isRent(x)&&isOffplan(x)):String(x.c)===c;
 const priceHTML=x=>{const p='BHD '+fmt(x.pr),pa=fmt(x.pr)+' د.ب';const per=x.per==='monthly'?['/month','شهرياً']:x.per==='yearly'?['/year','سنوياً']:['',''];return both(`${p} <small>${per[0]}</small>`,`${pa} <small>${per[1]}</small>`)};
 const bedsTxt=x=>x.b==='studio'?both('Studio','استوديو'):both(esc(x.b)+' bed',esc(x.b)+' غرف');
