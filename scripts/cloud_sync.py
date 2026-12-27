@@ -137,8 +137,28 @@ OLD_DET = json.load(open(DETF)) if os.path.exists(DETF) else {}
 URL_RE = re.compile(r"https?://\S+|www\.\S+", re.I)
 
 
-def clean(txt):
+EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+PHONE_RE = re.compile(r"(\+?973[\s-]?)?\b((?:3\d|66)\d{2})[\s-]?(\d{4})\b")
+
+
+def contacts(txt, ag):
+    """Show the listing agent's own company email and correct number on our site."""
+    a = D["agents"].get(str(ag), {})
+    em, wa = a.get("em", ""), str(a.get("wa", ""))[-8:]
+    if em:
+        txt = EMAIL_RE.sub(lambda m: m.group(0) if m.group(0).lower().endswith("@kr-sp.com") else em, txt)
+        txt = re.sub(re.escape(em) + r"\.+", em, txt)
+    if len(wa) == 8:
+        def ph(m):
+            if m.group(2) + m.group(3) in {str(v.get("wa", ""))[-8:] for v in D["agents"].values()}: return m.group(0)
+            return (m.group(1) or "") + wa[:4] + " " + wa[4:]
+        txt = PHONE_RE.sub(ph, txt)
+    return txt
+
+
+def clean(txt, ag=None):
     if not txt: return ""
+    if ag is not None: txt = contacts(str(txt), ag)
     lines = [URL_RE.sub("", ln).rstrip() for ln in str(txt).replace("\r", "").split("\n")]
     lines = [ln for ln in lines if not re.search(r"property\s*finder", ln, re.I)]
     out = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
@@ -148,7 +168,8 @@ def clean(txt):
 def details(l):
     p = l.get("price") or {}
     v3 = (l.get("media", {}).get("videos") or {}).get("view360") or ""
-    d = {"d": clean((l.get("description") or {}).get("en")), "da": clean((l.get("description") or {}).get("ar")),
+    ag = (l.get("assignedTo") or {}).get("id", "")
+    d = {"d": clean((l.get("description") or {}).get("en"), ag), "da": clean((l.get("description") or {}).get("ar"), ag),
          "ta": ((l.get("title") or {}).get("ar") or "").strip(), "pk": l.get("parkingSlots") or 0,
          "fl": l.get("floorNumber") or "", "nf": l.get("numberOfFloors") or 0, "dev": l.get("developer") or "",
          "ps": l.get("projectStatus") or "", "av": (l.get("availableFrom") or "")[:10], "age": l.get("age") or 0,
