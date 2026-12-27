@@ -53,7 +53,7 @@ const toObj=r=>({id:r[0],c:r[1],t:r[2],pr:r[3],per:r[4],ti:r[5],ln:r[6],lf:r[7],
 /* Listings and featured ads that the agents publish from team.kr-sp.com. If it can't be reached, the page works as before. */
 const TEAM=location.hostname==='localhost'&&window.TEAM_URL||'https://team.kr-sp.com',PH={};
 const teamFeed=fetch(TEAM+'/pub/site.json').then(r=>r.ok?r.json():null).catch(()=>null);
-const okPic=u=>typeof u==='string'&&(u.startsWith(SITE+'photos/')||u.startsWith(TEAM+'/pub/photo/'));
+const okPic=u=>{if(typeof u!=='string')return false;const m=/^pk:([\w-]+):(\d+)$/.exec(u);return m?!!(PK&&PK[m[1]]&&PK[m[1]].g[+m[2]]):u.startsWith(SITE+'photos/')||u.startsWith(TEAM+'/pub/photo/')};
 function addTeam(t){
  const hide=new Set((t.hide||[]).map(String)),own=(t.show||[]).map(o=>{const id=String(o.id).replace(/^pf-/,''),ph=(o.photos||[]).filter(okPic);PH[id]=ph;
   return{id,c:+o.cat,t:o.type||'',pr:+o.price||0,per:+o.cat===2||+o.cat===3?'monthly':'sell',ti:o.title||'',tia:o.titleAr||'',ln:o.area||'',lf:o.area||'',b:String(o.beds||''),ba:String(o.baths||''),sz:o.size||'',f:o.furn||'',u:o.bills?'inclusive':'',nimg:ph.length,ic:ph.length,ag:String(o.ag),v:((o.video||'').match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)||[])[1]||'',dt:String(o.at||'').slice(0,10),am:o.am||[],de:o.desc||'',dea:o.descAr||'',op:!!o.offplan}});
@@ -64,7 +64,7 @@ function addTeam(t){
 const nPics=x=>PH[x.id]?PH[x.id].length:(PK&&PK[x.id]&&PK[x.id].g.length)||x.nimg;
 let PK=null;const PKF={},PKU={};
 const pack=n=>PKF[n]||(PKF[n]=new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='pk/'+n+'.jpg'}));
-function hyd(el){const k=el.dataset.pk;el.removeAttribute('data-pk');const [t,id,i]=k.split(':');if(PH[id]){const u=PH[id][t==='t'?0:+i];if(u)el.src=u;else el.style.visibility='hidden';return}if(!PK)return;const e=PK[id];if(!e)return el.remove();const ref=t==='t'?e.t:e.g[+i];if(!ref)return el.remove();
+function hyd(el){const k=el.dataset.pk;el.removeAttribute('data-pk');let [t,id,i]=k.split(':');if(PH[id]){const u=PH[id][t==='t'?0:+i];if(u&&u.startsWith('pk:')){[,id,i]=u.split(':');t='g'}else{if(u)el.src=u;else el.style.visibility='hidden';return}}if(!PK)return;const e=PK[id];if(!e)return el.remove();const ref=t==='t'?e.t:e.g[+i];if(!ref)return el.remove();
  if(PKU[k]){el.src=PKU[k];return}
  pack(ref[0]).then(im=>{const c=document.createElement('canvas');c.width=ref[3];c.height=ref[4];c.getContext('2d').drawImage(im,ref[1],ref[2],ref[3],ref[4],0,0,ref[3],ref[4]);
   c.toBlob(bl=>{PKU[k]=URL.createObjectURL(bl);el.src=PKU[k]},'image/jpeg',0.9)}).catch(()=>{el.style.visibility='hidden'})}
@@ -244,7 +244,36 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cs]');if(!
  const rtl=document.documentElement.dir==='rtl';const i=((+(w.dataset.i||0))+(+b.dataset.cs)*(rtl?-1:1)+n)%n;w.dataset.i=i;
  const im=w.querySelector('.pimg img');im.dataset.pk=i?`g:${id}:${i}`:`t:${id}`;hyd(im);
  w.querySelectorAll('.cdots i').forEach((d,k)=>d.classList.toggle('on',k===i))},true);
-document.querySelectorAll('[data-fgo]').forEach(b=>b.addEventListener('click',()=>{const l=$('#pfeatlist'),c=l.firstElementChild;if(c)l.scrollBy({left:(c.offsetWidth+18)*b.dataset.fgo*(document.documentElement.dir==='rtl'?-1:1),behavior:'smooth'})}));
+/* Featured row. Left and right are the real left and right in both languages, and the row has no end.
+   Every minute the next agent's ad comes first, by the clock, so every agent gets the same time at the front. */
+const fl=$('#pfeatlist'),calm=matchMedia('(prefers-reduced-motion:reduce)');let fTouch=0,fSlot=0;
+const fStep=()=>fl.children.length>1?Math.abs(fl.children[1].offsetLeft-fl.children[0].offsetLeft):0;
+function featOrder(){fSlot=Math.floor(Date.now()/6e4);const by={};FEAT.map(id=>ALL.find(x=>String(x.id)===id)).filter(Boolean).forEach(x=>(by[x.ag]=by[x.ag]||[]).push(x));
+ const g=Object.keys(by).sort(),n=g.length;if(!n)return[];const t=fSlot%n,round=Math.floor(fSlot/n),out=[];
+ for(let k=0;k<Math.max(...g.map(a=>by[a].length));k++)for(let i=0;i<n;i++){const l=by[g[(t+i)%n]];if(k<l.length)out.push(l[(k+round)%l.length])}
+ return out}
+function featFits(){$('#pfeat').classList.toggle('all',fl.scrollWidth<=fl.clientWidth+4)}
+function featGo(d){const w=fStep();if(!w||fl.scrollWidth<=fl.clientWidth+4)return;fTouch=Date.now();
+ const max=fl.scrollWidth-fl.clientWidth,quick=x=>{fl.style.scrollSnapType='none';fl.scrollTo({left:x,behavior:'instant'})};
+ if(d>0&&fl.scrollLeft>max-w*.6){const x=fl.scrollLeft;fl.append(fl.firstElementChild);quick(x-w)}
+ else if(d<0&&fl.scrollLeft<w*.6){const x=fl.scrollLeft;fl.prepend(fl.lastElementChild);quick(x+w)}
+ const to=(Math.round(fl.scrollLeft/w)+d)*w;fl.scrollTo({left:to,behavior:calm.matches?'instant':'smooth'});clearTimeout(featGo.t);featGo.t=setTimeout(()=>{fl.style.scrollSnapType=''},700)}
+function featMix(){if(Math.floor(Date.now()/6e4)===fSlot||document.hidden||dlg.open||$('#pfeat').hidden||fl.matches(':hover')||fl.contains(document.activeElement)||Date.now()-fTouch<2e4)return;
+ const ids=featOrder().map(x=>x.id),el=Object.fromEntries([...fl.children].map(c=>[c.dataset.id,c]));if(ids.length<2||ids.some(i=>!el[i]))return;
+ const was=new Map(ids.map(i=>[i,el[i].getBoundingClientRect().left]));ids.forEach(i=>fl.append(el[i]));fl.scrollTo({left:0,behavior:'instant'});
+ if(!calm.matches)ids.forEach(i=>{const dx=was.get(i)-el[i].getBoundingClientRect().left;if(dx)el[i].animate([{transform:`translateX(${dx}px)`},{transform:'none'}],{duration:800,easing:'cubic-bezier(.3,.7,.2,1)'})})}
+setInterval(featMix,2000);['touchstart','wheel','pointerdown'].forEach(n=>fl.addEventListener(n,()=>{fTouch=Date.now()},{passive:true}));addEventListener('resize',featFits);
+document.querySelectorAll('[data-fgo]').forEach(b=>b.addEventListener('click',()=>featGo(+b.dataset.fgo)));
+/* with the mouse on a photo, the picture itself comes out larger, like the work pictures on the Designat page */
+let zEl=null,zT=0;const zOff=()=>{clearTimeout(zT);zT=0;if(zEl){const e=zEl;zEl=null;e.classList.remove('on');setTimeout(()=>e.remove(),260)}};
+function zOn(w){const a=w.querySelector('.pimg'),im=a.querySelector('img'),r=a.getBoundingClientRect(),W=Math.min(r.width*1.85,640,innerWidth-24),H=W*433/640,id=w.closest('.pcard').dataset.id;zOff();
+ const e=document.createElement('div');e.className='pzoom';e.setAttribute('aria-hidden','true');const x=Math.max(12,Math.min(innerWidth-W-12,r.left+r.width/2-W/2)),y=Math.max(12,Math.min(innerHeight-H-12,r.top+r.height/2-H/2));
+ e.style.cssText=`left:${x}px;top:${y}px;width:${W}px;height:${H}px;--s:${r.width/W}`;e.innerHTML=`<img src="${im.src}" alt=""><img data-pk="g:${esc(id)}:${+w.dataset.i||0}" alt="">`;e.w=w;document.body.append(e);e.offsetWidth;e.classList.add('on');zEl=e}
+if(matchMedia('(hover:hover)').matches){fl.addEventListener('mousemove',e=>{const w=e.target.closest('.pimgw');if(!w||e.target.closest('button'))return zOff();if(zEl&&zEl.w===w||zT)return;zT=setTimeout(()=>{zT=0;zOn(w)},140)});
+ fl.addEventListener('mouseleave',zOff);['scroll','wheel'].forEach(n=>addEventListener(n,zOff,{passive:true,capture:true}));fl.addEventListener('mousedown',zOff)}
+/* a press makes the card grow for a moment, then the full ad opens with all its photos */
+fl.addEventListener('click',e=>{const c=e.target.closest('.pcard');if(!c||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('button,.pacts'))return;e.preventDefault();
+ c.classList.add('pop');setTimeout(()=>{c.classList.remove('pop');const h='#p-'+c.dataset.id;if(location.hash===h)route();else location.hash=h},calm.matches?0:240)});
 $('#fagent').addEventListener('change',e=>{st.agent=e.target.value;apply()});
 [['#farea','area'],['#ftype','type'],['#fbeds','beds'],['#fmax','max'],['#ffurn','furn'],['#fsort','sort']].forEach(([s,k])=>$(s).addEventListener('change',e=>{st[k]=e.target.value;apply()}));
 let qt;$('#fq').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=e.target.value;apply()},180)});
@@ -265,7 +294,7 @@ addEventListener('hashchange',route);
 Promise.all([fetch('data/listings.json').then(r=>r.json()),fetch('data/packs.json').then(r=>r.json()).catch(()=>({})),fetch('data/featured.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>({ids:[]})),fetch('data/urls.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('data/offplan.json').then(r=>r.ok?r.json():[]).catch(()=>[])]).then(async([d,pk,fe,ur,op])=>{URLS=ur||{};
  PK=pk;DB=d;FEAT=(fe.ids||[]).map(String);ALL=d.rows.map(toObj);const OP=new Set((op||[]).map(String));ALL.forEach(x=>{if(OP.has(String(x.id)))x.op=true});
  $('#pupd').innerHTML=both('Listings updated '+esc(d.updated),'آخر تحديث للعقارات '+esc(d.updated));
- const draw=()=>{const fx=FEAT.map(id=>ALL.find(x=>String(x.id)===id)).filter(Boolean);$('#pfeat').hidden=!fx.length;$('#pfeatlist').innerHTML=fx.map(card).join('');agentsBar();fillSelects();apply()};
+ const draw=()=>{const fx=featOrder();$('#pfeat').hidden=!fx.length;$('#pfeatlist').innerHTML=fx.map(card).join('');featFits();agentsBar();fillSelects();apply()};
  const first=await Promise.race([teamFeed,new Promise(r=>setTimeout(r,1500,'late'))]);
  if(first&&first!=='late')addTeam(first);draw();route();
  if(first==='late'){const t=await teamFeed;if(t){addTeam(t);draw();if(!dlg.open)route()}}
