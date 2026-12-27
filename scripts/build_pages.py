@@ -116,6 +116,24 @@ class L:  # one listing
 ALL = [L(r) for r in D["rows"]]
 BYID = {x.id: x for x in ALL}
 
+# Listings that left Property Finder in the last 30 days (scripts/cloud_sync.py keeps them in
+# data/closed.json): their page stays, marked Rented or Sold, with similar homes and the agent.
+# They are left out of hubs, area pages, counts, the sitemap and the home page.
+CLOSED = {}
+for _i, _c in (json.load(open("data/closed.json")) if os.path.exists("data/closed.json") else {}).items():
+    if _i in BYID: continue
+    if _c.get("pk"): PK[_i] = _c["pk"]
+    if _c.get("det"): DET[_i] = _c["det"]
+    _x = L(_c["row"]); _x.gone = _c["gone"]; CLOSED[_i] = _x
+# Often the same home is re-posted on Property Finder under a new reference. Then the old page
+# is not Rented/Sold: it sends visitors (and Google) to the new listing instead.
+_spec = lambda x: (x.ln, x.t, x.pr, x.per, x.b, x.sz)
+_live = {}
+for _x in ALL: _live.setdefault(_spec(_x), _x)
+MOVED = {i: _live[_spec(x)] for i, x in CLOSED.items() if _spec(x) in _live}
+CLOSED_ALL = dict(CLOSED)
+for _i in MOVED: CLOSED.pop(_i)
+
 # ---------- photos ----------
 def build_photos():
     os.makedirs("photos", exist_ok=True)
@@ -124,7 +142,7 @@ def build_photos():
     def sheet(n):
         if n not in sheets: sheets[n] = Image.open(f"pk/{n}.jpg").convert("RGB")
         return sheets[n]
-    for x in ALL:
+    for x in ALL + list(CLOSED.values()):
         p = PK.get(x.id, {})
         cells = p.get("g") or ([p["t"]] if p.get("t") else [])
         for k, cell in enumerate(cells[:5]):
@@ -193,7 +211,7 @@ def page(path, title, desc, body, *, h1=None, ld=None, og_img="/img/bahrain_bay.
 <meta property="og:image" content="{SITE}{og_img}"><meta property="og:url" content="{canon}"><meta property="og:locale" content="{"ar_BH" if AR() else "en_BH"}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/logo.png"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Montserrat:wght@400;500;600&family=Amiri:wght@400;700&display=swap">
-<link rel="stylesheet" href="{CSS}?v=20261227k"><script src="/assets/pages.js?v=20261220y" defer></script><script src="/assets/track.js" defer></script>{lds}</head>
+<link rel="stylesheet" href="{CSS}?v=20261227m"><script src="/assets/pages.js?v=20261220y" defer></script><script src="/assets/track.js" defer></script>{lds}</head>
 <body><header class="top"><div class="hw"><span class="logos"><a href="/#listings" title="Khawla Real Estate"><img class="lk" src="/img/logo.png" alt="Khawla Real Estate" height="50"></a><a href="/#sahala" title="Sahala Properties – Property Management"><img class="ls" src="/img/sahala_logo.jpg" alt="Sahala Properties" height="56"></a></span><nav aria-label="Main"><a class="home" href="{"/?lang=ar" if AR() else "/"}" title="{t("Home","الرئيسية")}" aria-label="{t("Home","الرئيسية")}"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M3 11 12 3l9 8M6 9.5V20h12V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="/#listings"{on("l")}>{t("Listings", "العقارات")}</a><a href="/#agents"{on("a")}>{t("Agents", "الوسطاء")}</a><a href="/#sahala">{t("Property Management", "إدارة العقارات")}</a><a href="/#interior">{t("Interior Design", "التصميم الداخلي")}</a><a href="{P('/market/')}"{on("m")}>{t("Market Report", "تقرير السوق")}</a><a href="/#about">{t("About Us", "من نحن")}</a><a href="/#contact">{t("Contact", "تواصل معنا")}</a></nav>{sw}</div></header>
 <main class="wrap">{bc}{f'<h1>{e(h1)}</h1>' if h1 else ''}{body}{first_look()}</main>
 <footer class="foot"><div class="wrap"><div class="fgrid"><div class="fco"><div class="fh"><img src="/img/logo.png" alt="" width="56" height="40"><div><b>{t("Khawla Real Estate", "خولة للعقارات")}</b><small>{t("Leasing and sales brokerage since 1991", "وساطة عقارية للتأجير والبيع منذ 1991")}</small></div></div><p class="lic">{t("CR No.", "سجل تجاري رقم")} <span dir="ltr">25342-1</span> · {t("RERA Licence", "ترخيص RERA")} <span dir="ltr">B201804/0115</span></p><p class="soc"><a href="https://www.instagram.com/khawlarealestate/" aria-label="Instagram"><svg viewBox="0 0 24 24" class="ln"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@khawla.real.estate" aria-label="TikTok"><svg viewBox="0 0 24 24" class="ff"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .8.1V9.2a6.3 6.3 0 1 0 5.4 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8a4.7 4.7 0 0 1-4.7-4.8z"/></svg></a><a href="https://youtube.com/@khawlaRealEstate" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" class="ff"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a href="mailto:info@kr-sp.com" aria-label="Email"><svg viewBox="0 0 24 24" class="ln"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></p></div><div class="fco"><div class="fh"><img src="/img/sahala_logo.jpg" alt="" width="40" height="40"><div><b>{t("Sahala Properties and Trading", "سهالة للعقارات والتجارة")}</b><small>{t("Property management for owners", "إدارة العقارات للملاك")}</small></div></div><p class="lic">{t("CR No.", "سجل تجاري رقم")} <span dir="ltr">140450-1</span> · {t("RERA Licence", "ترخيص RERA")} <span dir="ltr">PM202508/1158</span></p><p class="soc"><a href="https://www.instagram.com/sahala.properties/" aria-label="Instagram"><svg viewBox="0 0 24 24" class="ln"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor"/></svg></a><a href="mailto:info@kr-sp.com" aria-label="Email"><svg viewBox="0 0 24 24" class="ln"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a><a href="https://share.google/VI4ZS7LJcAa7OVO7i" target="_blank" rel="noopener" aria-label="Map"><svg viewBox="0 0 24 24" class="ln"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></a></p></div></div><nav class="fnav"><a href="{P('/market/')}">{t("Market report", "تقرير السوق")}</a><a href="{P('/rent/')}">{t("Flats for rent", "شقق للإيجار")}</a><a href="{P('/buy/')}">{t("Property for sale", "عقارات للبيع")}</a><a href="{P('/commercial/')}">{t("Commercial", "تجاري")}</a><a href="{P('/areas/')}">{t("Area guides", "أدلة المناطق")}</a><a href="{P('/sell/')}">{t("Sell or rent out your property", "بيع أو تأجير عقارك")}</a><a href="{P('/faq/')}">{t("FAQ", "أسئلة شائعة")}</a></nav><div class="fbtn"><a class="fwa" href="https://wa.me/{WA}" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" class="ff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a><a class="fb" href="tel:+97336634994"><svg viewBox="0 0 24 24" class="ln"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>{t("Mobile", "الجوال")} <span dir="ltr">+973 3663 4994</span></span></a><a class="fb" href="tel:+97313300603"><svg viewBox="0 0 24 24" class="ln"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>{t("Office", "المكتب")} <span dir="ltr">+973 1330 0603</span></span></a></div><p class="fcopy">© 2026 {t("Khawla Real Estate · Sahala Properties and Trading", "خولة للعقارات · سهالة للعقارات والتجارة")} · {t("Listings updated", "آخر تحديث للعقارات")} <span dir="ltr">{e(UPDATED)}</span></p></div></footer></body></html>"""
@@ -235,7 +253,7 @@ def grid(xs): return '<div class="grid">' + "".join(card(x) for x in xs) + "</di
 def offer_ld(x):
     o = {"@context": "https://schema.org", "@type": "RealEstateListing", "name": H1(x), "url": SITE + P(x.url), "inLanguage": LANG,
          "datePosted": x.dt, "image": [SITE + x.photo(k) for k in range(x.nphotos)],
-         "offers": {"@type": "Offer", "price": x.pr, "priceCurrency": "BHD", "availability": "https://schema.org/InStock",
+         "offers": {"@type": "Offer", "price": x.pr, "priceCurrency": "BHD", "availability": "https://schema.org/SoldOut" if x.id in CLOSED else "https://schema.org/InStock",
                     "businessFunction": "http://purl.org/goodrelations/v1#LeaseOut" if x.rent else "http://purl.org/goodrelations/v1#Sell",
                     "seller": {"@type": "RealEstateAgent", "name": "Khawla Real Estate", "url": SITE + "/"}},
          "about": {"@type": "Apartment" if x.t in ("Apartment", "Duplex") else "SingleFamilyResidence" if x.t == "Villa" else "Place",
@@ -316,8 +334,11 @@ def desc_html(x):
         out += f'<p><a class="btn o" href="{e(d["v3"])}" target="_blank" rel="noopener">{t("360° virtual tour", "جولة افتراضية 360°")}</a></p>'
     return out
 
+def shut_word(x): return t("Rented", "تم التأجير") if x.rent else t("Sold", "تم البيع")
+
 def build_listing(x):
     a = AG.get(x.ag, {})
+    shut = x.id in CLOSED
     furn = FURN.get(x.f, ("", ""))
     if AR():
         facts = [("السعر", x.price_ar), ("النوع", AR_TYPE.get(x.t, x.t)), ("غرف النوم", "استوديو" if x.b == "studio" else x.b), ("الحمامات", x.ba),
@@ -334,7 +355,7 @@ def build_listing(x):
     vframe = (f'<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/{e(x.v)}?rel=0&amp;modestbranding=1&amp;playsinline=1" title="{t("Video tour", "جولة فيديو")}" loading="lazy" '
               'allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>') if x.v else ""
     golden = ""
-    if not x.rent and x.pr >= GOLDEN:
+    if not x.rent and not shut and x.pr >= GOLDEN:
         golden = '<p class="note">' + t(f"At BHD {money(x.pr)} this property is above the BD 130,000 property threshold for Bahrain Golden Residency (other conditions apply).",
                                         f"السعر {money(x.pr)} د.ب أعلى من حد 130,000 دينار للإقامة الذهبية في البحرين (تطبق شروط أخرى).") + "</p>"
     beds = x.beds_en.lower() + " " if x.b and x.b != "studio" else ""
@@ -345,10 +366,24 @@ def build_listing(x):
     intro_ar = (f"{x.h1_ar}، {furn[1] + '، ' if furn[1] else ''}بسعر {x.price_ar}{' شامل الفواتير' if x.u == 'inclusive' else ''}. "
                 f"{('عدد الحمامات ' + str(x.ba) + '. ') if x.ba else ''}{('المساحة ' + str(x.sz) + ' متر مربع. ') if x.sz else ''}يعرضها {a.get('n', 'خولة للعقارات')} من خولة للعقارات، وسيط عقاري مرخص من مؤسسة التنظيم العقاري في البحرين.")
     amen = (f"<h2>{t('Amenities', 'المرافق')}</h2><ul class='am'>" + "".join(f"<li>{e(amen_t(m))}</li>" for m in x.am) + "</ul>") if x.am else ""
-    similar = [y for y in ALL if y.id != x.id and y.ln == x.ln and y.rent == x.rent][:6]
+    if shut:
+        intro_en = (f"This {beds}{x.type_en.lower()} in {x.ln}{', ' + x.district if x.district else ''}, Bahrain, was listed at {x.price_en} "
+                    f"and has been {'rented' if x.rent else 'sold'}. {a.get('n', 'Khawla Real Estate')} of Khawla Real Estate can show you similar homes that are available now.")
+        intro_ar = f"{x.h1_ar} بسعر {x.price_ar}، {'وقد تم تأجيره' if x.rent else 'وقد تم بيعه'}. يمكن لـ{a.get('n', 'خولة للعقارات')} من خولة للعقارات أن يعرض عليك عقارات مشابهة متاحة الآن."
+    similar = [y for y in ALL if y.id != x.id and y.ln == x.ln and y.rent == x.rent and (not shut or (y.b == x.b and y.commercial == x.commercial))][:6]
+    if shut and len(similar) < 3: similar += [y for y in ALL if y.id != x.id and y.ln == x.ln and y.rent == x.rent and y not in similar][:6 - len(similar)]
     if len(similar) < 3: similar += [y for y in ALL if y.id != x.id and y.rent == x.rent and y.b == x.b and y not in similar][:6 - len(similar)]
     first = a.get('n', '').split(' ')[0]
-    agent = f"""<aside class="agent"><img src="/{e(a.get('img', 'img/logo.png'))}" alt="{e(a.get('n', ''))}" width="72" height="72">
+    if shut:
+        msg = t(f"Hello, I saw {x.h1} (Ref {x.id}) on your website. It is {'rented' if x.rent else 'sold'}; do you have something similar?\nMy name: ",
+                f"مرحباً، رأيت {x.h1_ar} (رقم {x.id}) على موقعكم، {'وقد تم تأجيره' if x.rent else 'وقد تم بيعه'}. هل لديكم عقار مشابه؟\nاسمي: ")
+        wa = f"https://wa.me/{a.get('wa') or WA}?text={quote(msg)}"
+        agent = f"""<aside class="agent"><img src="/{e(a.get('img', 'img/logo.png'))}" alt="{e(a.get('n', ''))}" width="72" height="72">
+<div><b>{e(a.get('n', 'Khawla Real Estate'))}</b><br>{('<small class="ati">' + e(t(a['ti'], a.get('tia', a['ti']))) + '</small><br>') if a.get('ti') else ''}<small>{t("Khawla Real Estate", "خولة للعقارات")} · RERA {e(a.get('lic', 'B201804/0115'))}</small></div>
+<a class="btn wa" href="{wa}" rel="noopener">{t("Ask " + first + " for similar homes", "اسأل " + first + " عن عقار مشابه")}</a>{f'<a class="elink" href="mailto:{a["em"]}">✉ {e(a["em"])}</a>' if a.get("em") else ""}</aside>
+<div class="sticky-wa"><a class="btn wa" href="{wa}" rel="noopener">{t("Ask " + first + " for similar homes", "اسأل " + first + " عن عقار مشابه")}</a></div>"""
+    else:
+        agent = f"""<aside class="agent"><img src="/{e(a.get('img', 'img/logo.png'))}" alt="{e(a.get('n', ''))}" width="72" height="72">
 <div><b>{e(a.get('n', 'Khawla Real Estate'))}</b><br>{('<small class="ati">' + e(t(a['ti'], a.get('tia', a['ti']))) + '</small><br>') if a.get('ti') else ''}<small>{t("Khawla Real Estate", "خولة للعقارات")} · RERA {e(a.get('lic', 'B201804/0115'))}</small></div>
 <a class="btn wa" href="{wa_link(x)}" rel="noopener">{t("WhatsApp " + first, "واتساب " + first)}</a>{f'<a class="elink" href="mailto:{a["em"]}?subject={quote("Enquiry: " + x.h1 + " (Ref " + x.id + ")")}&amp;body={quote(enq_msg(x))}">✉ {e(a["em"])}</a>' if a.get("em") else ""}
 <a class="btn o" href="/#p-{x.id}">{t("All photos &amp; book a viewing", "كل الصور وحجز معاينة")}</a>
@@ -360,19 +395,32 @@ def build_listing(x):
     dp = deal_path(x)
     crumbs = [(t("Home", "الرئيسية"), "/"), (deal_name(x), dp), (area_t(x.ln), f"{dp}{slug(x.ln)}/"), (H1(x), x.url)]
     if AR():
-        title = listing_title(x, furn)
+        title = (shut_word(x) + ": " if shut else "") + listing_title(x, furn)
         desc = f"{x.h1_ar}: {x.price_ar}{'، ' + furn[1] if furn[1] else ''}{'، ' + str(x.sz) + ' م²' if x.sz else ''}. تواصل مع الوسيط مباشرة عبر واتساب. رقم {x.id}."
     else:
-        title = listing_title(x, furn)
+        title = (shut_word(x) + ": " if shut else "") + listing_title(x, furn)
         desc = f"{x.h1}: {x.price_en}{', ' + furn[0].lower() if furn[0] else ''}{', ' + str(x.sz) + ' m²' if x.sz else ''}. {x.ti[:80]}. WhatsApp the agent directly. Ref {x.id}."
-    body = f"""<p class="ar h1ar" lang="{"en" if AR() else "ar"}" dir="{"ltr" if AR() else "rtl"}">{e(H1o(x))}</p><p class="pr big">{e(PRICE(x))}</p>
+    if shut:
+        desc = t(f"{shut_word(x)}: {x.h1}, listed at {x.price_en}. See similar homes available now with Khawla Real Estate. Ref {x.id}.",
+                 f"{shut_word(x)}: {x.h1_ar}، بسعر {x.price_ar}. شاهد عقارات مشابهة متاحة الآن لدى خولة للعقارات. رقم {x.id}.")
+    shutbox = (f'<div class="shut"><span class="tag">{shut_word(x)}</span><p>' + t(f"This home has been {'rented' if x.rent else 'sold'}. Here are similar homes available now.",
+               ("تم تأجير هذا العقار" if x.rent else "تم بيع هذا العقار") + ". إليك عقارات مشابهة متاحة الآن.") + f'</p></div>{grid(similar[:3])}<p><a href="{P(deal_path(x) + slug(x.ln) + "/")}">' + t(("See all rentals" if x.rent else "See all properties for sale") + " in " + x.ln, ("كل العقارات للإيجار" if x.rent else "كل العقارات للبيع") + " في " + x.ar_area) + ' →</a></p>') if shut else ""
+    body = f"""{shutbox}<p class="ar h1ar" lang="{"en" if AR() else "ar"}" dir="{"ltr" if AR() else "rtl"}">{e(H1o(x))}</p><p class="pr big">{e(PRICE(x))}</p>
 {'<p class="feat-note">★ ' + t("Featured property", "عقار مميز") + '</p>' if x.id in FEAT else ''}
-<div class="gal sl big">{photos}</div>{vframe}
+<div class="gal sl big{" off" if shut else ""}">{photos}{f'<span class="offtag">{shut_word(x)}</span>' if shut else ""}</div>{vframe}
 <div class="two"><div><p class="refno">{t("Ref", "الرقم المرجعي")} <b dir="ltr">{x.id}</b> · <span dir="ltr">{PRICE(x)}</span></p><p class="lead" dir="auto">{e(x.det.get("ta") if AR() and x.det.get("ta") else x.ti)}</p><p>{e(intro_ar if AR() else intro_en)}</p>{golden}{desc_html(x)}
-<table class="facts">{rows}</table>{amen}{mortgage(x)}{area_map(x)}</div>{agent}</div>
-<h2>{t("Similar properties", "عقارات مشابهة")}</h2>{grid(similar)}
+<table class="facts">{rows}</table>{amen}{"" if shut else mortgage(x)}{area_map(x)}</div>{agent}</div>
+{"" if shut else '<h2>' + t("Similar properties", "عقارات مشابهة") + '</h2>' + grid(similar)}
 <p><a href="{P(dp + slug(x.ln) + '/')}">{t(("See all rentals" if x.rent else "See all properties for sale") + " in " + x.ln, ("كل العقارات للإيجار" if x.rent else "كل العقارات للبيع") + " في " + x.ar_area)} →</a></p>"""
     return page(x.url, title, desc, body, h1=H1(x), ld=[offer_ld(x)], og_img=x.photo(0) if x.nphotos else "/img/bahrain_bay.jpg", crumbs=crumbs)
+
+def build_moved(x, y):
+    """Old address of a re-posted listing: point it at the live one."""
+    to = SITE + P(y.url)
+    out = P(x.url).strip("/"); os.makedirs(out, exist_ok=True)
+    open(os.path.join(out, "index.html"), "w").write(f"""<!doctype html><html lang="{LANG}"><head><meta charset="utf-8"><title>{e(H1(y))}</title>
+<link rel="canonical" href="{to}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={to}"></head>
+<body><p><a href="{to}">{e(H1(y))}</a></p><script>location.replace({json.dumps(P(y.url))}+location.hash)</script></body></html>""")
 
 # ---------- area & hub pages ----------
 def avg_table(xs):
@@ -676,6 +724,9 @@ def main():
     for LANG in ("en", "ar"):
         for x in ALL:
             urls.append((build_listing(x), "0.6"))
+        for x in CLOSED.values():
+            build_listing(x)  # kept for a month, not in the sitemap
+        for i, y in MOVED.items(): build_moved(CLOSED_ALL[i], y)
         for deal, g in groups.items():
             if not g: continue
             xs = [x for x in ALL if ("commercial" if x.commercial else ("rent" if x.rent else "buy")) == deal]
@@ -696,7 +747,7 @@ def main():
     build_sitemap(urls)
     json.dump({x.id: x.url for x in ALL}, open("data/urls.json", "w"), separators=(",", ":"))
     build_llms(groups)
-    print(f"{len(ALL)} listings, {len(urls)} pages, {len(os.listdir('photos'))} photos")
+    print(f"{len(ALL)} listings, {len(CLOSED)} rented/sold kept, {len(MOVED)} re-posted redirects, {len(urls)} pages, {len(os.listdir('photos'))} photos")
 
 if __name__ == "__main__":
     main()
