@@ -244,25 +244,31 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cs]');if(!
  const rtl=document.documentElement.dir==='rtl';const i=((+(w.dataset.i||0))+(+b.dataset.cs)*(rtl?-1:1)+n)%n;w.dataset.i=i;
  const im=w.querySelector('.pimg img');im.dataset.pk=i?`g:${id}:${i}`:`t:${id}`;hyd(im);
  w.querySelectorAll('.cdots i').forEach((d,k)=>d.classList.toggle('on',k===i))},true);
-/* Featured row. Left and right are the real left and right in both languages, and the row has no end.
-   Every minute the next agent's ad comes first, by the clock, so every agent gets the same time at the front. */
-const fl=$('#pfeatlist'),calm=matchMedia('(prefers-reduced-motion:reduce)');let fTouch=0,fSlot=0;
-const fStep=()=>fl.children.length>1?Math.abs(fl.children[1].offsetLeft-fl.children[0].offsetLeft):0;
+/* Featured row: it rolls slowly by itself, like a train without an end, so every agent's ads pass by in turn.
+   It waits while someone points at it, touches it or reads an ad. Left and right are the real left and right in both languages.
+   The ad in front when the page opens changes every minute, by the clock. */
+const fl=$('#pfeatlist'),calm=matchMedia('(prefers-reduced-motion:reduce)'),SPEED=30;let fSlot=0,fHtml='',fN=0,fSet=0,fW=0,fPos=null,fLast=0,fHold=0,fMouse=false,fDown=false,fSeen=true,fTo=null;
+const fStep=()=>fl.children.length>1?fl.children[1].getBoundingClientRect().left-fl.children[0].getBoundingClientRect().left:0,fJump=x=>fl.scrollTo({left:x,behavior:'instant'}),fWait=ms=>{fHold=Math.max(fHold,Date.now()+ms);fPos=null};
 function featOrder(){fSlot=Math.floor(Date.now()/6e4);const by={};FEAT.map(id=>ALL.find(x=>String(x.id)===id)).filter(Boolean).forEach(x=>(by[x.ag]=by[x.ag]||[]).push(x));
  const g=Object.keys(by).sort(),n=g.length;if(!n)return[];const t=fSlot%n,round=Math.floor(fSlot/n),out=[];
  for(let k=0;k<Math.max(...g.map(a=>by[a].length));k++)for(let i=0;i<n;i++){const l=by[g[(t+i)%n]];if(k<l.length)out.push(l[(k+round)%l.length])}
  return out}
-function featFits(){$('#pfeat').classList.toggle('all',fl.scrollWidth<=fl.clientWidth+4)}
-function featGo(d){const w=fStep();if(!w||fl.scrollWidth<=fl.clientWidth+4)return;fTouch=Date.now();
- const max=fl.scrollWidth-fl.clientWidth,quick=x=>{fl.style.scrollSnapType='none';fl.scrollTo({left:x,behavior:'instant'})};
- if(d>0&&fl.scrollLeft>max-w*.6){const x=fl.scrollLeft;fl.append(fl.firstElementChild);quick(x-w)}
- else if(d<0&&fl.scrollLeft<w*.6){const x=fl.scrollLeft;fl.prepend(fl.lastElementChild);quick(x+w)}
- const to=(Math.round(fl.scrollLeft/w)+d)*w;fl.scrollTo({left:to,behavior:calm.matches?'instant':'smooth'});clearTimeout(featGo.t);featGo.t=setTimeout(()=>{fl.style.scrollSnapType=''},700)}
-function featMix(){if(Math.floor(Date.now()/6e4)===fSlot||document.hidden||dlg.open||$('#pfeat').hidden||fl.matches(':hover')||fl.contains(document.activeElement)||Date.now()-fTouch<2e4)return;
- const ids=featOrder().map(x=>x.id),el=Object.fromEntries([...fl.children].map(c=>[c.dataset.id,c]));if(ids.length<2||ids.some(i=>!el[i]))return;
- const was=new Map(ids.map(i=>[i,el[i].getBoundingClientRect().left]));ids.forEach(i=>fl.append(el[i]));fl.scrollTo({left:0,behavior:'instant'});
- if(!calm.matches)ids.forEach(i=>{const dx=was.get(i)-el[i].getBoundingClientRect().left;if(dx)el[i].animate([{transform:`translateX(${dx}px)`},{transform:'none'}],{duration:800,easing:'cubic-bezier(.3,.7,.2,1)'})})}
-setInterval(featMix,2000);['touchstart','wheel','pointerdown'].forEach(n=>fl.addEventListener(n,()=>{fTouch=Date.now()},{passive:true}));addEventListener('resize',featFits);
+/* three equal sets of the ads stand side by side: the row stays in the middle one, and goes back one set without anyone seeing it */
+function featBuild(html,n){if(html!=null){fHtml=html;fN=n}fl.innerHTML=fHtml;fW=fl.clientWidth;const w=fStep();fSet=fN*w;fPos=fTo=null;
+ const roll=fN>1&&w>0&&fSet>=fW-28;$('#pfeat').classList.toggle('all',!roll);fl.classList.toggle('roll',roll);if(!roll){fSet=0;return}
+ fl.insertAdjacentHTML('beforeend',fHtml+fHtml);[...fl.children].forEach((c,i)=>{if(i<fN||i>=2*fN){c.setAttribute('aria-hidden','true');c.querySelectorAll('a,button').forEach(b=>b.tabIndex=-1)}});fJump(fSet)}
+const fMid=x=>x<fSet?x+fSet:x>=2*fSet?x-fSet:x;
+function featGo(d){if(!fSet)return;const w=fSet/fN;let x=fl.scrollLeft,to=fTo!=null?fTo+d*w:(d>0?Math.floor(x/w+.15)+1:Math.ceil(x/w-.15)-1)*w;
+ if(to<w||to>2*fSet+w){const s=to<w?fSet:-fSet;x+=s;to+=s;fJump(x)}
+ fTo=to;fWait(4000);fl.scrollTo({left:to,behavior:calm.matches?'instant':'smooth'});clearTimeout(featGo.t);featGo.t=setTimeout(()=>{fTo=null},700)}
+function featRoll(t){requestAnimationFrame(featRoll);const dt=Math.min(50,t-fLast);fLast=t;
+ if(!fSet||calm.matches||!fSeen||fMouse||fDown||dlg.open||Date.now()<fHold){fPos=null;return}
+ if(fPos==null)fPos=fl.scrollLeft;fPos=fMid(fPos+SPEED*dt/1000);fl.scrollLeft=fPos}
+requestAnimationFrame(featRoll);
+fl.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){fMouse=true;fPos=null}});fl.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){fMouse=false;fWait(500)}});
+fl.addEventListener('touchstart',()=>{fDown=true;fPos=null},{passive:true});['touchend','touchcancel'].forEach(n=>fl.addEventListener(n,e=>{fDown=e.touches.length>0;fWait(2500)},{passive:true}));
+fl.addEventListener('scroll',()=>{if(fPos==null&&Date.now()<fHold&&fTo==null)fWait(1500)},{passive:true});fl.addEventListener('wheel',()=>fWait(1500),{passive:true});fl.addEventListener('keyup',()=>fWait(8000));fl.addEventListener('click',()=>fWait(2500));
+new IntersectionObserver(e=>{fSeen=e[e.length-1].isIntersecting}).observe(fl);new ResizeObserver(()=>{if(fl.clientWidth&&fl.clientWidth!==fW&&fHtml)featBuild()}).observe(fl);
 document.querySelectorAll('[data-fgo]').forEach(b=>b.addEventListener('click',()=>featGo(+b.dataset.fgo)));
 /* with the mouse on a photo, the picture itself comes out larger, like the work pictures on the Designat page */
 let zEl=null,zT=0;const zOff=()=>{clearTimeout(zT);zT=0;if(zEl){const e=zEl;zEl=null;e.classList.remove('on');setTimeout(()=>e.remove(),260)}};
@@ -294,7 +300,7 @@ addEventListener('hashchange',route);
 Promise.all([fetch('data/listings.json').then(r=>r.json()),fetch('data/packs.json').then(r=>r.json()).catch(()=>({})),fetch('data/featured.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>({ids:[]})),fetch('data/urls.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('data/offplan.json').then(r=>r.ok?r.json():[]).catch(()=>[])]).then(async([d,pk,fe,ur,op])=>{URLS=ur||{};
  PK=pk;DB=d;FEAT=(fe.ids||[]).map(String);ALL=d.rows.map(toObj);const OP=new Set((op||[]).map(String));ALL.forEach(x=>{if(OP.has(String(x.id)))x.op=true});
  $('#pupd').innerHTML=both('Listings updated '+esc(d.updated),'آخر تحديث للعقارات '+esc(d.updated));
- const draw=()=>{const fx=featOrder();$('#pfeat').hidden=!fx.length;$('#pfeatlist').innerHTML=fx.map(card).join('');featFits();agentsBar();fillSelects();apply()};
+ const draw=()=>{const fx=featOrder();$('#pfeat').hidden=!fx.length;featBuild(fx.map(card).join(''),fx.length);agentsBar();fillSelects();apply()};
  const first=await Promise.race([teamFeed,new Promise(r=>setTimeout(r,1500,'late'))]);
  if(first&&first!=='late')addTeam(first);draw();route();
  if(first==='late'){const t=await teamFeed;if(t){addTeam(t);draw();if(!dlg.open)route()}}
