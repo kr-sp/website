@@ -55,6 +55,20 @@ D = json.load(open("data/listings.json"))
 PK = json.load(open("data/packs.json"))
 FEAT = set(json.load(open("data/featured.json")).get("ids", []))
 
+# Listings that leave Property Finder stay on kr-sp.com for CLOSED_DAYS, marked Rented or Sold
+# (data/closed.json). An agent can put one back live from the Agent Zone: its id is then in
+# "keep" of team.kr-sp.com/pub/site.json, and the sync keeps it live like a featured listing.
+CLOSEDF, KEEPF, CLOSED_DAYS = "data/closed.json", "data/keep.json", 30
+CLOSED = json.load(open(CLOSEDF)) if os.path.exists(CLOSEDF) else {}
+OLD_CLOSED = json.dumps(CLOSED, sort_keys=True)
+KEEP = set(json.load(open(KEEPF))) if os.path.exists(KEEPF) else set()
+try:
+    _t = json.loads(urllib.request.urlopen(urllib.request.Request("https://team.kr-sp.com/pub/site.json", headers={"User-Agent": "kr-sp-sync"}), timeout=30).read())
+    KEEP = {re.sub(r"^pf-", "", str(i)) for i in _t.get("keep", [])}
+except Exception:
+    pass  # Agent Zone unreachable: use the last list we saw
+held = lambda r: r[0] in FEAT or str(r[0]) in KEEP or str(r[13]) in KEEP
+
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower().replace("'", "").replace("/", "")).strip("-")
 AMEN = {slug(n): i for i, n in enumerate(D["amen"])}
 TYPES = {slug(t): t for t in {r[2] for r in D["rows"]}}
@@ -113,7 +127,8 @@ def row(l, rid, old=None):
     return r
 
 
-byfolder = {r[13]: r for r in D["rows"]}
+byfolder = {c["row"][13]: c["row"] for c in CLOSED.values()}  # a closed listing that comes back keeps its page
+byfolder.update({r[13]: r for r in D["rows"]})
 livef = {l["id"] for l in live}
 new, changed, rows = [], [], []
 CMP = (1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 16, 17)
@@ -130,6 +145,7 @@ for l in live:
             r = old
     rows.append(r)
 gone = [r for r in D["rows"] if r[13] not in livef]
+restored = [c for i, c in CLOSED.items() if held(c["row"]) and c["row"][13] not in livef]
 
 # full listing details the cards don't carry: description, Arabic title, parking, floor, developer, status, etc.
 DETF = "data/details.json"
@@ -182,9 +198,23 @@ DET = {}
 for l, r in zip(live, rows):
     DET[r[0]] = details(l)
 for r in gone:
-    if r[0] in FEAT and r[0] in OLD_DET: DET[r[0]] = OLD_DET[r[0]]
+    if held(r) and r[0] in OLD_DET: DET[r[0]] = OLD_DET[r[0]]
+for c in restored:
+    if c.get("det"): DET[c["row"][0]] = c["det"]
 det_changed = DET != OLD_DET
-kept_feat = [r for r in gone if r[0] in FEAT]
+kept_feat = [r for r in gone if held(r)]
+for r in gone:
+    if not held(r): CLOSED[r[0]] = {"gone": TODAY, "row": r, "pk": PK.get(r[0]), "det": OLD_DET.get(r[0])}
+for c in restored:
+    CLOSED.pop(c["row"][0], None); PK[c["row"][0]] = c.get("pk") or {}
+kept_feat += [c["row"] for c in restored]
+for r in rows:  # back on Property Finder: photos come from its closed record
+    if r[0] in CLOSED and r[0] not in PK: PK[r[0]] = CLOSED[r[0]].get("pk") or {}
+cutoff = (datetime.date.fromisoformat(TODAY) - datetime.timedelta(days=CLOSED_DAYS)).isoformat()
+liveids = {r[0] for r in rows}
+CLOSED = {i: c for i, c in CLOSED.items() if c["gone"] > cutoff and i not in liveids}
+n_gone = sum(1 for r in gone if not held(r))
+closed_changed = json.dumps(CLOSED, sort_keys=True) != OLD_CLOSED
 report = {"details_changed": det_changed, "with_description": sum(1 for v in DET.values() if v.get("d")), "live": len(live), "new": [r[0] for r in new], "gone": [r[0] for r in gone],
           "changed": changed[:40], "changed_count": len(changed)}
 if DRY:
@@ -192,10 +222,13 @@ if DRY:
     json.dump(report, open("probe/sync_report.json", "w"), indent=1, ensure_ascii=False)
     print(json.dumps({k: (v if not isinstance(v, list) else len(v)) for k, v in report.items()}))
     raise SystemExit(0)
+json.dump(sorted(KEEP), open(KEEPF, "w"))
+if closed_changed:
+    json.dump(CLOSED, open(CLOSEDF, "w"), ensure_ascii=False, separators=(",", ":"))
 if det_changed:
     json.dump(DET, open(DETF, "w"), ensure_ascii=False, separators=(",", ":"))
     json.dump(sorted(k for k, v in DET.items() if "off" in str(v.get("ps", "")).lower()), open("data/offplan.json", "w"))
-if not (new or changed or gone):
+if not (new or changed or gone or closed_changed):
     if det_changed and D.get("updated") == TODAY:
         open("probe_summary.txt", "w").write("listing descriptions and details updated"); raise SystemExit(0)
     if D.get("updated") == TODAY:
@@ -258,7 +291,7 @@ if new:
     T.flush(); G.flush()
 
 for r in gone:
-    if r[0] not in FEAT: PK.pop(r[0], None)
+    if not held(r): PK.pop(r[0], None)
 newids = {r[0] for r in new}
 D["rows"] = sorted(new, key=lambda r: r[18], reverse=True) + [r for r in rows if r[0] not in newids] + kept_feat
 for r in new:
@@ -271,6 +304,6 @@ json.dump(D, open("data/listings.json", "w"), ensure_ascii=False, separators=(",
 json.dump(PK, open("data/packs.json", "w"), separators=(",", ":"))
 json.dump(LOC, open(LOCF, "w"), ensure_ascii=False, indent=0)
 with open(os.environ.get("GITHUB_STEP_SUMMARY", "/dev/null"), "a") as f:
-    f.write(f"{len(new)} new, {len(gone) - len(kept_feat)} removed, {len(changed)} changed\n")
-open("probe_summary.txt", "w").write(f"{len(new)} new, {len(gone) - len(kept_feat)} removed, {len(changed)} changed")
+    f.write(f"{len(new)} new, {n_gone} removed, {len(changed)} changed\n")
+open("probe_summary.txt", "w").write(f"{len(new)} new, {n_gone} removed, {len(changed)} changed" + (f", {len(restored)} put back live" if restored else ""))
 print(open("probe_summary.txt").read())

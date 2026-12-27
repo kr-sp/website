@@ -116,3 +116,5 @@ header.top nav a.on{background:var(--navyf);border-color:var(--navyf);color:#fff
 .agyt{margin:0 0 16px}.agyt a{display:inline-flex;align-items:center;gap:8px;color:var(--navy);font-weight:600;text-decoration:none}.agyt a:hover{text-decoration:underline}.agyt svg{width:22px;height:22px;fill:#c4302b;flex:none}
 .pdesc{line-height:1.7;margin:0 0 18px}.pdesc p{margin:0 0 12px}
 .bc .bk{display:inline-block;margin-inline-end:12px;padding:5px 14px;border-radius:16px;background:var(--navy);color:#fff;font-weight:600;text-decoration:none}
+.shut{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--gold);border-radius:14px;padding:12px 16px;margin:12px 0 4px}.shut p{margin:0;font-weight:500}.shut .tag,.offtag{background:var(--navyf);color:#fff;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:5px 14px;font-size:14px}
+.gal{position:relative}.gal.off img{filter:grayscale(.55)}.offtag{position:absolute;top:14px;inset-inline-start:14px;z-index:2;box-shadow:0 2px 10px #0004}
