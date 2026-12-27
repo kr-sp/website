@@ -588,6 +588,7 @@ header nav a.on{color:var(--ink);background:var(--panel)}
 .pdesc{white-space:pre-line;overflow-wrap:anywhere}
 .teamlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#aeb6dd;font-size:13px;text-decoration:none}.teamlink:hover,.teamlink:focus-visible{color:#fff;text-decoration:underline}.teamlink svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
 @media(max-width:900px){.fl .flf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.nb article{grid-template-columns:minmax(0,1fr)}.nb img{height:200px;min-height:0}.nb article>div{padding:18px}.nb h2{font-size:24px}}
+.ddet{margin:14px 0}.ddet .dx span b{font-weight:600}.pdesc{line-height:1.7;margin:6px 0 16px}.pdesc p{margin:0 0 10px}
 </style>
 </head>
 <body>
@@ -1003,7 +1004,7 @@ document.getElementById('f').addEventListener('submit',e=>{
 });
 }
 </script>
-<script src="js/listings.js?v=20261227b" defer></script>
+<script src="js/listings.js?v=20261227a" defer></script>
 <script src="js/team.js?v=20261227a" defer></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>{const f=document.getElementById('saest');if(f)f.addEventListener('submit',e=>{e.preventDefault();const g=i=>document.getElementById(i).value;

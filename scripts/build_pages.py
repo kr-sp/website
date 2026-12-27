@@ -24,6 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 D = json.load(open("data/listings.json"))
 PK = json.load(open("data/packs.json"))
+DET = json.load(open("data/details.json")) if os.path.exists("data/details.json") else {}
 try:
     FEAT = [str(i) for i in json.load(open("data/featured.json")).get("ids", [])]
 except Exception:
@@ -70,6 +71,7 @@ class L:  # one listing
         s.rent = s.per in ("monthly", "yearly")
         s.commercial = s.c in (3, 4)
         s.ar_area = AR_AREA.get(s.ln, s.ln)
+        s.det = DET.get(s.id, {})
         n = len(PK.get(s.id, {}).get("g", []))
         s.nphotos = min(5, n) if n else (1 if PK.get(s.id, {}).get("t") else 0)
     @property
@@ -285,17 +287,42 @@ def listing_title(x, furn):
     price = x.price_en.replace(" / month", "/mo").replace(" / year", "/yr")
     return f"{beds}{fr}{x.type_en} {x.deal_en}, {x.ln}{size} · {price} · Ref {x.id}"
 
+def extra_facts(x):
+    d = x.det; out = []
+    ps = str(d.get("ps", "")).lower()
+    if ps: out.append((t("Status", "الحالة"), t("Off plan", "على الخارطة") if "off" in ps else t("Ready", "جاهز")))
+    if d.get("dev"): out.append((t("Developer", "المطور"), d["dev"]))
+    if d.get("fl") not in (None, ""): out.append((t("Floor", "الطابق"), str(d["fl"]) + (f" / {d['nf']}" if d.get("nf") else "")))
+    if d.get("pk"): out.append((t("Parking", "مواقف السيارات"), str(d["pk"])))
+    if d.get("age"): out.append((t("Building age", "عمر المبنى"), t(f"{d['age']} years", f"{d['age']} سنوات")))
+    if d.get("av") and x.rent: out.append((t("Available from", "متاح من"), d["av"]))
+    if d.get("dp"): out.append((t("Down payment", "الدفعة المقدمة"), f"BHD {money(d['dp'])}" if not AR() else f"{money(d['dp'])} د.ب"))
+    if d.get("chq"): out.append((t("Cheques", "عدد الشيكات"), str(d["chq"])))
+    return out
+
+def desc_html(x):
+    d = x.det
+    txt = (d.get("da") or d.get("d")) if AR() else (d.get("d") or d.get("da"))
+    out = ""
+    if txt:
+        lang = "ar" if txt == d.get("da") else "en"
+        out = (f'<h2>{t("Description", "الوصف")}</h2><div class="pdesc" lang="{lang}" dir="{"rtl" if lang == "ar" else "ltr"}">'
+               + "".join(f"<p>{e(par).replace(chr(10), '<br>')}</p>" for par in txt.split("\n\n") if par.strip()) + "</div>")
+    if d.get("v3"):
+        out += f'<p><a class="btn o" href="{e(d["v3"])}" target="_blank" rel="noopener">{t("360° virtual tour", "جولة افتراضية 360°")}</a></p>'
+    return out
+
 def build_listing(x):
     a = AG.get(x.ag, {})
     furn = FURN.get(x.f, ("", ""))
     if AR():
         facts = [("السعر", x.price_ar), ("النوع", AR_TYPE.get(x.t, x.t)), ("غرف النوم", "استوديو" if x.b == "studio" else x.b), ("الحمامات", x.ba),
                  ("المساحة", f"{x.sz} م²" if x.sz else ""), ("الأثاث", furn[1]), ("الموقع", "، ".join(AR_AREA.get(q.strip(), q.strip()) for q in x.lf.split(","))),
-                 ("الفواتير", "شاملة" if x.u == "inclusive" else ""), ("الرقم المرجعي", x.id), ("تاريخ الإعلان", x.dt)]
+                 ("الفواتير", "شاملة" if x.u == "inclusive" else ""), *extra_facts(x), ("الرقم المرجعي", x.id), ("تاريخ الإعلان", x.dt)]
     else:
         facts = [("Price", x.price_en), ("Type", x.type_en), ("Bedrooms", "Studio" if x.b == "studio" else x.b), ("Bathrooms", x.ba),
                  ("Size", f"{x.sz} m²" if x.sz else ""), ("Furnishing", furn[0]), ("Location", x.lf),
-                 ("Bills", "Included" if x.u == "inclusive" else ""), ("Reference", x.id), ("Listed", x.dt)]
+                 ("Bills", "Included" if x.u == "inclusive" else ""), *extra_facts(x), ("Reference", x.id), ("Listed", x.dt)]
     rows = "".join(f"<tr><th>{k}</th><td>{e(v)}</td></tr>" for k, v in facts if v)
     photos = "".join(f'<img src="{x.photo(k)}" alt="{e(H1(x))} {k+1}" loading="{"eager" if k == 0 else "lazy"}" width="640" height="480"{"" if k == 0 else " hidden"}>' for k in range(x.nphotos))
     if x.nphotos > 1:
@@ -337,7 +364,7 @@ def build_listing(x):
     body = f"""<p class="ar h1ar" lang="{"en" if AR() else "ar"}" dir="{"ltr" if AR() else "rtl"}">{e(H1o(x))}</p><p class="pr big">{e(PRICE(x))}</p>
 {'<p class="feat-note">★ ' + t("Featured property", "عقار مميز") + '</p>' if x.id in FEAT else ''}
 <div class="gal sl big">{photos}</div>{vframe}
-<div class="two"><div><p class="refno">{t("Ref", "الرقم المرجعي")} <b dir="ltr">{x.id}</b> · <span dir="ltr">{PRICE(x)}</span></p><p class="lead" dir="auto">{e(x.ti)}</p><p>{e(intro_ar if AR() else intro_en)}</p>{golden}
+<div class="two"><div><p class="refno">{t("Ref", "الرقم المرجعي")} <b dir="ltr">{x.id}</b> · <span dir="ltr">{PRICE(x)}</span></p><p class="lead" dir="auto">{e(x.det.get("ta") if AR() and x.det.get("ta") else x.ti)}</p><p>{e(intro_ar if AR() else intro_en)}</p>{golden}{desc_html(x)}
 <table class="facts">{rows}</table>{amen}{mortgage(x)}{area_map(x)}</div>{agent}</div>
 <h2>{t("Similar properties", "عقارات مشابهة")}</h2>{grid(similar)}
 <p><a href="{P(dp + slug(x.ln) + '/')}">{t(("See all rentals" if x.rent else "See all properties for sale") + " in " + x.ln, ("كل العقارات للإيجار" if x.rent else "كل العقارات للبيع") + " في " + x.ar_area)} →</a></p>"""

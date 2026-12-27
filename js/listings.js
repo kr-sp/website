@@ -10,6 +10,22 @@ const fmt=n=>Number(n||0).toLocaleString('en-US');
 const CAT={1:['Buy','للبيع'],2:['Rent','للإيجار'],3:['Commercial sale','تجاري للبيع'],4:['Commercial rent','تجاري للإيجار']};
 const AREA_AR={"Al Juffair": "الجفير", "Seef": "السيف", "The Lagoon": "اللاجون", "Bahrain Bay": "خليج البحرين", "Amwaj Avenue": "أمواج أفينيو", "Reef Island": "جزيرة الريف", "Hidd": "الحد", "Marassi Al Bahrain": "مراسي البحرين", "Amwaj Marina": "مارينا أمواج", "Adliya": "العدلية", "Water Garden City": "ووتر جاردن سيتي", "Sanabis": "السنابس", "Busaiteen": "البسيتين", "Breeze of Dilmunia": "بريز ديلمونيا", "Essence of Dilmunia": "إسنس ديلمونيا", "Mahooz": "الماحوز", "Manama Sea Front": "واجهة المنامة البحرية", "Al Naseem": "النسيم", "Arad": "عراد", "Canal View": "كانال فيو", "Amwaj Islands": "جزر أمواج", "Marassi Residences": "مراسي ريزيدنسز", "Karbabad": "كرباباد", "Muharraq": "المحرق", "Riffa Al Sharqi": "الرفاع الشرقي", "The Treasure": "ذا تريجر", "Amwaj Homes": "أمواج هومز", "Al Marsa Floating City": "المرسى المدينة العائمة", "Amwaj Beachfront": "واجهة أمواج البحرية", "Diyar Al Muharraq": "ديار المحرق", "Dilmunia Island": "جزيرة ديلمونيا", "Manama": "المنامة", "Riffa": "الرفاع", "Capital Governorate": "محافظة العاصمة", "Muharraq Governorate": "محافظة المحرق", "Southern Governorate": "المحافظة الجنوبية", "Northern Governorate": "المحافظة الشمالية"};
 const AA=k=>T(k,AREA_AR[k]||k);const AB=k=>both(esc(k),esc(AREA_AR[k]||k));const LFB=s=>both(esc(s),esc((s||'').split(',').map(p=>AREA_AR[p.trim()]||p.trim()).join('، ')));
+let DETP=null;const loadDet=()=>DETP||(DETP=fetch('data/details.json?v='+(DB.updated||'')).then(r=>r.ok?r.json():{}).catch(()=>({})));
+const fillDet=x=>{loadDet().then(D=>{const d=D[x.id];const el=document.getElementById('ddet');if(!d||!el||!el.isConnected)return;
+ const par=t=>esc(t).split(/\n{2,}/).filter(s=>s.trim()).map(s=>`<p>${s.replace(/\n/g,'<br>')}</p>`).join('');
+ const ps=String(d.ps||'').toLowerCase();const f=[];
+ if(ps)f.push([both('Status','الحالة'),ps.includes('off')?both('Off plan','على الخارطة'):both('Ready','جاهز')]);
+ if(d.dev)f.push([both('Developer','المطور'),esc(d.dev)]);
+ if(d.fl!=null&&d.fl!=='')f.push([both('Floor','الطابق'),esc(d.fl)+(d.nf?' / '+esc(d.nf):'')]);
+ if(d.pk)f.push([both('Parking','مواقف السيارات'),esc(d.pk)]);
+ if(d.age)f.push([both('Building age','عمر المبنى'),both(d.age+' years',d.age+' سنوات')]);
+ if(d.av&&isRent(x))f.push([both('Available from','متاح من'),`<span dir="ltr">${esc(d.av)}</span>`]);
+ if(d.dp)f.push([both('Down payment','الدفعة المقدمة'),both('BHD '+Number(d.dp).toLocaleString('en'),Number(d.dp).toLocaleString('en')+' د.ب')]);
+ if(d.chq)f.push([both('Cheques','عدد الشيكات'),esc(d.chq)]);
+ const en=d.d||d.da,ar=d.da||d.d,showD=en&&!(x.de||x.dea);
+ el.innerHTML=(f.length?`<div class="specs dx">${f.map(([k,v])=>`<span><b>${k}:</b> ${v}</span>`).join('')}</div>`:'')
+  +(showD?`<h3>${both('Description','الوصف')}</h3><div class="pdesc"><div lang="en" dir="${en===d.da?'rtl':'ltr'}">${par(en)}</div><div lang="ar" dir="${ar===d.da?'rtl':'ltr'}">${par(ar)}</div></div>`:'')
+  +(d.v3?`<p><a class="btn o" href="${esc(d.v3)}" target="_blank" rel="noopener">${both('360° virtual tour','جولة افتراضية 360°')}</a></p>`:'');})};
 const arTitle=x=>{if(x.tia)return x.tia;const st=x.b==='studio';const t=st?'استوديو':(TYPE_AR[x.t]||x.t);const bd=x.b&&!st?(x.b==='1'?' غرفة نوم واحدة':' '+x.b+' غرف نوم'):'';return t+bd+' '+(isRent(x)?'للإيجار':'للبيع')+' في '+(AREA_AR[x.ln]||x.ln)};
 const TYPE_AR={Apartment:'شقة',Villa:'فيلا',Duplex:'دوبلكس','Whole Building':'مبنى كامل','Office Space':'مكتب',Penthouse:'بنتهاوس',Townhouse:'تاون هاوس'};
 const FURN={YES:['Furnished','مفروش'],PARTLY:['Semi-furnished','شبه مفروش'],NO:['Unfurnished','غير مفروش']};
@@ -160,6 +176,7 @@ function openP(id){
     <p class="dloc">${LFB(x.lf)}</p>
     <div class="pprice big">${priceHTML(x)}</div>
     <div class="pfacts big"><span>${ic.bed}${bedsTxt(x)}</span><span>${ic.bath}${esc(x.ba)} ${both('bath','حمام')}</span><span>${ic.area}${esc(x.sz)} m²</span>${f?`<span>${both(...f)}</span>`:''}${x.u==='inclusive'?`<span>${both('Bills included','شامل الفواتير')}</span>`:''}</div>
+    <div class="ddet" id="ddet"></div>
     <button type="button" class="btn o dfav pfav${FAV.includes(x.id)?' on':''}" data-fav="${esc(x.id)}">${HEART}${both('Save to my shortlist','أضف إلى قائمتي')}</button>
     <div class="book"><h3>${both('Book a viewing','احجز موعد معاينة')}</h3>
      <div class="brow"><label>${both('Day','اليوم')}<input type="date" id="bkd" min="${new Date().toLocaleDateString('en-CA')}"></label>
@@ -191,6 +208,7 @@ function openP(id){
   </div>
   <h3 class="simh">${both('Similar options','خيارات مشابهة')}</h3>
   <div class="psim">${similar(x).map(card).join('')}</div>`;
+ fillDet(x);
  if(!dlg.open){dlg.showModal()}dlg.scrollTop=0;mortCalc();bookLink();
 }
 dlg.addEventListener('close',()=>{if(/^#p-/.test(location.hash))history.replaceState(null,'','#listings')});

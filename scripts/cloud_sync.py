@@ -130,15 +130,52 @@ for l in live:
             r = old
     rows.append(r)
 gone = [r for r in D["rows"] if r[13] not in livef]
+
+# full listing details the cards don't carry: description, Arabic title, parking, floor, developer, status, etc.
+DETF = "data/details.json"
+OLD_DET = json.load(open(DETF)) if os.path.exists(DETF) else {}
+URL_RE = re.compile(r"https?://\S+|www\.\S+", re.I)
+
+
+def clean(txt):
+    if not txt: return ""
+    lines = [URL_RE.sub("", ln).rstrip() for ln in str(txt).replace("\r", "").split("\n")]
+    lines = [ln for ln in lines if not re.search(r"property\s*finder", ln, re.I)]
+    out = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+    return out
+
+
+def details(l):
+    p = l.get("price") or {}
+    v3 = (l.get("media", {}).get("videos") or {}).get("view360") or ""
+    d = {"d": clean((l.get("description") or {}).get("en")), "da": clean((l.get("description") or {}).get("ar")),
+         "ta": ((l.get("title") or {}).get("ar") or "").strip(), "pk": l.get("parkingSlots") or 0,
+         "fl": l.get("floorNumber") or "", "nf": l.get("numberOfFloors") or 0, "dev": l.get("developer") or "",
+         "ps": l.get("projectStatus") or "", "av": (l.get("availableFrom") or "")[:10], "age": l.get("age") or 0,
+         "dp": p.get("downpayment") or 0, "my": p.get("numberOfMortgageYears") or 0, "chq": p.get("numberOfCheques") or 0,
+         "v3": v3 if v3 and "propertyfinder" not in v3.lower() else ""}
+    return {k: v for k, v in d.items() if v not in ("", 0, None)}
+
+
+DET = {}
+for l, r in zip(live, rows):
+    DET[r[0]] = details(l)
+for r in gone:
+    if r[0] in FEAT and r[0] in OLD_DET: DET[r[0]] = OLD_DET[r[0]]
+det_changed = DET != OLD_DET
 kept_feat = [r for r in gone if r[0] in FEAT]
-report = {"live": len(live), "new": [r[0] for r in new], "gone": [r[0] for r in gone],
+report = {"details_changed": det_changed, "with_description": sum(1 for v in DET.values() if v.get("d")), "live": len(live), "new": [r[0] for r in new], "gone": [r[0] for r in gone],
           "changed": changed[:40], "changed_count": len(changed)}
 if DRY:
     os.makedirs("probe", exist_ok=True)
     json.dump(report, open("probe/sync_report.json", "w"), indent=1, ensure_ascii=False)
     print(json.dumps({k: (v if not isinstance(v, list) else len(v)) for k, v in report.items()}))
     raise SystemExit(0)
+if det_changed:
+    json.dump(DET, open(DETF, "w"), ensure_ascii=False, separators=(",", ":"))
 if not (new or changed or gone):
+    if det_changed and D.get("updated") == TODAY:
+        open("probe_summary.txt", "w").write("listing descriptions and details updated"); raise SystemExit(0)
     if D.get("updated") == TODAY:
         print("no changes"); raise SystemExit(0)
     D["updated"] = TODAY  # daily "checked" stamp even when nothing changed
