@@ -211,7 +211,10 @@ function openP(id){
  fillDet(x);
  if(!dlg.open){dlg.showModal()}dlg.scrollTop=0;mortCalc();bookLink();
 }
-dlg.addEventListener('close',()=>{if(/^#p-/.test(location.hash))history.replaceState(null,'','#listings')});
+/* back button: each pop-up opened by a link is one history step; × or Esc go back to where the client was */
+let pDepth=0,pWasP=/^#p-/.test(location.hash),pFrom=null;
+addEventListener('hashchange',e=>{const isP=/^#p-/.test(location.hash);if(isP&&!pWasP)pFrom={h:new URL(e.oldURL).hash,y:scrollY};else if(!isP&&pFrom){const f=pFrom;pFrom=null;if(location.hash===f.h)[0,80].forEach(ms=>setTimeout(()=>scrollTo({top:f.y,behavior:'instant'}),ms))}if(!isP)pDepth=0;else if(history.state&&history.state.pd)pDepth=history.state.pd;else{pDepth=(pWasP?pDepth:0)+1;history.replaceState({pd:pDepth},'')}pWasP=isP},true);
+dlg.addEventListener('close',()=>{if(!/^#p-/.test(location.hash))return;if(pDepth>0){const n=pDepth;pDepth=0;history.go(-n)}else{const s=document.body.dataset.solo;history.replaceState(null,'',s?'#'+s:location.pathname+location.search);pWasP=false}});
 $('#pdclose').addEventListener('click',()=>dlg.close());
 function gGo(d){const s=dlg.querySelector('.dgal');if(!s)return;const n=s.children.length;if(n<2)return;const rtl=document.documentElement.dir==='rtl';const cur=Math.round(Math.abs(s.scrollLeft)/s.clientWidth);const nx=(cur+d+n)%n;s.scrollTo({left:(rtl?-1:1)*nx*s.clientWidth,behavior:Math.abs(nx-cur)>1?'instant':'smooth'})}
 dlg.addEventListener('click',e=>{if(e.target===dlg)return dlg.close();const g=e.target.closest('[data-g]');if(g)return gGo(+g.dataset.g);
@@ -267,7 +270,7 @@ function featRoll(t){requestAnimationFrame(featRoll);const dt=Math.min(50,t-fLas
 requestAnimationFrame(featRoll);
 fl.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){fMouse=true;fPos=null}});fl.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){fMouse=false;fWait(500)}});
 fl.addEventListener('touchstart',()=>{fDown=true;fPos=null},{passive:true});['touchend','touchcancel'].forEach(n=>fl.addEventListener(n,e=>{fDown=e.touches.length>0;fWait(2500)},{passive:true}));
-fl.addEventListener('scroll',()=>{if(fPos==null&&Date.now()<fHold&&fTo==null)fWait(1500)},{passive:true});fl.addEventListener('wheel',()=>fWait(1500),{passive:true});fl.addEventListener('keyup',()=>fWait(8000));fl.addEventListener('click',()=>fWait(2500));
+fl.addEventListener('scroll',()=>{if(fPos==null&&Date.now()<fHold&&fTo==null)fWait(1500)},{passive:true});fl.addEventListener('wheel',()=>fWait(1500),{passive:true});fl.addEventListener('keyup',e=>{if(/^(Tab|Arrow)/.test(e.key))fWait(8000)});fl.addEventListener('click',()=>fWait(2500));
 new IntersectionObserver(e=>{fSeen=e[e.length-1].isIntersecting}).observe(fl);new ResizeObserver(()=>{if(fl.clientWidth&&fl.clientWidth!==fW&&fHtml)featBuild()}).observe(fl);
 document.querySelectorAll('[data-fgo]').forEach(b=>b.addEventListener('click',()=>featGo(+b.dataset.fgo)));
 /* with the mouse on a photo, the picture itself comes out larger, like the work pictures on the Designat page */

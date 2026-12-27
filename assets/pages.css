@@ -115,3 +115,4 @@ header.top nav a,header.top nav a.home{padding:7px 14px;font-size:14px;font-weig
 header.top nav a.on{background:var(--navyf);border-color:var(--navyf);color:#fff}}
 .agyt{margin:0 0 16px}.agyt a{display:inline-flex;align-items:center;gap:8px;color:var(--navy);font-weight:600;text-decoration:none}.agyt a:hover{text-decoration:underline}.agyt svg{width:22px;height:22px;fill:#c4302b;flex:none}
 .pdesc{line-height:1.7;margin:0 0 18px}.pdesc p{margin:0 0 12px}
+.bc .bk{display:inline-block;margin-inline-end:12px;padding:5px 14px;border-radius:16px;background:var(--navy);color:#fff;font-weight:600;text-decoration:none}
