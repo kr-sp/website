@@ -19,7 +19,7 @@ const fillDet=x=>{loadDet().then(D=>{const d=D[x.id];const el=document.getElemen
  if(d.fl!=null&&d.fl!=='')f.push([both('Floor','الطابق'),esc(d.fl)+(d.nf?' / '+esc(d.nf):'')]);
  if(d.pk)f.push([both('Parking','مواقف السيارات'),esc(d.pk)]);
  if(d.age)f.push([both('Building age','عمر المبنى'),both(d.age+' years',d.age+' سنوات')]);
- if(d.av&&isRent(x))f.push([both('Available from','متاح من'),`<span dir="ltr">${esc(d.av)}</span>`]);
+ if(d.av&&isRent(x)&&d.av>new Date().toISOString().slice(0,10))f.push([both('Available from','متاح من'),`<span dir="ltr">${esc(d.av)}</span>`]);
  if(d.dp)f.push([both('Down payment','الدفعة المقدمة'),both('BHD '+Number(d.dp).toLocaleString('en'),Number(d.dp).toLocaleString('en')+' د.ب')]);
  if(d.chq)f.push([both('Cheques','عدد الشيكات'),esc(d.chq)]);
  const en=d.d||d.da,ar=d.da||d.d,showD=en&&!(x.de||x.dea);
@@ -262,8 +262,8 @@ function route(){
 }
 addEventListener('hashchange',route);
 
-Promise.all([fetch('data/listings.json').then(r=>r.json()),fetch('data/packs.json').then(r=>r.json()).catch(()=>({})),fetch('data/featured.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>({ids:[]})),fetch('data/urls.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(async([d,pk,fe,ur])=>{URLS=ur||{};
- PK=pk;DB=d;FEAT=(fe.ids||[]).map(String);ALL=d.rows.map(toObj);
+Promise.all([fetch('data/listings.json').then(r=>r.json()),fetch('data/packs.json').then(r=>r.json()).catch(()=>({})),fetch('data/featured.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>({ids:[]})),fetch('data/urls.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('data/offplan.json').then(r=>r.ok?r.json():[]).catch(()=>[])]).then(async([d,pk,fe,ur,op])=>{URLS=ur||{};
+ PK=pk;DB=d;FEAT=(fe.ids||[]).map(String);ALL=d.rows.map(toObj);const OP=new Set((op||[]).map(String));ALL.forEach(x=>{if(OP.has(String(x.id)))x.op=true});
  $('#pupd').innerHTML=both('Listings updated '+esc(d.updated),'آخر تحديث للعقارات '+esc(d.updated));
  const draw=()=>{const fx=FEAT.map(id=>ALL.find(x=>String(x.id)===id)).filter(Boolean);$('#pfeat').hidden=!fx.length;$('#pfeatlist').innerHTML=fx.map(card).join('');agentsBar();fillSelects();apply()};
  const first=await Promise.race([teamFeed,new Promise(r=>setTimeout(r,1500,'late'))]);

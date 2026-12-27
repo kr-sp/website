@@ -173,6 +173,7 @@ if DRY:
     raise SystemExit(0)
 if det_changed:
     json.dump(DET, open(DETF, "w"), ensure_ascii=False, separators=(",", ":"))
+    json.dump(sorted(k for k, v in DET.items() if "off" in str(v.get("ps", "")).lower()), open("data/offplan.json", "w"))
 if not (new or changed or gone):
     if det_changed and D.get("updated") == TODAY:
         open("probe_summary.txt", "w").write("listing descriptions and details updated"); raise SystemExit(0)

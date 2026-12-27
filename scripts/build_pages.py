@@ -260,7 +260,7 @@ def area_map(x):
     return (f'<h2>{t("Area", "المنطقة")}: {e(area_t(x.ln))}</h2><div class="amap"><iframe src="{src}" loading="lazy" title="{t("Map of " + x.ln, "خريطة " + AR_AREA.get(x.ln, x.ln))}"></iframe></div>'
             f'<p class="small">{t("The map shows the area only, not the exact building. Your agent shares the exact location when you book a viewing.", "الخريطة تبيّن المنطقة فقط وليس المبنى بالتحديد. يرسل لك الوسيط الموقع الدقيق عند حجز المعاينة.")}</p>')
 OFFPLAN = re.compile(r"off.?plan|payment plan|\d+\s*(?:yrs?|years?)\s*payment|handover|under construction", re.I)
-def is_offplan(x): return bool(OFFPLAN.search(x.ti or ""))
+def is_offplan(x): return bool(OFFPLAN.search(x.ti or "")) or "off" in str(x.det.get("ps", "")).lower()
 def mortgage(x):
     # Standing rule (Mohamad, 19 Dec): no mortgage estimate on off-plan, no title deed yet.
     if x.rent or x.pr <= 0 or is_offplan(x): return ""
@@ -295,7 +295,7 @@ def extra_facts(x):
     if d.get("fl") not in (None, ""): out.append((t("Floor", "الطابق"), str(d["fl"]) + (f" / {d['nf']}" if d.get("nf") else "")))
     if d.get("pk"): out.append((t("Parking", "مواقف السيارات"), str(d["pk"])))
     if d.get("age"): out.append((t("Building age", "عمر المبنى"), t(f"{d['age']} years", f"{d['age']} سنوات")))
-    if d.get("av") and x.rent: out.append((t("Available from", "متاح من"), d["av"]))
+    if d.get("av") and x.rent and d["av"] > datetime.date.today().isoformat(): out.append((t("Available from", "متاح من"), d["av"]))
     if d.get("dp"): out.append((t("Down payment", "الدفعة المقدمة"), f"BHD {money(d['dp'])}" if not AR() else f"{money(d['dp'])} د.ب"))
     if d.get("chq"): out.append((t("Cheques", "عدد الشيكات"), str(d["chq"])))
     return out
