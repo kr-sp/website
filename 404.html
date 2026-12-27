@@ -23,7 +23,19 @@
 (function(){
   // Old listing links look like /property/2-bed-apartment-for-rent-in-al-juffair-57788760/
   var path = location.pathname.toLowerCase(), ar = path.indexOf('/ar/') === 0;
-  var m = path.match(/\/property\/([a-z0-9-]+?)-\d+\/?$/);
+  var sim = document.getElementById('sim');
+  function first(tries, fallback){
+    (function next(i){
+      if (i >= tries.length) { sim.href = fallback; sim.hidden = false; return; }
+      fetch(tries[i], {method: 'HEAD'}).then(function(r){
+        if (r.ok) { sim.href = tries[i]; sim.hidden = false; } else next(i + 1);
+      }).catch(function(){ next(i + 1); });
+    })(0);
+  }
+  // Area pages disappear when their last listing goes, e.g. /rent/seef/studio/ -> /rent/seef/
+  var a = path.match(/^\/(ar\/)?(rent|buy|commercial)\/([a-z0-9-]+)\/(?:[a-z0-9-]+\/)?$/);
+  if (a) { var hub = '/' + (a[1] || '') + a[2] + '/'; first([hub + a[3] + '/'], hub); return; }
+  var m = path.match(/\/property\/([a-z0-9-]+?)-[a-z0-9]+\/?$/);
   if (!m) return;
   var slug = m[1], deal = /-for-sale-/.test(slug) ? 'buy' : 'rent';
   var after = slug.split(/-in-/).pop();                        // e.g. "al-juffair"
@@ -33,13 +45,7 @@
   var tries = [];
   if (bed && deal === 'rent') tries.push(base + area + '/' + bed + '-bedroom/');
   tries.push(base + area + '/', base + after + '/');
-  var sim = document.getElementById('sim');
-  (function next(i){
-    if (i >= tries.length) { sim.href = base; sim.hidden = false; return; }
-    fetch(tries[i], {method: 'HEAD'}).then(function(r){
-      if (r.ok) { sim.href = tries[i]; sim.hidden = false; } else next(i + 1);
-    }).catch(function(){ next(i + 1); });
-  })(0);
+  first(tries, base);
 })();
 </script>
 </body></html>
