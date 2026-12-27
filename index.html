@@ -530,7 +530,7 @@ html[dir=rtl] :is(.astats,.sa-stats,.trust,.agroup,.cr) [dir=ltr]{text-align:rig
 @media(max-width:700px){.sa-ticks{grid-template-columns:1fr}}
 
 .faqtabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}.faqtabs button{font:inherit;font-size:15px;padding:8px 18px;border-radius:999px;border:1px solid #d5d5de;background:#fff;color:#1c2a6b;cursor:pointer}.faqtabs button.on{background:#1c2a6b;color:#fff;border-color:#1c2a6b}
-body:not([data-solo]) main>section:not(.doors):not(#listings):not(#first-look){display:none}
+body:not([data-solo]) main>section:not(.doors):not(.nb):not(#listings):not(#first-look){display:none}
 body[data-solo="about"] #how{display:block}
 .hmore summary{cursor:pointer;color:#1c2a6b;font-weight:600;list-style:none;display:inline-block;margin-top:2px}.hmore summary::-webkit-details-marker{display:none}.hmore summary:after{content:" ›"}.hmore[open] summary{display:none}
 .sa-oneline{font-size:16px;line-height:1.6;padding:16px 20px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#1b2a6e}.sa-oneline a{color:#1b2a6e}.sa-oneline a{font-weight:600;white-space:nowrap}
@@ -572,6 +572,18 @@ header nav a.on{color:var(--ink);background:var(--panel)}
 .fwa{display:inline-flex;flex:none;width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;align-items:center;justify-content:center}.fwa:hover{background:#1fbd5a}.fwa svg{width:28px;height:28px;fill:currentColor}
 @media(max-width:700px){.fpills{display:grid;grid-template-columns:auto 1fr;gap:10px;max-width:360px;margin:0 auto}.fwa{grid-row:span 2;width:60px;height:60px}.fwa svg{width:32px;height:32px}.fp.blue{max-width:none}}
 @media(min-width:900px){.agrid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:980px;margin-inline:auto}}
+/* featured row, news banner, First Look request and the team link */
+.pfh{display:flex;align-items:center;gap:8px}.pfh h3{flex:1}.pfh button{width:44px;height:44px;border-radius:50%;border:1px solid #c2ab7e;background:#fff;color:#1c2a6b;font-size:22px;line-height:1;cursor:pointer}
+#pfeatlist{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(min(82%,290px),calc((100% - 36px)/3));gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding:3px}#pfeatlist .pcard{scroll-snap-align:start}
+.nb{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#faf6ee;border-bottom:3px solid #c2ab7e;padding:0}.nb[hidden],body[data-solo] .nb{display:none!important}
+.nb article{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.nb article:not(:only-child){flex-basis:94%}
+.nb img{width:100%;height:100%;max-height:300px;min-height:220px;object-fit:cover;display:block}.nb article>div{padding:24px 28px;display:grid;gap:8px;align-content:center;justify-items:start;color:#1c1c28}
+.nb h2{margin:0;font-size:28px;line-height:1.2;color:#1b2a6e;overflow-wrap:anywhere}.nb p{margin:0;overflow-wrap:anywhere}.nb .nl{padding:4px 12px;border-radius:999px;background:#80662f;color:#fff;font-size:13px;font-weight:600}
+.fl .flf{grid-template-columns:repeat(6,minmax(0,1fr))}.fl .flf .flck{grid-column:1/-1;flex-direction:row;align-items:center;gap:10px}.fl .flf .flck input{width:20px;height:20px;flex:none}.fl .flf .btn{grid-column:1/-1;justify-self:start;background:#1c2a6b}.flf{position:relative}.fl .flf .flhp{position:absolute;bottom:0;inset-inline-start:0;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}.fler{grid-column:1/-1;margin:0;color:#b3261e;font-weight:600}.fler:empty{display:none}.flf[hidden],#flok[hidden]{display:none!important}
+.pfeat .cdots{display:none}.pcard .pprice{min-width:0}.pcard .pref{max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pdesc{white-space:pre-line;overflow-wrap:anywhere}
+.teamlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#aeb6dd;font-size:13px;text-decoration:none}.teamlink:hover,.teamlink:focus-visible{color:#fff;text-decoration:underline}.teamlink svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+@media(max-width:900px){.fl .flf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.nb article{grid-template-columns:minmax(0,1fr)}.nb img{height:200px;min-height:0}.nb article>div{padding:18px}.nb h2{font-size:24px}}
 </style>
 </head>
 <body>
@@ -598,6 +610,7 @@ header nav a.on{color:var(--ink);background:var(--panel)}
 </header>
 
 <main id="top">
+<section class="nb" id="news" aria-label="New projects and news" hidden></section>
 <section class="doors" aria-label="Choose a company">
  <a class="door kh-door flip" href="#listings">
   <img class="door-bg" src="img/bahrain_bay.jpg" srcset="img/bahrain_bay_960.jpg 960w, img/bahrain_bay.jpg 1920w" sizes="(max-width:760px) 100vw, 50vw" fetchpriority="high" alt="" style="object-position:68% 40%">
@@ -629,7 +642,7 @@ header nav a.on{color:var(--ink);background:var(--panel)}
    <p class="lead"><span lang="en">Every Khawla listing, with photos, video tours and the agent's direct contact.</span><span lang="ar">جميع عقارات خولة، مع الصور وجولات الفيديو والتواصل المباشر مع الوسيط.</span></p></div>
    <p class="pupd" id="pupd"></p>
   </div>
-  <div class="pfeat" id="pfeat" hidden><h3><span lang="en">★ Featured Properties</span><span lang="ar">★ عقارات مميزة</span></h3><div class="pgrid" id="pfeatlist"></div></div>
+  <div class="pfeat" id="pfeat" hidden><div class="pfh"><h3><span lang="en">★ Featured Properties</span><span lang="ar">★ عقارات مميزة</span></h3><button type="button" data-fgo="-1" aria-label="Back">‹</button><button type="button" data-fgo="1" aria-label="More">›</button></div><div class="pgrid" id="pfeatlist"></div></div>
   <div class="pcat" id="pcat" role="group" aria-label="Listing type">
    <button type="button" data-c="2"><span lang="en">Rent</span><span lang="ar">للإيجار</span> <i></i></button>
    <button type="button" data-c="1"><span lang="en">Buy</span><span lang="ar">للبيع</span> <i></i></button>
@@ -845,9 +858,14 @@ header nav a.on{color:var(--ink);background:var(--panel)}
    <label><span lang="en">Area</span><span lang="ar">المنطقة</span><select name="area"><option value="">Any · أي منطقة</option><option value="Al Juffair">Al Juffair · الجفير</option><option value="Seef">Seef · السيف</option><option value="Amwaj Islands">Amwaj Islands · جزر أمواج</option><option value="Reef Island">Reef Island · جزيرة الريف</option><option value="Bahrain Bay">Bahrain Bay · خليج البحرين</option><option value="Marassi Al Bahrain">Marassi Al Bahrain · مراسي البحرين</option><option value="Hidd">Hidd · الحد</option><option value="Adliya">Adliya · العدلية</option></select></label>
    <label><span lang="en">Bedrooms</span><span lang="ar">غرف النوم</span><select name="beds"><option value="">Any · أي عدد</option><option>Studio</option><option>1</option><option>2</option><option>3</option><option>4+</option></select></label>
    <label><span lang="en">Budget (BHD)</span><span lang="ar">الميزانية (د.ب)</span><input name="budget" inputmode="numeric"></label>
-   <label><span lang="en">Your name</span><span lang="ar">اسمك</span><input name="name" autocomplete="name"></label>
-   <button class="btn" type="submit"><span lang="en">Send on WhatsApp</span><span lang="ar">أرسل عبر واتساب</span></button>
+   <label><span lang="en">Your name</span><span lang="ar">اسمك</span><input name="name" autocomplete="name" maxlength="80"></label>
+   <label><span lang="en">Your mobile (WhatsApp)</span><span lang="ar">رقم هاتفك (واتساب)</span><input name="tel" type="tel" dir="ltr" autocomplete="tel" maxlength="30"></label>
+   <input name="site" class="flhp" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <label class="flck"><input type="checkbox" name="offers"><span lang="en">You may also send me offers and greetings</span><span lang="ar">أوافق على استلام العروض والتهاني</span></label>
+   <p class="fler" id="fle" role="alert"></p>
+   <button class="btn" type="submit"><span lang="en">Send my request</span><span lang="ar">أرسل طلبي</span></button>
   </form>
+  <div id="flok" role="status" hidden><p class="lead"><b><span lang="en">Thank you. We have your request and will contact you on WhatsApp.</span><span lang="ar">شكراً لك. استلمنا طلبك وسنتواصل معك عبر واتساب.</span></b></p><button type="button" class="btn o" id="flagain"><span lang="en">Send another request</span><span lang="ar">إرسال طلب آخر</span></button></div>
  </div>
 </section>
 
@@ -942,6 +960,7 @@ header nav a.on{color:var(--ink);background:var(--panel)}
     <a class="fp blue" href="tel:+97313300603"><svg viewBox="0 0 24 24" class="ln"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span><small><span lang="en">Office</span><span lang="ar">المكتب</span></small><b dir="ltr">+973 1330 0603</b></span></a>
    </div>
    <p>© <span id="yr">2026</span> <span lang="en">Khawla Real Estate and Sahala Properties, Kingdom of Bahrain</span><span lang="ar">خولة للعقارات وسهالة للعقارات، مملكة البحرين</span></p>
+   <a class="teamlink" href="https://team.kr-sp.com" rel="nofollow"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span lang="en">Agent Zone</span><span lang="ar">منطقة الوكلاء</span></a>
   </div>
  </div>
 </footer>
@@ -980,7 +999,8 @@ document.getElementById('f').addEventListener('submit',e=>{
 });
 }
 </script>
-<script src="js/listings.js?v=20261225a" defer></script>
+<script src="js/listings.js?v=20261227a" defer></script>
+<script src="js/team.js?v=20261227a" defer></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>{const f=document.getElementById('saest');if(f)f.addEventListener('submit',e=>{e.preventDefault();const g=i=>document.getElementById(i).value;
 const m=`Hello Sahala, I would like a free rent estimate for my property.\nArea/building: ${g('se-area')}\nBedrooms: ${g('se-beds')}\nFurnishing: ${g('se-furn')}${g('se-size')?`\nSize: ${g('se-size')} m²`:''}`;
@@ -996,7 +1016,6 @@ addEventListener('hashchange',f);f()})()</script>
 g.addEventListener('click',e=>{const v=e.target.closest('[data-igv]');if(v&&E){e.preventDefault();show(P.indexOf(v.dataset.igv));dl.showModal();return}});
 g.addEventListener('click',e=>{const b=e.target.closest('.igs');if(!b)return;e.preventDefault();const u='https://www.instagram.com/p/'+b.dataset.ig+'/';if(navigator.share)navigator.share({title:'Designat Interiors',url:u}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent('Designat Interiors: '+u),'_blank','noopener')});addEventListener('hashchange',()=>{if(location.hash==='#interior')load()});if(location.hash==='#interior')load()})()</script>
 <script>(function(){const m=document.getElementById('menu'),h=m.closest('header');m.addEventListener('click',()=>{const o=h.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'✕':'☰'});h.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{h.classList.remove('open');m.textContent='☰';m.setAttribute('aria-expanded','false')}))})()</script>
-<script>document.getElementById('flf').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));const ar=document.documentElement.lang==='ar';const m=(ar?['أرغب في تلقي العقارات الجديدة أولاً (أول نظرة).','النوع','المنطقة','الغرف','الميزانية','الاسم']:['Please add me to First Look alerts.','Looking to','Area','Bedrooms','Budget (BHD)','Name']);const t=[m[0],m[1]+': '+d.deal,m[2]+': '+(d.area||'Any'),m[3]+': '+(d.beds||'Any'),d.budget?m[4]+': '+d.budget:'',d.name?m[5]+': '+d.name:''].filter(Boolean).join('\n');const a=document.createElement('a');a.href='https://wa.me/97336634994?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()})</script>
 <script>/* Lead tracking: counts WhatsApp/call/email clicks per agent and listing. Set GA_ID to switch on. */
 (function(){const GA_ID='';if(!GA_ID||!/kr-sp\.com$/.test(location.hostname))return;
 const s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);

@@ -10,7 +10,7 @@ const fmt=n=>Number(n||0).toLocaleString('en-US');
 const CAT={1:['Buy','للبيع'],2:['Rent','للإيجار'],3:['Commercial sale','تجاري للبيع'],4:['Commercial rent','تجاري للإيجار']};
 const AREA_AR={"Al Juffair": "الجفير", "Seef": "السيف", "The Lagoon": "اللاجون", "Bahrain Bay": "خليج البحرين", "Amwaj Avenue": "أمواج أفينيو", "Reef Island": "جزيرة الريف", "Hidd": "الحد", "Marassi Al Bahrain": "مراسي البحرين", "Amwaj Marina": "مارينا أمواج", "Adliya": "العدلية", "Water Garden City": "ووتر جاردن سيتي", "Sanabis": "السنابس", "Busaiteen": "البسيتين", "Breeze of Dilmunia": "بريز ديلمونيا", "Essence of Dilmunia": "إسنس ديلمونيا", "Mahooz": "الماحوز", "Manama Sea Front": "واجهة المنامة البحرية", "Al Naseem": "النسيم", "Arad": "عراد", "Canal View": "كانال فيو", "Amwaj Islands": "جزر أمواج", "Marassi Residences": "مراسي ريزيدنسز", "Karbabad": "كرباباد", "Muharraq": "المحرق", "Riffa Al Sharqi": "الرفاع الشرقي", "The Treasure": "ذا تريجر", "Amwaj Homes": "أمواج هومز", "Al Marsa Floating City": "المرسى المدينة العائمة", "Amwaj Beachfront": "واجهة أمواج البحرية", "Diyar Al Muharraq": "ديار المحرق", "Dilmunia Island": "جزيرة ديلمونيا", "Manama": "المنامة", "Riffa": "الرفاع", "Capital Governorate": "محافظة العاصمة", "Muharraq Governorate": "محافظة المحرق", "Southern Governorate": "المحافظة الجنوبية", "Northern Governorate": "المحافظة الشمالية"};
 const AA=k=>T(k,AREA_AR[k]||k);const AB=k=>both(esc(k),esc(AREA_AR[k]||k));const LFB=s=>both(esc(s),esc((s||'').split(',').map(p=>AREA_AR[p.trim()]||p.trim()).join('، ')));
-const arTitle=x=>{const st=x.b==='studio';const t=st?'استوديو':(TYPE_AR[x.t]||x.t);const bd=x.b&&!st?(x.b==='1'?' غرفة نوم واحدة':' '+x.b+' غرف نوم'):'';return t+bd+' '+(isRent(x)?'للإيجار':'للبيع')+' في '+(AREA_AR[x.ln]||x.ln)};
+const arTitle=x=>{if(x.tia)return x.tia;const st=x.b==='studio';const t=st?'استوديو':(TYPE_AR[x.t]||x.t);const bd=x.b&&!st?(x.b==='1'?' غرفة نوم واحدة':' '+x.b+' غرف نوم'):'';return t+bd+' '+(isRent(x)?'للإيجار':'للبيع')+' في '+(AREA_AR[x.ln]||x.ln)};
 const TYPE_AR={Apartment:'شقة',Villa:'فيلا',Duplex:'دوبلكس','Whole Building':'مبنى كامل','Office Space':'مكتب',Penthouse:'بنتهاوس',Townhouse:'تاون هاوس'};
 const FURN={YES:['Furnished','مفروش'],PARTLY:['Semi-furnished','شبه مفروش'],NO:['Unfurnished','غير مفروش']};
 const IGSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>';
@@ -32,12 +32,23 @@ const saveFav=()=>{try{localStorage.setItem('kfav',JSON.stringify(FAV))}catch(e)
 const isNew=x=>DB&&DB.updated&&x.dt&&(Date.parse(DB.updated)-Date.parse(x.dt))<=5*864e5;
 const HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.8 1.2 5.3 3 1.5-1.8 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>';
 let FEAT=[];const isFeat=x=>FEAT.includes(String(x.id));
-const isOffplan=x=>/off.?plan|payment plan|\d+\s*(?:yrs?|years?)\s*payment|handover|under construction/i.test(x.ti||'');
+const isOffplan=x=>x.op||/off.?plan|payment plan|\d+\s*(?:yrs?|years?)\s*payment|handover|under construction/i.test(x.ti||'');
 const toObj=r=>({id:r[0],c:r[1],t:r[2],pr:r[3],per:r[4],ti:r[5],ln:r[6],lf:r[7],b:r[8],ba:r[9],sz:r[10],f:r[11],u:r[12],fo:r[13],nimg:(r[14]||[]).length,ic:r[15],ag:String(r[16]),v:r[17],dt:r[18],am:r[19]||[]});
-const img=(x,i)=>'';
+/* Listings and featured ads that the agents publish from team.kr-sp.com. If it can't be reached, the page works as before. */
+const TEAM=location.hostname==='localhost'&&window.TEAM_URL||'https://team.kr-sp.com',PH={};
+const teamFeed=fetch(TEAM+'/pub/site.json').then(r=>r.ok?r.json():null).catch(()=>null);
+const okPic=u=>typeof u==='string'&&(u.startsWith(SITE+'photos/')||u.startsWith(TEAM+'/pub/photo/'));
+function addTeam(t){
+ const hide=new Set((t.hide||[]).map(String)),own=(t.show||[]).map(o=>{const id=String(o.id).replace(/^pf-/,''),ph=(o.photos||[]).filter(okPic);PH[id]=ph;
+  return{id,c:+o.cat,t:o.type||'',pr:+o.price||0,per:+o.cat===2||+o.cat===3?'monthly':'sell',ti:o.title||'',tia:o.titleAr||'',ln:o.area||'',lf:o.area||'',b:String(o.beds||''),ba:String(o.baths||''),sz:o.size||'',f:o.furn||'',u:o.bills?'inclusive':'',nimg:ph.length,ic:ph.length,ag:String(o.ag),v:((o.video||'').match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)||[])[1]||'',dt:String(o.at||'').slice(0,10),am:o.am||[],de:o.desc||'',dea:o.descAr||'',op:!!o.offplan}});
+ const mine=new Set(own.map(x=>x.id));ALL=[...own,...ALL.filter(x=>!mine.has(x.id)&&!hide.has(x.id))];
+ if((t.featured||[]).length)FEAT=t.featured.map(String);
+ return own.length+hide.size;
+}
+const nPics=x=>PH[x.id]?PH[x.id].length:(PK&&PK[x.id]&&PK[x.id].g.length)||x.nimg;
 let PK=null;const PKF={},PKU={};
 const pack=n=>PKF[n]||(PKF[n]=new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='pk/'+n+'.jpg'}));
-function hyd(el){const k=el.dataset.pk;el.removeAttribute('data-pk');if(!PK)return;const [t,id,i]=k.split(':');const e=PK[id];if(!e)return el.remove();const ref=t==='t'?e.t:e.g[+i];if(!ref)return el.remove();
+function hyd(el){const k=el.dataset.pk;el.removeAttribute('data-pk');const [t,id,i]=k.split(':');if(PH[id]){const u=PH[id][t==='t'?0:+i];if(u)el.src=u;else el.style.visibility='hidden';return}if(!PK)return;const e=PK[id];if(!e)return el.remove();const ref=t==='t'?e.t:e.g[+i];if(!ref)return el.remove();
  if(PKU[k]){el.src=PKU[k];return}
  pack(ref[0]).then(im=>{const c=document.createElement('canvas');c.width=ref[3];c.height=ref[4];c.getContext('2d').drawImage(im,ref[1],ref[2],ref[3],ref[4],0,0,ref[3],ref[4]);
   c.toBlob(bl=>{PKU[k]=URL.createObjectURL(bl);el.src=PKU[k]},'image/jpeg',0.9)}).catch(()=>{el.style.visibility='hidden'})}
@@ -51,7 +62,7 @@ const bedsTxt=x=>x.b==='studio'?both('Studio','استوديو'):both(esc(x.b)+' 
 const pfUrl=x=>`https://www.propertyfinder.bh/to/${x.id}/en`;
 let URLS={};const shareUrl=x=>URLS[x.id]?SITE.replace(/\/$/,'')+URLS[x.id]:`${SITE}#p-${x.id}`;
 const agentOf=x=>DB.agents[x.ag]||{n:'Khawla Real Estate'};
-const cn=x=>Math.min(3,(PK&&PK[x.id]&&PK[x.id].g.length)||x.nimg||1);
+const cn=x=>Math.min(3,nPics(x)||1);
 const awa=x=>agentOf(x).wa||WA;
 const ttUrl=h=>`https://www.tiktok.com/@${encodeURIComponent(h)}`;
 const igUrl=h=>`https://www.instagram.com/${encodeURIComponent(h)}/`;
@@ -136,9 +147,9 @@ document.addEventListener('input',e=>{if(e.target.closest('.mort'))mortCalc();if
 document.addEventListener('change',e=>{if(e.target.closest('.book'))bookLink()});
 function openP(id){
  const x=ALL.find(y=>y.id===id);if(!x)return;
- const NG=(PK&&PK[x.id]&&PK[x.id].g.length)||x.nimg,NS=NG;const EMB=/kr-sp\.com$/.test(location.hostname)||location.hostname==='localhost';
+ const NG=nPics(x),NS=NG;const EMB=/kr-sp\.com$/.test(location.hostname)||location.hostname==='localhost';
  const a=agentOf(x);const f=FURN[x.f];
- const am=x.am.map(i=>DB.amen[i]).filter(Boolean);
+ const am=x.am.map(i=>typeof i==='string'?i:DB.amen[i]).filter(Boolean);
  $('#pdbody').innerHTML=`
   <div class="dgw"><div class="dgal" tabindex="0" aria-label="Photos">${Array.from({length:NG},(_,i)=>`<img data-pk="g:${esc(x.id)}:${i}" alt="Photo ${i+1}">`).join('')}</div>${NS>1?`<button type="button" class="garr gl" data-g="-1" aria-label="Previous photo">‹</button><button type="button" class="garr gr" data-g="1" aria-label="Next photo">›</button><span class="gcnt">1 / ${NS}</span>`:''}</div>
   ${x.v?(EMB?`<div class="dvid"><iframe src="https://www.youtube-nocookie.com/embed/${esc(x.v)}?rel=0&modestbranding=1&playsinline=1" title="Video tour" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:`<a class="dvid out" href="https://youtu.be/${esc(x.v)}" target="_blank" rel="noopener">${ic.play}${both('Play the video tour','شغّل جولة الفيديو')}</a>`):''}
@@ -157,6 +168,7 @@ function openP(id){
     ${!isRent(x)&&x.pr>0&&!isOffplan(x)?`<div class="mort"><h3>${both('Mortgage estimate','تقدير التمويل العقاري')}</h3>
      <div class="brow"><label>${both('Down payment %','الدفعة الأولى %')}<input type="number" id="mdp" value="20" min="0" max="90"></label><label>${both('Years','السنوات')}<input type="number" id="myr" value="25" min="1" max="30"></label><label>${both('Interest %','الفائدة %')}<input type="number" id="mrt" value="5.5" step="0.1" min="0" max="15"></label></div>
      <p class="mout" id="mout" data-pr="${x.pr}"></p><p class="mdeed">${both('Note: you can apply for a mortgage only when the property\'s title deed is available.','ملاحظة: لا يمكن التقدّم بطلب تمويل عقاري إلا عند توفر سند ملكية العقار.')}</p><small class="mnote">${both('A rough guide only. Your bank sets the final rate and terms.','تقدير تقريبي فقط، والبنك يحدد النسبة والشروط النهائية.')}</small></div>`:''}
+    ${x.de||x.dea?`<h3>${both('About this property','عن هذا العقار')}</h3><p class="pdesc">${both(esc(x.de||x.dea),esc(x.dea||x.de))}</p>`:''}
     ${am.length?`<h3>${both('Amenities','المرافق')}</h3><div class="specs">${am.map(m=>`<span>${esc(m)}</span>`).join('')}</div>`:''}
    </div>
    <aside class="dagent">
@@ -214,6 +226,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cs]');if(!
  const rtl=document.documentElement.dir==='rtl';const i=((+(w.dataset.i||0))+(+b.dataset.cs)*(rtl?-1:1)+n)%n;w.dataset.i=i;
  const im=w.querySelector('.pimg img');im.dataset.pk=i?`g:${id}:${i}`:`t:${id}`;hyd(im);
  w.querySelectorAll('.cdots i').forEach((d,k)=>d.classList.toggle('on',k===i))},true);
+document.querySelectorAll('[data-fgo]').forEach(b=>b.addEventListener('click',()=>{const l=$('#pfeatlist'),c=l.firstElementChild;if(c)l.scrollBy({left:(c.offsetWidth+18)*b.dataset.fgo*(document.documentElement.dir==='rtl'?-1:1),behavior:'smooth'})}));
 $('#fagent').addEventListener('change',e=>{st.agent=e.target.value;apply()});
 [['#farea','area'],['#ftype','type'],['#fbeds','beds'],['#fmax','max'],['#ffurn','furn'],['#fsort','sort']].forEach(([s,k])=>$(s).addEventListener('change',e=>{st[k]=e.target.value;apply()}));
 let qt;$('#fq').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=e.target.value;apply()},180)});
@@ -224,18 +237,20 @@ $('#freset').addEventListener('click',()=>{Object.assign(st,{q:'',area:'',type:'
 /* routing: #p-<id> opens a property, #agent-<id> filters by agent */
 function route(){
  const h=location.hash.slice(1);
- if(/^p-\d+$/.test(h)){const x=ALL.find(y=>y.id===h.slice(2));if(x){if(!inC(x,st.cat)){st.cat=String(x.c);fillSelects();apply()}openP(x.id)}return}
+ if(/^p-[\w-]+$/.test(h)){const x=ALL.find(y=>y.id===h.slice(2));if(x){if(!inC(x,st.cat)){st.cat=String(x.c);fillSelects();apply()}openP(x.id)}return}
  if(dlg.open)dlg.close();
  const m=h.match(/^agent-(\d+)$/);
  if(m&&DB.agents[m[1]]){st.agent=m[1];const cats=[...new Set(ALL.filter(x=>x.ag===m[1]).map(x=>String(x.c)))];if(!cats.includes(st.cat))st.cat=cats.includes('2')?'2':cats[0];fillSelects();apply();$('#listings').scrollIntoView()}
 }
 addEventListener('hashchange',route);
 
-Promise.all([fetch('data/listings.json').then(r=>r.json()),fetch('data/packs.json').then(r=>r.json()).catch(()=>({})),fetch('data/featured.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>({ids:[]})),fetch('data/urls.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([d,pk,fe,ur])=>{URLS=ur||{};
+Promise.all([fetch('data/listings.json').then(r=>r.json()),fetch('data/packs.json').then(r=>r.json()).catch(()=>({})),fetch('data/featured.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>({ids:[]})),fetch('data/urls.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(async([d,pk,fe,ur])=>{URLS=ur||{};
  PK=pk;DB=d;FEAT=(fe.ids||[]).map(String);ALL=d.rows.map(toObj);
- const fx=FEAT.map(id=>ALL.find(x=>String(x.id)===id)).filter(Boolean);if(fx.length){$('#pfeat').hidden=false;$('#pfeatlist').innerHTML=fx.map(card).join('')}
  $('#pupd').innerHTML=both('Listings updated '+esc(d.updated),'آخر تحديث للعقارات '+esc(d.updated));
- agentsBar();fillSelects();apply();route();
+ const draw=()=>{const fx=FEAT.map(id=>ALL.find(x=>String(x.id)===id)).filter(Boolean);$('#pfeat').hidden=!fx.length;$('#pfeatlist').innerHTML=fx.map(card).join('');agentsBar();fillSelects();apply()};
+ const first=await Promise.race([teamFeed,new Promise(r=>setTimeout(r,1500,'late'))]);
+ if(first&&first!=='late')addTeam(first);draw();route();
+ if(first==='late'){const t=await teamFeed;if(t){addTeam(t);draw();if(!dlg.open)route()}}
 }).catch(()=>{$('#plist').innerHTML=`<p class="pnone">${both('Listings could not load. Please refresh.','تعذر تحميل العقارات. حدّث الصفحة.')}</p>`});
 
 addEventListener('claude:export',e=>e.detail.setRows('#plist',view.map(x=>({Ref:x.id,Title:x.ti,Type:x.t,Area:x.lf,Price:'BHD '+fmt(x.pr)+(x.per==='monthly'?'/month':''),Beds:x.b,Baths:x.ba,'Size m²':x.sz,Agent:agentOf(x).n,Link:shareUrl(x)}))));
