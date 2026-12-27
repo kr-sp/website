@@ -211,7 +211,10 @@ function openP(id){
  fillDet(x);
  if(!dlg.open){dlg.showModal()}dlg.scrollTop=0;mortCalc();bookLink();
 }
-dlg.addEventListener('close',()=>{if(/^#p-/.test(location.hash))history.replaceState(null,'','#listings')});
+/* back button: each pop-up opened by a link is one history step; × or Esc go back to where the client was */
+let pDepth=0,pWasP=/^#p-/.test(location.hash);
+addEventListener('hashchange',()=>{const isP=/^#p-/.test(location.hash);if(!isP)pDepth=0;else if(history.state&&history.state.pd)pDepth=history.state.pd;else{pDepth=(pWasP?pDepth:0)+1;history.replaceState({pd:pDepth},'')}pWasP=isP},true);
+dlg.addEventListener('close',()=>{if(!/^#p-/.test(location.hash))return;if(pDepth>0){const n=pDepth;pDepth=0;history.go(-n)}else{const s=document.body.dataset.solo;history.replaceState(null,'',s?'#'+s:location.pathname+location.search);pWasP=false}});
 $('#pdclose').addEventListener('click',()=>dlg.close());
 function gGo(d){const s=dlg.querySelector('.dgal');if(!s)return;const n=s.children.length;if(n<2)return;const rtl=document.documentElement.dir==='rtl';const cur=Math.round(Math.abs(s.scrollLeft)/s.clientWidth);const nx=(cur+d+n)%n;s.scrollTo({left:(rtl?-1:1)*nx*s.clientWidth,behavior:Math.abs(nx-cur)>1?'instant':'smooth'})}
 dlg.addEventListener('click',e=>{if(e.target===dlg)return dlg.close();const g=e.target.closest('[data-g]');if(g)return gGo(+g.dataset.g);

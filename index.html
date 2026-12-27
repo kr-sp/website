@@ -255,7 +255,7 @@ header.open nav a{padding:12px 6px;font-size:17px;border-bottom:1px solid var(--
 .pnone{grid-column:1/-1;color:var(--soft)}
 #pdlg{width:min(1100px,96vw);max-height:94vh;padding:0;border:0;border-radius:18px;background:var(--bg);color:var(--ink);overflow:auto}
 #pdlg::backdrop{background:rgba(8,12,32,.7)}
-.pdx{position:absolute;top:10px;inset-inline-end:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:#1b2a6e;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.pdx{position:sticky;top:10px;float:inline-end;margin:10px 10px -52px;z-index:5;height:42px;padding:0 18px;border-radius:21px;border:0;background:rgba(255,255,255,.96);color:#1b2a6e;font-size:16px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .dgw{position:relative}
 .vslide{flex:0 0 100%;position:relative;display:grid;place-items:center;scroll-snap-align:start;color:#fff;text-decoration:none;aspect-ratio:3/2;max-height:58vh;overflow:hidden}
 .vslide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.45);cursor:pointer}
@@ -680,7 +680,7 @@ header nav a.on{color:var(--ink);background:var(--panel)}
   <p style="text-align:center;margin-top:28px"><button type="button" class="btn" id="pmore" hidden><span lang="en">Show more</span><span lang="ar">عرض المزيد</span></button></p>
  </div>
 </section>
-<dialog id="pdlg" aria-labelledby="pdtitle"><button type="button" class="pdx" id="pdclose" aria-label="Close">×</button><div id="pdbody"></div></dialog>
+<dialog id="pdlg" aria-labelledby="pdtitle"><button type="button" class="pdx" id="pdclose" aria-label="Back"><span lang="en">‹ Back</span><span lang="ar">› رجوع</span></button><div id="pdbody"></div></dialog>
 <div class="ptoast" id="ptoast" role="status" hidden></div>
 
 <section class="band solo" id="agents">
@@ -1007,14 +1007,14 @@ document.getElementById('f').addEventListener('submit',e=>{
 });
 }
 </script>
-<script src="js/listings.js?v=20261227d" defer></script>
+<script src="js/listings.js?v=20261227k" defer></script>
 <script src="js/team.js?v=20261227a" defer></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>{const f=document.getElementById('saest');if(f)f.addEventListener('submit',e=>{e.preventDefault();const g=i=>document.getElementById(i).value;
 const m=`Hello Sahala, I would like a free rent estimate for my property.\nArea/building: ${g('se-area')}\nBedrooms: ${g('se-beds')}\nFurnishing: ${g('se-furn')}${g('se-size')?`\nSize: ${g('se-size')} m²`:''}`;
 const a=document.createElement('a');a.href='https://wa.me/97336634994?text='+encodeURIComponent(m);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()})}</script>
 <script>(function(){const S=['listings','agents','sahala','interior','about','contact'];const N=document.querySelectorAll('nav[aria-label="Main"] a');
-function f(){let h=location.hash.slice(1);if(/^(p|agent)-/.test(h))h='listings';if(h==='services')h='about';if(h==='faq')h='contact';
+let fLast=location.hash,fInit=true;function f(){let h=location.hash.slice(1);const prev=fLast,init=fInit;fLast=location.hash;fInit=false;if(!init&&/^p-/.test(h))return;if(!init&&/^#p-/.test(prev)&&(document.body.dataset.solo||'')===(S.includes(h)?h:''))return;if(/^(p|agent)-/.test(h))h='listings';if(h==='services')h='about';if(h==='faq')h='contact';
 const was=document.body.dataset.solo;
 if(S.includes(h)){document.body.dataset.solo=h;document.querySelectorAll('main>section').forEach(e=>e.classList.remove('solo-first'));const e=document.getElementById(h);e&&e.classList.add('solo-first');if(!/^#(p|agent)-/.test(location.hash)){scrollTo(0,0);setTimeout(()=>scrollTo(0,0),0)}}
 else{delete document.body.dataset.solo;if(h&&h!=='top'){const e=document.getElementById(h);e&&e.scrollIntoView()}else if(was)scrollTo(0,0)}
