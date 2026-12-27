@@ -580,7 +580,10 @@ header nav a.on{color:var(--ink);background:var(--panel)}
 .nb img{width:100%;height:100%;max-height:300px;min-height:220px;object-fit:cover;display:block}.nb article>div{padding:24px 28px;display:grid;gap:8px;align-content:center;justify-items:start;color:#1c1c28}
 .nb h2{margin:0;font-size:28px;line-height:1.2;color:#1b2a6e;overflow-wrap:anywhere}.nb p{margin:0;overflow-wrap:anywhere}.nb .nl{padding:4px 12px;border-radius:999px;background:#80662f;color:#fff;font-size:13px;font-weight:600}
 .fl .flf{grid-template-columns:repeat(6,minmax(0,1fr))}.fl .flf .flck{grid-column:1/-1;flex-direction:row;align-items:center;gap:10px}.fl .flf .flck input{width:20px;height:20px;flex:none}.fl .flf .btn{grid-column:1/-1;justify-self:start;background:#1c2a6b}.flf{position:relative}.fl .flf .flhp{position:absolute;bottom:0;inset-inline-start:0;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}.fler{grid-column:1/-1;margin:0;color:#b3261e;font-weight:600}.fler:empty{display:none}.flf[hidden],#flok[hidden]{display:none!important}
-.pfeat .cdots{display:none}.pcard .pprice{min-width:0}.pcard .pref{max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pfeat .cdots{display:none}.pfeat{margin:20px 0 26px;padding:20px 22px 22px;background:#eef1fb;border:2px solid #1c2a6b}.pfeat .pfh h3{display:flex;align-items:center;gap:10px;color:#1c2a6b}.pfstar{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#1c2a6b;color:#f0cf7a;font-size:18px;line-height:1;flex:none}
+.pfh button{border-color:#1c2a6b}.pfh button:hover{background:#1c2a6b;color:#fff}.pfeat #pfeatlist{scrollbar-width:none;margin-top:14px}#pfeatlist::-webkit-scrollbar{display:none}
+.pfeat .pcard{outline:3px solid #1c2a6b;outline-offset:-1px}.pbs .pbadge.feat{background:#1c2a6b!important;color:#fff;border:1px solid #f0cf7a;backdrop-filter:none}.pfeat .pbs .pbadge.feat{font-size:12px;padding:4px 11px}.pbadge.feat b{color:#f0cf7a}
+@media(max-width:700px){.pfeat{padding:14px 12px}.pfeat .pfh{gap:6px}.pfeat .pfh h3{font-size:19px;gap:7px}.pfstar{width:28px;height:28px;font-size:15px}}.pcard .pprice{min-width:0}.pcard .pref{max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pdesc{white-space:pre-line;overflow-wrap:anywhere}
 .teamlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#aeb6dd;font-size:13px;text-decoration:none}.teamlink:hover,.teamlink:focus-visible{color:#fff;text-decoration:underline}.teamlink svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
 @media(max-width:900px){.fl .flf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.nb article{grid-template-columns:minmax(0,1fr)}.nb img{height:200px;min-height:0}.nb article>div{padding:18px}.nb h2{font-size:24px}}
@@ -642,7 +645,6 @@ header nav a.on{color:var(--ink);background:var(--panel)}
    <p class="lead"><span lang="en">Every Khawla listing, with photos, video tours and the agent's direct contact.</span><span lang="ar">جميع عقارات خولة، مع الصور وجولات الفيديو والتواصل المباشر مع الوسيط.</span></p></div>
    <p class="pupd" id="pupd"></p>
   </div>
-  <div class="pfeat" id="pfeat" hidden><div class="pfh"><h3><span lang="en">★ Featured Properties</span><span lang="ar">★ عقارات مميزة</span></h3><button type="button" data-fgo="-1" aria-label="Back">‹</button><button type="button" data-fgo="1" aria-label="More">›</button></div><div class="pgrid" id="pfeatlist"></div></div>
   <div class="pcat" id="pcat" role="group" aria-label="Listing type">
    <button type="button" data-c="2"><span lang="en">Rent</span><span lang="ar">للإيجار</span> <i></i></button>
    <button type="button" data-c="1"><span lang="en">Buy</span><span lang="ar">للبيع</span> <i></i></button>
@@ -668,6 +670,7 @@ header nav a.on{color:var(--ink);background:var(--panel)}
   <button type="button" class="btn o" id="pmapbtn"><span lang="en">🗺 Map by area</span><span lang="ar">🗺 الخريطة حسب المنطقة</span></button>
   <div id="pmap" hidden></div>
   <p class="pmapnote" hidden><span lang="en">The map shows areas only. Ask the agent for the exact location.</span><span lang="ar">الخريطة تعرض المناطق فقط. اسأل الوسيط عن الموقع الدقيق.</span></p>
+  <div class="pfeat" id="pfeat" hidden><div class="pfh"><h3><span class="pfstar" aria-hidden="true">★</span><span lang="en">Featured Properties</span><span lang="ar">عقارات مميزة</span></h3><button type="button" data-fgo="-1" aria-label="Back">‹</button><button type="button" data-fgo="1" aria-label="More">›</button></div><div class="pgrid" id="pfeatlist"></div></div>
   <div class="pgrid" id="plist"></div>
   <p style="text-align:center;margin-top:28px"><button type="button" class="btn" id="pmore" hidden><span lang="en">Show more</span><span lang="ar">عرض المزيد</span></button></p>
  </div>
@@ -999,7 +1002,7 @@ document.getElementById('f').addEventListener('submit',e=>{
 });
 }
 </script>
-<script src="js/listings.js?v=20261227a" defer></script>
+<script src="js/listings.js?v=20261227b" defer></script>
 <script src="js/team.js?v=20261227a" defer></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>{const f=document.getElementById('saest');if(f)f.addEventListener('submit',e=>{e.preventDefault();const g=i=>document.getElementById(i).value;
