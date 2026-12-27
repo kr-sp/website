@@ -1,0 +1,340 @@
+{
+ "live": 391,
+ "fields_filled": {
+  "age": 110,
+  "amenities[]": 782,
+  "assignedTo.id": 391,
+  "assignedTo.name": 391,
+  "assignedTo.photos.thumbnail": 391,
+  "availableFrom": 391,
+  "bathrooms": 391,
+  "bedrooms": 389,
+  "category": 391,
+  "compliance.type": 391,
+  "createdAt": 391,
+  "createdBy.id": 391,
+  "createdBy.name": 391,
+  "createdBy.photos.thumbnail": 391,
+  "description.ar": 25,
+  "description.en": 391,
+  "developer": 108,
+  "floorNumber": 100,
+  "furnishingType": 391,
+  "id": 391,
+  "location.id": 391,
+  "media.images[]": 391,
+  "media.images[].original.height": 387,
+  "media.images[].original.url": 391,
+  "media.images[].original.width": 387,
+  "media.images[].watermarked.url": 391,
+  "media.videos.default": 214,
+  "media.videos.view360": 104,
+  "numberOfFloors": 21,
+  "ownerName": 2,
+  "parkingSlots": 348,
+  "plotSize": 2,
+  "portals.propertyfinder.isLive": 391,
+  "portals.propertyfinder.publishedAt": 391,
+  "price.amounts.monthly": 197,
+  "price.amounts.sale": 194,
+  "price.downpayment": 30,
+  "price.numberOfCheques": 2,
+  "price.numberOfMortgageYears": 30,
+  "price.paymentMethods[]": 388,
+  "price.type": 391,
+  "price.utilitiesInclusive": 182,
+  "products.featured.createdAt": 92,
+  "products.featured.expiresAt": 92,
+  "products.featured.id": 92,
+  "products.featured.renewalEnabled": 46,
+  "products.standard.createdAt": 299,
+  "products.standard.expiresAt": 299,
+  "products.standard.id": 299,
+  "products.standard.renewalEnabled": 295,
+  "projectStatus": 194,
+  "qualityScore.color": 391,
+  "qualityScore.details.description.color": 391,
+  "qualityScore.details.description.group": 391,
+  "qualityScore.details.description.help": 4,
+  "qualityScore.details.description.helpAr": 4,
+  "qualityScore.details.description.tag": 391,
+  "qualityScore.details.description.tagAr": 391,
+  "qualityScore.details.description.value": 391,
+  "qualityScore.details.description.weight": 391,
+  "qualityScore.details.hasAgentUser.color": 391,
+  "qualityScore.details.hasAgentUser.group": 391,
+  "qualityScore.details.hasAgentUser.tag": 391,
+  "qualityScore.details.hasAgentUser.tagAr": 391,
+  "qualityScore.details.hasAgentUser.value": 391,
+  "qualityScore.details.hasAgentUser.weight": 391,
+  "qualityScore.details.image.color": 391,
+  "qualityScore.details.image.group": 391,
+  "qualityScore.details.image.help": 4,
+  "qualityScore.details.image.helpAr": 4,
+  "qualityScore.details.image.tag": 391,
+  "qualityScore.details.image.tagAr": 391,
+  "qualityScore.details.image.value": 387,
+  "qualityScore.details.image.weight": 391,
+  "qualityScore.details.imageDiversity.color": 391,
+  "qualityScore.details.imageDiversity.group": 391,
+  "qualityScore.details.imageDiversity.tag": 391,
+  "qualityScore.details.imageDiversity.tagAr": 391,
+  "qualityScore.details.imageDiversity.value": 391,
+  "qualityScore.details.imageDiversity.weight": 391,
+  "qualityScore.details.imageDuplicates.color": 391,
+  "qualityScore.details.imageDuplicates.group": 391,
+  "qualityScore.details.imageDuplicates.help": 391,
+  "qualityScore.details.imageDuplicates.helpAr": 391,
+  "qualityScore.details.imageDuplicates.tag": 391,
+  "qualityScore.details.imageDuplicates.tagAr": 391,
+  "qualityScore.details.imageDuplicates.value": 391,
+  "qualityScore.details.imageDuplicates.weight": 391,
+  "qualityScore.details.imagesDimensions.color": 391,
+  "qualityScore.details.imagesDimensions.group": 391,
+  "qualityScore.details.imagesDimensions.help": 391,
+  "qualityScore.details.imagesDimensions.helpAr": 391,
+  "qualityScore.details.imagesDimensions.tag": 391,
+  "qualityScore.details.imagesDimensions.tagAr": 391,
+  "qualityScore.details.imagesDimensions.value": 388,
+  "qualityScore.details.imagesDimensions.weight": 391,
+  "qualityScore.details.listingCompletion.color": 391,
+  "qualityScore.details.listingCompletion.group": 391,
+  "qualityScore.details.listingCompletion.tag": 391,
+  "qualityScore.details.listingCompletion.tagAr": 391,
+  "qualityScore.details.listingCompletion.value": 391,
+  "qualityScore.details.listingCompletion.weight": 391,
+  "qualityScore.details.location.color": 391,
+  "qualityScore.details.location.group": 391,
+  "qualityScore.details.location.help": 1,
+  "qualityScore.details.location.helpAr": 1,
+  "qualityScore.details.location.tag": 391,
+  "qualityScore.details.location.tagAr": 391,
+  "qualityScore.details.location.value": 391,
+  "qualityScore.details.location.weight": 391,
+  "qualityScore.details.title.color": 391,
+  "qualityScore.details.title.group": 391,
+  "qualityScore.details.title.tag": 391,
+  "qualityScore.details.title.tagAr": 391,
+  "qualityScore.details.title.value": 391,
+  "qualityScore.details.title.weight": 391,
+  "qualityScore.value": 391,
+  "reference": 391,
+  "size": 391,
+  "state.stage": 391,
+  "state.type": 391,
+  "title.ar": 24,
+  "title.en": 391,
+  "type": 391,
+  "unitNumber": 140,
+  "updatedAt": 391,
+  "updatedBy.id": 391,
+  "updatedBy.name": 391,
+  "updatedBy.photos.thumbnail": 391
+ },
+ "sample": {
+  "amenities": [
+   "balcony",
+   "barbecue-area"
+  ],
+  "assignedTo": {
+   "id": 6179,
+   "name": "Mohammed Obaida",
+   "photos": {
+    "thumbnail": "https://static.shared.propertyfinder.bh/media/images/agent_image/6179/72585b86-5dd1-4e6d-ba2b-2796128c476f/130x100.jpg?v=5e063cc271b2d4f11f6f8560133d6bed"
+   }
+  },
+  "availableFrom": "2026-12-16",
+  "bathrooms": "3",
+  "bedrooms": "3",
+  "category": "residential",
+  "compliance": {
+   "type": "bahrain_rera"
+  },
+  "createdAt": "2026-12-16T20:20:48.163892994Z",
+  "createdBy": {
+   "id": 6179,
+   "name": "Mohammed Obaida",
+   "photos": {
+    "thumbnail": "https://static.shared.propertyfinder.bh/media/images/agent_image/6179/72585b86-5dd1-4e6d-ba2b-2796128c476f/130x100.jpg?v=5e063cc271b2d4f11f6f8560133d6bed"
+   }
+  },
+  "description": {
+   "en": "160 SQM | 3BR + Maid Room | Resort-Style Living\n\nExperience luxury family living in this expansive 160 SQM layout. This home boasts a master bedroom with en-suite, two additional bedrooms, a practical maid's room, and a separate laundry area. Enjoy exclusive access to a swimming pool, children's play area, fully-equipped gym, and beautifully maintained gardens, all within a secure 24/7 gated commu..."
+  },
+  "furnishingType": "semi-furnished",
+  "id": "00355P3ZSKSCGQJRBRY2VRG0MR",
+  "location": {
+   "id": 115
+  },
+  "media": {
+   "images": [
+    {
+     "original": {
+      "height": 894,
+      "url": "https://static.shared.propertyfinder.bh/media/images/listing/00355P3ZSKSCGQJRBRY2VRG0MR/bbe3faa0-8af7-4d69-b2c0-4bfcd172b7f2/original.jpg?v=70a0dd45981522e91c587b7744cdf7a1",
+      "width": 1312
+     },
+     "watermarked": {
+      "url": "https://static.shared.propertyfinder.bh/media/images/listing/00355P3ZSKSCGQJRBRY2VRG0MR/bbe3faa0-8af7-4d69-b2c0-4bfcd172b7f2/watermarked.jpg?v=c6d5a408c85ed7b8770be35c09146651"
+     }
+    },
+    {
+     "original": {
+      "height": 894,
+      "url": "https://static.shared.propertyfinder.bh/media/images/listing/00355P3ZSKSCGQJRBRY2VRG0MR/1dc5606f-951b-45c2-8ea0-ee6b637bdb80/original.jpg?v=1fa2c786f4847dad693b6d2d647a9a29",
+      "width": 1312
+     },
+     "watermarked": {
+      "url": "https://static.shared.propertyfinder.bh/media/images/listing/00355P3ZSKSCGQJRBRY2VRG0MR/1dc5606f-951b-45c2-8ea0-ee6b637bdb80/watermarked.jpg?v=d769606cc04df83a3378e8ea154dedf2"
+     }
+    }
+   ],
+   "videos": {
+    "default": "https://youtu.be/RPYqoWpb-2o?feature=shared",
+    "view360": "https://youtu.be/RPYqoWpb-2o?feature=shared"
+   }
+  },
+  "parkingSlots": 1,
+  "portals": {
+   "propertyfinder": {
+    "isLive": true,
+    "publishedAt": "2026-12-16T20:21:30.926948993Z"
+   }
+  },
+  "price": {
+   "amounts": {
+    "monthly": 450
+   },
+   "type": "monthly",
+   "utilitiesInclusive": true
+  },
+  "products": {
+   "standard": {
+    "createdAt": "2026-12-16T20:21:30Z",
+    "expiresAt": "2027-01-16T20:21:30Z",
+    "id": "standard",
+    "renewalEnabled": true
+   }
+  },
+  "qualityScore": {
+   "color": "green",
+   "details": {
+    "description": {
+     "color": "green",
+     "group": "description",
+     "tag": "Ok",
+     "tagAr": "جيد",
+     "value": 16,
+     "weight": 16
+    },
+    "hasAgentUser": {
+     "color": "green",
+     "group": "has_agent_user",
+     "tag": "Ok",
+     "tagAr": "جيد",
+     "value": 5,
+     "weight": 5
+    },
+    "image": {
+     "color": "green",
+     "group": "image",
+     "tag": "17 / 30",
+     "tagAr": "17 / 30",
+     "value": 10,
+     "weight": 10
+    },
+    "imageDiversity": {
+     "color": "green",
+     "group": "image",
+     "tag": "Ok",
+     "tagAr": "جيد",
+     "value": 5,
+     "weight": 5
+    },
+    "imageDuplicates": {
+     "color": "green",
+     "group": "image",
+     "help": "Photos are unique",
+     "helpAr": "الصور فريدة من نوعها",
+     "tag": "Ok",
+     "tagAr": "جيد",
+     "value": 15,
+     "weight": 15
+    },
+    "imagesDimensions": {
+     "color": "green",
+     "group": "image",
+     "help": "Correct photo sizes",
+     "helpAr": "أحجام الصور صحيحة",
+     "tag": "Ok",
+     "tagAr": "جيد",
+     "value": 15,
+     "weight": 15
+    },
+    "listingCompletion": {
+     "color": "green",
+     "group": "listing_completion",
+     "tag": "Ok",
+     "tagAr": "جيد",
+     "value": 2,
+     "weight": 2
+    },
+    "location": {
+     "color": "green",
+     "group": "location",
+     "tag": "3 / 3",
+     "tagAr": "3 / 3",
+     "value": 17,
+     "weight": 17
+    },
+    "title": {
+     "color": "green",
+     "group": "title",
+     "tag": "Ok",
+     "tagAr": "جيد",
+     "value": 15,
+     "weight": 15
+    }
+   },
+   "value": 100
+  },
+  "reference": "00355P3ZSKSCGQJRBRY2VRG0MR",
+  "size": 160,
+  "state": {
+   "stage": "live",
+   "type": "live"
+  },
+  "title": {
+   "en": "Stunning Semi Furnished Apartment With Maid Room"
+  },
+  "type": "apartment",
+  "updatedAt": "2026-12-16T20:22:02.964268399Z",
+  "updatedBy": {
+   "id": 6179,
+   "name": "Mohammed Obaida",
+   "photos": {
+    "thumbnail": "https://static.shared.propertyfinder.bh/media/images/agent_image/6179/72585b86-5dd1-4e6d-ba2b-2796128c476f/130x100.jpg?v=5e063cc271b2d4f11f6f8560133d6bed"
+   }
+  }
+ },
+ "desc_samples": [
+  {
+   "id": "00355P3ZSKSCGQJRBRY2VRG0MR",
+   "desc": {
+    "en": "160 SQM | 3BR + Maid Room | Resort-Style Living\n\nExperience luxury family living in this expansive 160 SQM layout. This home boasts a master bedroom with en-suite, two additional bedrooms, a practical maid's room, and a separate laundry area. Enjoy exclusive access to a swimming pool, children's play area, fully-equipped gym, and beautifully maintained gardens, all within a secure 24/7 gated commu..."
+   }
+  },
+  {
+   "id": "01K29RH7K0ZFBZPTR9DT3KP29Q",
+   "desc": {
+    "en": "Most luxuries Tower By Rotana Sea View\n\nApartments for sale in Bahrain Bay\n\nBahrain Bay, uniquely combines relaxation and luxury in the heart of the capital\nWill offer a unique lifestyle proposition with residential, commercial, tourist,\nretail and public facilities\n\n\n\nABOUT APARTMENT:\n\n• Luxurious and stylish Sea View\n• Well appointed living & dining area with Sound proof stained glass windows\n• ..."
+   }
+  },
+  {
+   "id": "01K889FW76RQY5DPAG38QM82KR",
+   "desc": {
+    "en": "MODERN AND BRIGHT IN PRIME AREA\n\n\n\nABOUT APARTMENT:\n- Well appointed bright living and dining area with 55 inch LED TV\n- Sound proof stained glass windows\n- Centralized Air Conditioning system\n- Good size bedrooms with en-suite bathrooms\n- Fully fitted open kitchen with all appliances…. Dishwasher\n- Guests toilet\n- Balcony\n\n\n\nPrice – 425 BHD Inclusive \n\n\nTOWER FACILITIES:\n– Security and high-tech ..."
+   }
+  }
+ ]
+}
