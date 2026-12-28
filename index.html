@@ -1024,14 +1024,7 @@ addEventListener('hashchange',f);f()})()</script>
 g.addEventListener('click',e=>{const v=e.target.closest('[data-igv]');if(v&&E){e.preventDefault();show(P.indexOf(v.dataset.igv));dl.showModal();return}});
 g.addEventListener('click',e=>{const b=e.target.closest('.igs');if(!b)return;e.preventDefault();const u='https://www.instagram.com/p/'+b.dataset.ig+'/';if(navigator.share)navigator.share({title:'Designat Interiors',url:u}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent('Designat Interiors: '+u),'_blank','noopener')});addEventListener('hashchange',()=>{if(location.hash==='#interior')load()});if(location.hash==='#interior')load()})()</script>
 <script>(function(){const m=document.getElementById('menu'),h=m.closest('header');m.addEventListener('click',()=>{const o=h.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'✕':'☰'});h.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{h.classList.remove('open');m.textContent='☰';m.setAttribute('aria-expanded','false')}))})()</script>
-<script>/* Lead tracking: counts WhatsApp/call/email clicks per agent and listing. Set GA_ID to switch on. */
-(function(){const GA_ID='';if(!GA_ID||!/kr-sp\.com$/.test(location.hostname))return;
-const s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
-window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA_ID,{anonymize_ip:true});
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="https://wa.me/"],a[href^="tel:"],a[href^="mailto:"]');if(!a)return;
- const h=a.getAttribute('href'),ch=h.startsWith('tel:')?'call':h.startsWith('mailto:')?'email':(/wa\.me\/\?/.test(h)?'share':'whatsapp');
- const t=decodeURIComponent(h),ref=(t.match(/Ref:? ?(\d{6,})/)||t.match(/الرقم المرجعي: (\d+)/)||[])[1]||'',num=(h.match(/wa\.me\/(\d+)/)||h.match(/tel:\+?(\d+)/)||[])[1]||'';
- gtag('event','lead_'+ch,{agent_number:num,listing_ref:ref,page:location.pathname+location.hash})},true)})()</script>
+<script src="/assets/track.js" defer></script>
 <script>document.querySelectorAll('.faqtabs button').forEach(b=>b.addEventListener('click',()=>{const g=b.dataset.g;b.parentNode.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});document.querySelectorAll('.faqp').forEach(p=>p.hidden=p.dataset.g!==g)}))</script>
 </body>
 </html>
