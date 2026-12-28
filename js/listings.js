@@ -56,7 +56,7 @@ const teamFeed=fetch(TEAM+'/pub/site.json').then(r=>r.ok?r.json():null).catch(()
 const okPic=u=>{if(typeof u!=='string')return false;const m=/^pk:([\w-]+):(\d+)$/.exec(u);return m?!!(PK&&PK[m[1]]&&PK[m[1]].g[+m[2]]):u.startsWith(SITE+'photos/')||u.startsWith(TEAM+'/pub/photo/')};
 function addTeam(t){
  const hide=new Set((t.hide||[]).map(String)),own=(t.show||[]).map(o=>{const id=String(o.id).replace(/^pf-/,''),ph=(o.photos||[]).filter(okPic);PH[id]=ph;
-  return{id,c:+o.cat,t:o.type||'',pr:+o.price||0,per:+o.cat===2||+o.cat===3?'monthly':'sell',ti:o.title||'',tia:o.titleAr||'',ln:o.area||'',lf:o.area||'',b:String(o.beds||''),ba:String(o.baths||''),sz:o.size||'',f:o.furn||'',u:o.bills?'inclusive':'',nimg:ph.length,ic:ph.length,ag:String(o.ag),v:((o.video||'').match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)||[])[1]||'',dt:String(o.at||'').slice(0,10),am:o.am||[],de:o.desc||'',dea:o.descAr||'',op:!!o.offplan}});
+  return{id,c:+o.cat,t:o.type||'',pr:+o.price||0,per:+o.cat===2||+o.cat===4?'monthly':'sell',ti:o.title||'',tia:o.titleAr||'',ln:o.area||'',lf:o.area||'',b:String(o.beds||''),ba:String(o.baths||''),sz:o.size||'',f:o.furn||'',u:o.bills?'inclusive':'',nimg:ph.length,ic:ph.length,ag:String(o.ag),v:((o.video||'').match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)||[])[1]||'',dt:String(o.at||'').slice(0,10),am:o.am||[],de:o.desc||'',dea:o.descAr||'',op:!!o.offplan}});
  const mine=new Set(own.map(x=>x.id));ALL=[...own,...ALL.filter(x=>!mine.has(x.id)&&!hide.has(x.id))];
  if((t.featured||[]).length)FEAT=t.featured.map(String);
  return own.length+hide.size;

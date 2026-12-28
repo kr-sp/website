@@ -265,6 +265,10 @@ def offer_ld(x):
     return o
 
 def deal_path(x): return "/commercial/" if x.commercial else ("/rent/" if x.rent else "/buy/")
+def area_path(x):
+    """The area page of a listing, or the Rent/Buy/Commercial page when nothing is left in that area."""
+    dp = deal_path(x)
+    return f"{dp}{slug(x.ln)}/" if any(y.ln == x.ln and deal_path(y) == dp for y in ALL) else dp
 def deal_name(x): return t("Commercial", "تجاري") if x.commercial else (t("Rent", "إيجار") if x.rent else t("Buy", "شراء"))
 
 def guide_html(area, ln=None):
@@ -393,7 +397,7 @@ def build_listing(x):
 <button class="btn o nat" type="button" hidden data-native="{SITE}{P(x.url)}" data-title="{e(H1(x))}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11A2.99 2.99 0 0 0 21 5a3 3 0 1 0-5.91.7L8.04 9.81A3 3 0 1 0 6 15c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65A2.92 2.92 0 1 0 18 16.08z"/></svg> {t("Share (Instagram &amp; more)", "مشاركة (إنستغرام والمزيد)")}</button></div></aside>
 <div class="sticky-wa"><a class="btn wa" href="{wa_link(x)}" rel="noopener">{t("WhatsApp " + first, "واتساب " + first)}</a><a class="btn o" href="/#p-{x.id}">{t("Book a viewing", "احجز معاينة")}</a></div>"""
     dp = deal_path(x)
-    crumbs = [(t("Home", "الرئيسية"), "/"), (deal_name(x), dp), (area_t(x.ln), f"{dp}{slug(x.ln)}/"), (H1(x), x.url)]
+    crumbs = [(t("Home", "الرئيسية"), "/"), (deal_name(x), dp), (area_t(x.ln), area_path(x)), (H1(x), x.url)]
     if AR():
         title = (shut_word(x) + ": " if shut else "") + listing_title(x, furn)
         desc = f"{x.h1_ar}: {x.price_ar}{'، ' + furn[1] if furn[1] else ''}{'، ' + str(x.sz) + ' م²' if x.sz else ''}. تواصل مع الوسيط مباشرة عبر واتساب. رقم {x.id}."
@@ -404,14 +408,14 @@ def build_listing(x):
         desc = t(f"{shut_word(x)}: {x.h1}, listed at {x.price_en}. See similar homes available now with Khawla Real Estate. Ref {x.id}.",
                  f"{shut_word(x)}: {x.h1_ar}، بسعر {x.price_ar}. شاهد عقارات مشابهة متاحة الآن لدى خولة للعقارات. رقم {x.id}.")
     shutbox = (f'<div class="shut"><span class="tag">{shut_word(x)}</span><p>' + t(f"This home has been {'rented' if x.rent else 'sold'}. Here are similar homes available now.",
-               ("تم تأجير هذا العقار" if x.rent else "تم بيع هذا العقار") + ". إليك عقارات مشابهة متاحة الآن.") + f'</p></div>{grid(similar[:3])}<p><a href="{P(deal_path(x) + slug(x.ln) + "/")}">' + t(("See all rentals" if x.rent else "See all properties for sale") + " in " + x.ln, ("كل العقارات للإيجار" if x.rent else "كل العقارات للبيع") + " في " + x.ar_area) + ' →</a></p>') if shut else ""
+               ("تم تأجير هذا العقار" if x.rent else "تم بيع هذا العقار") + ". إليك عقارات مشابهة متاحة الآن.") + f'</p></div>{grid(similar[:3])}<p><a href="{P(area_path(x))}">' + t(("See all rentals" if x.rent else "See all properties for sale") + " in " + x.ln, ("كل العقارات للإيجار" if x.rent else "كل العقارات للبيع") + " في " + x.ar_area) + ' →</a></p>') if shut else ""
     body = f"""{shutbox}<p class="ar h1ar" lang="{"en" if AR() else "ar"}" dir="{"ltr" if AR() else "rtl"}">{e(H1o(x))}</p><p class="pr big">{e(PRICE(x))}</p>
 {'<p class="feat-note">★ ' + t("Featured property", "عقار مميز") + '</p>' if x.id in FEAT else ''}
 <div class="gal sl big{" off" if shut else ""}">{photos}{f'<span class="offtag">{shut_word(x)}</span>' if shut else ""}</div>{vframe}
 <div class="two"><div><p class="refno">{t("Ref", "الرقم المرجعي")} <b dir="ltr">{x.id}</b> · <span dir="ltr">{PRICE(x)}</span></p><p class="lead" dir="auto">{e(x.det.get("ta") if AR() and x.det.get("ta") else x.ti)}</p><p>{e(intro_ar if AR() else intro_en)}</p>{golden}{desc_html(x)}
 <table class="facts">{rows}</table>{amen}{"" if shut else mortgage(x)}{area_map(x)}</div>{agent}</div>
 {"" if shut else '<h2>' + t("Similar properties", "عقارات مشابهة") + '</h2>' + grid(similar)}
-<p><a href="{P(dp + slug(x.ln) + '/')}">{t(("See all rentals" if x.rent else "See all properties for sale") + " in " + x.ln, ("كل العقارات للإيجار" if x.rent else "كل العقارات للبيع") + " في " + x.ar_area)} →</a></p>"""
+<p><a href="{P(area_path(x))}">{t(("See all rentals" if x.rent else "See all properties for sale") + " in " + x.ln, ("كل العقارات للإيجار" if x.rent else "كل العقارات للبيع") + " في " + x.ar_area)} →</a></p>"""
     return page(x.url, title, desc, body, h1=H1(x), ld=[offer_ld(x)], og_img=x.photo(0) if x.nphotos else "/img/bahrain_bay.jpg", crumbs=crumbs)
 
 def build_moved(x, y):
