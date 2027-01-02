@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://kr-sp.com/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-<url><loc>https://kr-sp.com/property/3-bed-apartment-for-rent-in-reef-island-Y2JCA68C4QAS9GN3TJPVT70P20/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
 <url><loc>https://kr-sp.com/property/3-bed-apartment-for-rent-in-the-lagoon-59824042/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
 <url><loc>https://kr-sp.com/property/1-bed-apartment-for-sale-in-bahrain-bay-943621/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
 <url><loc>https://kr-sp.com/property/2-bed-apartment-for-rent-in-al-juffair-964883/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
@@ -381,6 +380,7 @@
 <url><loc>https://kr-sp.com/property/1-bed-apartment-for-sale-in-al-juffair-59563371/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
 <url><loc>https://kr-sp.com/property/2-bed-apartment-for-sale-in-seef-988104/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
 <url><loc>https://kr-sp.com/property/2-bed-apartment-for-sale-in-al-juffair-58714387/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+<url><loc>https://kr-sp.com/property/3-bed-apartment-for-rent-in-reef-island-Y2JCA68C4QAS9GN3TJPVT70P20/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
 <url><loc>https://kr-sp.com/property/1-bed-apartment-for-sale-in-al-juffair-59563388/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
 <url><loc>https://kr-sp.com/property/1-bed-apartment-for-rent-in-al-juffair-Y7SBCBTJAD1TH39H9CSR3EZ4RW/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
 <url><loc>https://kr-sp.com/property/3-bed-apartment-for-sale-in-hidd-59930792/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
@@ -405,9 +405,6 @@
 <url><loc>https://kr-sp.com/property/4-bed-apartment-for-sale-in-marassi-al-bahrain-59563353/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
 <url><loc>https://kr-sp.com/property/studio-for-sale-in-marassi-al-bahrain-59591999/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
 <url><loc>https://kr-sp.com/rent/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-<url><loc>https://kr-sp.com/rent/reef-island/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-<url><loc>https://kr-sp.com/rent/reef-island/3-bedroom/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>https://kr-sp.com/rent/reef-island/2-bedroom/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
 <url><loc>https://kr-sp.com/rent/the-lagoon/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
 <url><loc>https://kr-sp.com/rent/the-lagoon/3-bedroom/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
 <url><loc>https://kr-sp.com/rent/the-lagoon/1-bedroom/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
@@ -451,6 +448,9 @@
 <url><loc>https://kr-sp.com/rent/hidd/2-bedroom/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
 <url><loc>https://kr-sp.com/rent/arad/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
 <url><loc>https://kr-sp.com/rent/canal-view/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+<url><loc>https://kr-sp.com/rent/reef-island/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+<url><loc>https://kr-sp.com/rent/reef-island/2-bedroom/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://kr-sp.com/rent/reef-island/3-bedroom/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
 <url><loc>https://kr-sp.com/rent/amwaj-beachfront/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
 <url><loc>https://kr-sp.com/rent/amwaj-homes/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
 <url><loc>https://kr-sp.com/rent/marassi-al-bahrain/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
@@ -492,7 +492,6 @@
 <url><loc>https://kr-sp.com/agents/milkah/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
 <url><loc>https://kr-sp.com/agents/osama/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
 <url><loc>https://kr-sp.com/agents/obaida/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>https://kr-sp.com/ar/property/3-bed-apartment-for-rent-in-reef-island-Y2JCA68C4QAS9GN3TJPVT70P20/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
 <url><loc>https://kr-sp.com/ar/property/3-bed-apartment-for-rent-in-the-lagoon-59824042/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
 <url><loc>https://kr-sp.com/ar/property/1-bed-apartment-for-sale-in-bahrain-bay-943621/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
 <url><loc>https://kr-sp.com/ar/property/2-bed-apartment-for-rent-in-al-juffair-964883/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
@@ -872,6 +871,7 @@
 <url><loc>https://kr-sp.com/ar/property/1-bed-apartment-for-sale-in-al-juffair-59563371/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
 <url><loc>https://kr-sp.com/ar/property/2-bed-apartment-for-sale-in-seef-988104/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
 <url><loc>https://kr-sp.com/ar/property/2-bed-apartment-for-sale-in-al-juffair-58714387/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+<url><loc>https://kr-sp.com/ar/property/3-bed-apartment-for-rent-in-reef-island-Y2JCA68C4QAS9GN3TJPVT70P20/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
 <url><loc>https://kr-sp.com/ar/property/1-bed-apartment-for-sale-in-al-juffair-59563388/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
 <url><loc>https://kr-sp.com/ar/property/1-bed-apartment-for-rent-in-al-juffair-Y7SBCBTJAD1TH39H9CSR3EZ4RW/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
 <url><loc>https://kr-sp.com/ar/property/3-bed-apartment-for-sale-in-hidd-59930792/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
@@ -896,9 +896,6 @@
 <url><loc>https://kr-sp.com/ar/property/4-bed-apartment-for-sale-in-marassi-al-bahrain-59563353/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
 <url><loc>https://kr-sp.com/ar/property/studio-for-sale-in-marassi-al-bahrain-59591999/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
 <url><loc>https://kr-sp.com/ar/rent/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-<url><loc>https://kr-sp.com/ar/rent/reef-island/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-<url><loc>https://kr-sp.com/ar/rent/reef-island/3-bedroom/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>https://kr-sp.com/ar/rent/reef-island/2-bedroom/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
 <url><loc>https://kr-sp.com/ar/rent/the-lagoon/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
 <url><loc>https://kr-sp.com/ar/rent/the-lagoon/3-bedroom/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
 <url><loc>https://kr-sp.com/ar/rent/the-lagoon/1-bedroom/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
@@ -942,6 +939,9 @@
 <url><loc>https://kr-sp.com/ar/rent/hidd/2-bedroom/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
 <url><loc>https://kr-sp.com/ar/rent/arad/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
 <url><loc>https://kr-sp.com/ar/rent/canal-view/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+<url><loc>https://kr-sp.com/ar/rent/reef-island/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+<url><loc>https://kr-sp.com/ar/rent/reef-island/2-bedroom/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://kr-sp.com/ar/rent/reef-island/3-bedroom/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
 <url><loc>https://kr-sp.com/ar/rent/amwaj-beachfront/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
 <url><loc>https://kr-sp.com/ar/rent/amwaj-homes/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
 <url><loc>https://kr-sp.com/ar/rent/marassi-al-bahrain/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
